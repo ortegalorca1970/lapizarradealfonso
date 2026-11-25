@@ -25,7 +25,8 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0;letter-s
 .dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
 
 /* cabecera */
-header{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(29,27,46,.05)}
+header{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 6px 18px rgba(29,27,46,.06)}
+header::after,footer::before{content:"";display:block;height:6px;background:linear-gradient(90deg,#16a34a 0 16.6%,#0284c7 0 33.3%,#7c3aed 0 50%,#ea580c 0 66.6%,#db2777 0 83.3%,#eab308 0)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;height:72px}
 .brand{display:flex;align-items:center;gap:12px;font:600 22px/1.1 Fredoka,sans-serif;white-space:nowrap}
 .brand small{display:block;font:700 12.5px Nunito,system-ui,sans-serif;color:var(--mute)}
@@ -69,36 +70,45 @@ nav.desk{display:flex;gap:4px}
 .sres .k{font-size:13px;font-weight:800;color:var(--mute);margin:6px 12px 2px}
 
 /* portada */
-.hero{background:#f3f0ff;border-bottom:3px solid var(--ink)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#ede9fe 0%,#fce7f3 45%,#fef9c3 100%);border-bottom:3px solid var(--ink)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:340px;height:340px;left:-120px;bottom:-160px;background:#bae6fd;opacity:.7}
+.hero::after{width:220px;height:220px;right:38%;top:-110px;background:#bbf7d0;opacity:.8}
+.hgrid{position:relative;z-index:1}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,5vw,68px)}
 .hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.05;font-weight:700;text-wrap:balance}
 .hero h1 span{background:linear-gradient(transparent 62%,#ffd84d 62% 92%,transparent 92%);padding:0 .08em}
 .hero p.lede{font-size:19px;color:#3d3a52;margin:16px 0 28px;max-width:32em;font-weight:600}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stats div{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:8px 16px;font-weight:700;font-size:14.5px;color:var(--mute)}
+.stats div:nth-child(1){background:#fee2e2}.stats div:nth-child(2){background:#dbeafe}.stats div:nth-child(3){background:#dcfce7}
+.stats div{border:2px solid var(--ink);border-radius:16px;padding:8px 16px;font-weight:700;font-size:14.5px;color:var(--mute)}
 .stats b{font:600 22px Fredoka,Nunito,sans-serif;color:var(--ink);margin-right:6px}
 .doodle{width:100%;height:auto;display:block}
 @media(max-width:900px){.hgrid{grid-template-columns:1fr}.doodle{max-width:480px;margin:0 auto}}
 
 .band{padding:clamp(40px,5vw,72px) 0}
-.band.alt{background:var(--soft)}
+.band.alt{background:#ecfeff}
+.band.alt2{background:linear-gradient(120deg,#fef3c7,#fce7f3)}
 .sh{margin-bottom:24px}
 .sh h2{font-size:clamp(28px,3.2vw,38px)}
 .sh p{margin:6px 0 0;color:var(--mute);font-weight:600}
 .courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.courses{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.courses{grid-template-columns:1fr}}
-.cc{display:flex;flex-direction:column;gap:14px;background:var(--t);border:3px solid var(--ink);border-radius:24px;padding:22px 22px 18px;box-shadow:0 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;background:var(--t);border:3px solid var(--ink);border-radius:24px;padding:0 22px 18px;box-shadow:0 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .cc:hover{transform:translateY(-4px);box-shadow:0 10px 0 var(--ink)}
-.cc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.cc .lv{font:700 clamp(30px,3.4vw,38px)/1 Fredoka,Nunito,sans-serif;color:var(--ink)}
+.cc .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -22px;padding:16px 22px;background:var(--c);border-bottom:3px solid var(--ink)}
+.cc::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.18}
+.cc .lv{font:700 clamp(30px,3.4vw,38px)/1 Fredoka,Nunito,sans-serif;color:#fff}
 .cc .badge{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 11px;font-weight:800;font-size:13px;white-space:nowrap}
 .cc .nm{font-weight:800;font-size:17px}
 .cc .nums{display:flex;flex-wrap:wrap;gap:8px}
 .cc .nums span{background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
-.cc .go{margin-top:auto;font-weight:800;color:var(--ink)}
+.cc .go{margin-top:auto;align-self:flex-start;font-weight:800;color:#fff;background:var(--c);border-radius:999px;padding:6px 16px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.how div{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px}
+.how div{border:3px solid var(--ink);border-radius:22px;padding:20px;box-shadow:0 5px 0 var(--ink)}
+.how div:nth-child(1){background:#ffe4e6}.how div:nth-child(2){background:#e0f2fe}.how div:nth-child(3){background:#fef3c7}
+.how i{background:#fff!important;border:2px solid var(--ink)}
 .how i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;font:normal 600 20px Fredoka,Nunito,sans-serif;margin-bottom:10px}
 .how h3{font-size:20px;margin-bottom:6px}
 .how p{margin:0;color:var(--mute);font-weight:600;font-size:15.5px}
@@ -108,7 +118,9 @@ nav.desk{display:flex;gap:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
 .grid.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))}
 .grid.solo{grid-template-columns:minmax(0,860px)}
-.card{border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 5px 0 var(--ink)}
+.card{border:2px solid var(--ink);border-top:8px solid var(--c);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 5px 0 var(--ink)}
+.grid>.card:nth-child(6n+1){--c:#db2777}.grid>.card:nth-child(6n+2){--c:#0284c7}.grid>.card:nth-child(6n+3){--c:#16a34a}.grid>.card:nth-child(6n+4){--c:#ea580c}.grid>.card:nth-child(6n+5){--c:#7c3aed}.grid>.card:nth-child(6n+6){--c:#eab308}
+.layout .grid>.card{--c:inherit}
 .ph{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#1d1b2e}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph .pl{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:#e01e37;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,255,255,.45);transition:transform .15s}
@@ -120,7 +132,11 @@ nav.desk{display:flex;gap:4px}
 iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 
 /* curso */
-.chead{background:var(--t);border-bottom:3px solid var(--ink)}
+.chead{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--t) 0%,#fff 130%);border-bottom:3px solid var(--ink)}
+.chead::before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--c);opacity:.16}
+.chead::after{content:"";position:absolute;left:38%;bottom:-70px;width:150px;height:150px;border-radius:50%;background:var(--c);opacity:.10}
+.chg{position:relative;z-index:1}
+.chead h1 .lv{display:inline-block;background:var(--c);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:0 14px;margin-right:10px;transform:rotate(-2deg)}
 .chg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:end;padding-block:30px 34px}
 .crumb{font-size:14.5px;font-weight:700;color:#3d3a52;margin-bottom:8px}.crumb a{text-decoration:underline;text-underline-offset:3px}
 .chead h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;font-weight:700}
@@ -133,12 +149,13 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .side a small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:3px}
 .side a:hover{background:var(--soft)}
 .side a.on{background:var(--t);border-color:var(--ink)}
-.side a.on b{background:var(--ink);color:#fff}
+.side a.on b{background:var(--c);color:#fff}
+.side a b{border:2px solid var(--c)}
 .side .rv{color:#9a4a00;font-weight:800}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:18px}.side{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}.side p{display:none}.side a{flex:none;width:210px;background:var(--soft)}}
 .thead h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.meta span{background:var(--soft);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;color:var(--mute)}
+.meta span{background:var(--t);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;color:var(--mute)}
 .meta b{color:var(--ink)}
 .code{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:2px solid var(--ink);color:var(--ink);padding:2px 8px;border-radius:8px;white-space:nowrap}
 .meta .code{background:#fff;color:var(--ink);padding:2px 10px}
@@ -146,14 +163,18 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .tabs{display:flex;gap:10px;margin:24px 0 22px;overflow-x:auto;padding-bottom:6px}
 .tab{flex:none;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:9px 18px;font-weight:800;font-size:15.5px;min-height:44px}
 .tab:hover{background:var(--t)}
-.tab.on{background:var(--ink);color:#fff}
+.tab[data-tab=videos]{--k:#be123c;--kt:#ffe4e6}.tab[data-tab=apuntes]{--k:#0369a1;--kt:#e0f2fe}.tab[data-tab=problemas]{--k:#6d28d9;--kt:#ede9fe}.tab[data-tab=examenes]{--k:#c2410c;--kt:#ffedd5}
+.tab{background:var(--kt)}.tab:hover{background:var(--kt);box-shadow:0 4px 0 var(--k)}
+.tab.on{background:var(--k);color:#fff;border-color:var(--ink)}
 .tab span{display:inline-block;min-width:24px;margin-left:8px;padding:0 7px;border-radius:999px;background:var(--t);color:var(--ink);font-size:13px}
 .docs{display:flex;flex-direction:column;gap:12px}
-.doc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:#fff;transition:border-color .15s,background .15s}
-.doc:hover{border-color:var(--ink);background:var(--soft)}
-.pdf{width:42px;height:48px;border-radius:10px;background:#ffe1e4;color:#a3142a;display:grid;place-items:center;font:600 13px Fredoka,Nunito,sans-serif}
+.doc.apuntes{--k:#0369a1;--kt:#e0f2fe}.doc.problemas{--k:#6d28d9;--kt:#ede9fe}.doc.examenes{--k:#c2410c;--kt:#ffedd5}
+.doc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-left:8px solid var(--k);border-radius:18px;background:#fff;transition:border-color .15s,background .15s}
+.doc:hover{border-color:var(--ink);border-left-color:var(--k);background:var(--kt)}
+.pdf{width:42px;height:48px;border-radius:10px;background:var(--kt);color:var(--k);border:2px solid var(--k);display:grid;place-items:center;font:600 13px Fredoka,Nunito,sans-serif}
 .doc .t{font-weight:800;line-height:1.35}
 .doc .s{font-size:13.5px;font-weight:700;color:var(--mute);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.doc .btn{background:var(--k)}
 .btn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14.5px;white-space:nowrap;min-height:44px}
 .btn:hover{background:var(--brand)}
 .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
@@ -164,10 +185,11 @@ iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px}
 table.ov{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:15.5px}
 table.ov th{text-align:left;font-size:13px;color:var(--mute);font-weight:800;padding:0 14px}
-table.ov td{padding:13px 14px;background:var(--soft);font-weight:700}
+table.ov td{padding:13px 14px;background:var(--t);font-weight:700}
+table.ov tr:nth-child(even) td{background:#fff;box-shadow:inset 0 0 0 2px var(--t)}
 table.ov td:first-child{border-radius:14px 0 0 14px}table.ov td:last-child{border-radius:0 14px 14px 0}
 table.ov td.n,table.ov th.n{text-align:right;font-variant-numeric:tabular-nums}
-table.ov tr:hover td{background:var(--t)}
+table.ov tr:hover td{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
 footer{background:#1d1b2e;color:#e7e5f2}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:30px;font-weight:700}
 footer .f{font:600 22px Fredoka,Nunito,sans-serif;color:#fff}
@@ -316,6 +338,8 @@ const COURSES = [
 ];
 const EXTRA = ['curio','mist','shorts','chorr','opos','blog'];
 const TABS = [['videos','Vídeos'],['apuntes','Apuntes'],['problemas','Problemas'],['examenes','Exámenes y PAU']];
+
+
 /* MATERIALES PDF por tema: 'curso/tema': [...] */
 const MATS = {
   'quimica-2-bach/1':[
@@ -441,12 +465,52 @@ const MATS = {
     {code:"Q2B_T04_CTRL26R",tipo:'examenes',title:"Control de cinética 2025-26: resuelto",url:"materiales/quimica-2bach/Q2B_T04_CTRL26R_control-cinetica-resuelto.pdf",pages:16,kb:513},
     {code:"Q2B_T04_CTRL26S",tipo:'examenes',title:"Control de cinética 2025-26: soluciones detalladas",url:"materiales/quimica-2bach/Q2B_T04_CTRL26S_control-cinetica-soluciones-detalladas.pdf",pages:14,kb:307}],
   '1-bach/4':[
-    {code:"B1_T04_APU1",tipo:'apuntes',title:"Presentación: solubilidad y propiedades coligativas",url:"materiales/1-bach/B1_T04_APU1_solubilidad-y-propiedades-coligativas.pdf",pages:24,kb:1348}]
+    {code:"B1_T04_APU1",tipo:'apuntes',title:"Presentación: solubilidad y propiedades coligativas",url:"materiales/1-bach/B1_T04_APU1_solubilidad-y-propiedades-coligativas.pdf",pages:24,kb:1348}],
+  'quimica-2-bach/5':[
+    {code:"Q2B_T05_APU1",tipo:'apuntes',title:"Apuntes: factores que modifican el equilibrio. Principio de Le Châtelier",url:"materiales/quimica-2bach/Q2B_T05_APU1_principio-de-le-chatelier.pdf",pages:5,kb:112},
+    {code:"Q2B_T05_APU2",tipo:'apuntes',title:"Presentación de clase: equilibrio químico",url:"materiales/quimica-2bach/Q2B_T05_APU2_presentacion-equilibrio-quimico.pdf",pages:35,kb:3191},
+    {code:"Q2B_T05_APU3",tipo:'apuntes',title:"Presentación de clase: precipitados y equilibrios de solubilidad",url:"materiales/quimica-2bach/Q2B_T05_APU3_presentacion-equilibrios-solubilidad.pdf",pages:14,kb:1028},
+    {code:"Q2B_T05_APU4",tipo:'apuntes',title:"Presentación visual: el equilibrio químico, reacciones reversibles y estabilidad",url:"materiales/quimica-2bach/Q2B_T05_APU4_presentacion-visual-equilibrio-1.pdf",pages:15,kb:2509},
+    {code:"Q2B_T05_APU5",tipo:'apuntes',title:"Presentación visual: equilibrio químico (2)",url:"materiales/quimica-2bach/Q2B_T05_APU5_presentacion-visual-equilibrio-2.pdf",pages:15,kb:2082},
+    {code:"Q2B_T05_APU6",tipo:'apuntes',title:"Presentación visual: equilibrio químico heterogéneo",url:"materiales/quimica-2bach/Q2B_T05_APU6_presentacion-visual-equilibrio-heterogeneo.pdf",pages:12,kb:1769},
+    {code:"Q2B_T05_APU7",tipo:'apuntes',title:"Presentación visual: el principio de Le Châtelier",url:"materiales/quimica-2bach/Q2B_T05_APU7_presentacion-visual-le-chatelier.pdf",pages:15,kb:2983},
+    {code:"Q2B_T05_APU8",tipo:'apuntes',title:"Presentación visual (en inglés): equilibrium dynamics and industrial mastery",url:"materiales/quimica-2bach/Q2B_T05_APU8_presentacion-visual-equilibrium-dynamics-en.pdf",pages:15,kb:3885},
+    {code:"Q2B_T05_APU9",tipo:'apuntes',title:"Infografías: equilibrio químico (3 láminas)",url:"materiales/quimica-2bach/Q2B_T05_APU9_infografias-equilibrio-quimico.pdf",pages:3,kb:904},
+    {code:"Q2B_T05_APU10",tipo:'apuntes',title:"Infografías: el principio de Le Châtelier (2 láminas)",url:"materiales/quimica-2bach/Q2B_T05_APU10_infografias-le-chatelier.pdf",pages:2,kb:894},
+    {code:"Q2B_T05_APU11",tipo:'apuntes',title:"Lectura: el mal de altura y la solubilidad de los gases",url:"materiales/quimica-2bach/Q2B_T05_APU11_lectura-mal-de-altura-solubilidad.pdf",pages:1,kb:37},
+    {code:"Q2B_T05_PRO1",tipo:'problemas',title:"Colección de problemas de equilibrio químico (10 págs.)",url:"materiales/quimica-2bach/Q2B_T05_PRO1_coleccion-problemas-equilibrio.pdf",pages:10,kb:163},
+    {code:"Q2B_T05_PRO2",tipo:'problemas',title:"Problemas de equilibrio químico con soluciones (Kc, Kp)",url:"materiales/quimica-2bach/Q2B_T05_PRO2_problemas-equilibrio-con-soluciones.pdf",pages:2,kb:97},
+    {code:"Q2B_T05_PRO3",tipo:'problemas',title:"Problemas de equilibrio: constante de equilibrio y grado de disociación",url:"materiales/quimica-2bach/Q2B_T05_PRO3_problemas-equilibrio-2.pdf",pages:3,kb:71},
+    {code:"Q2B_T05_PRO4",tipo:'problemas',title:"Problemes d'equilibri (en valencià)",url:"materiales/quimica-2bach/Q2B_T05_PRO4_problemes-equilibri-valencia.pdf",pages:3,kb:90},
+    {code:"Q2B_T05_PRO5",tipo:'problemas',title:"Problemas de termoquímica y equilibrio químico (repaso)",url:"materiales/quimica-2bach/Q2B_T05_PRO5_problemas-termoquimica-y-equilibrio.pdf",pages:5,kb:147},
+    {code:"Q2B_T05_PRO6",tipo:'problemas',title:"Cuestiones sobre el principio de Le Châtelier",url:"materiales/quimica-2bach/Q2B_T05_PRO6_cuestiones-le-chatelier.pdf",pages:2,kb:65},
+    {code:"Q2B_T05_SOL6",tipo:'problemas',title:"Cuestiones sobre el principio de Le Châtelier: soluciones",url:"materiales/quimica-2bach/Q2B_T05_SOL6_cuestiones-le-chatelier-soluciones.pdf",pages:10,kb:313},
+    {code:"Q2B_T05_PRO7",tipo:'problemas',title:"Problemas de equilibrio químico (PAU Madrid): enunciados",url:"materiales/quimica-2bach/Q2B_T05_PRO7_problemas-equilibrio-pau-madrid.pdf",pages:2,kb:304},
+    {code:"Q2B_T05_SOL7A",tipo:'problemas',title:"Problemas de equilibrio químico (PAU Madrid): soluciones",url:"materiales/quimica-2bach/Q2B_T05_SOL7A_problemas-equilibrio-pau-madrid-soluciones.pdf",pages:7,kb:150},
+    {code:"Q2B_T05_SOL7B",tipo:'problemas',title:"Problemas de equilibrio químico (PAU Madrid): resolución detallada paso a paso",url:"materiales/quimica-2bach/Q2B_T05_SOL7B_problemas-equilibrio-pau-madrid-resolucion-detallada.pdf",pages:10,kb:327},
+    {code:"Q2B_T05_PRO8",tipo:'problemas',title:"Problemas de solubilidad y producto de solubilidad (Ks)",url:"materiales/quimica-2bach/Q2B_T05_PRO8_problemas-solubilidad.pdf",pages:2,kb:79},
+    {code:"Q2B_T05_PRO9",tipo:'problemas',title:"Precipitación: problemas de Ks y solubilidad",url:"materiales/quimica-2bach/Q2B_T05_PRO9_precipitacion-problemas-ks.pdf",pages:4,kb:129},
+    {code:"Q2B_T05_PRO10",tipo:'problemas',title:"Equilibrios de solubilidad: colección de problemas",url:"materiales/quimica-2bach/Q2B_T05_PRO10_equilibrios-solubilidad-problemas.pdf",pages:3,kb:89},
+    {code:"Q2B_T05_PRO11",tipo:'problemas',title:"Reacciones de precipitación: cuestiones y problemas",url:"materiales/quimica-2bach/Q2B_T05_PRO11_reacciones-precipitacion.pdf",pages:4,kb:116},
+    {code:"Q2B_T05_PRO12",tipo:'problemas',title:"Precipitación: problemas contextualizados (mármol, efecto del ion común…)",url:"materiales/quimica-2bach/Q2B_T05_PRO12_precipitacion-problemas-contextualizados.pdf",pages:2,kb:67},
+    {code:"Q2B_T05_PAU1",tipo:'examenes',title:"PAU de equilibrio químico: enunciados (fase gas y heterogéneo)",url:"materiales/quimica-2bach/Q2B_T05_PAU1_pau-equilibrio-enunciados.pdf",pages:12,kb:131},
+    {code:"Q2B_T05_PAU2",tipo:'examenes',title:"PAU de equilibrio químico: selección de problemas",url:"materiales/quimica-2bach/Q2B_T05_PAU2_pau-equilibrio-seleccion.pdf",pages:4,kb:76},
+    {code:"Q2B_T05_PAU3",tipo:'examenes',title:"PAU Comunitat Valenciana: equilibrio químico y solubilidad",url:"materiales/quimica-2bach/Q2B_T05_PAU3_pau-cv-equilibrio.pdf",pages:12,kb:1325},
+    {code:"Q2B_T05_EX00A",tipo:'examenes',title:"Examen de equilibrio químico, modelo 1",url:"materiales/quimica-2bach/Q2B_T05_EX00A_examen-equilibrio-modelo-1.pdf",pages:1,kb:53},
+    {code:"Q2B_T05_EX00B",tipo:'examenes',title:"Examen de equilibrio químico, modelo 2 (2ª evaluación)",url:"materiales/quimica-2bach/Q2B_T05_EX00B_examen-equilibrio-modelo-2.pdf",pages:1,kb:64},
+    {code:"Q2B_T05_EX00C",tipo:'examenes',title:"Examen de equilibrio químico, modelo 3",url:"materiales/quimica-2bach/Q2B_T05_EX00C_examen-equilibrio-modelo-3.pdf",pages:1,kb:40},
+    {code:"Q2B_T05_EX15",tipo:'examenes',title:"Examen de equilibrio químico 2015",url:"materiales/quimica-2bach/Q2B_T05_EX15_examen-equilibrio-2015.pdf",pages:1,kb:67},
+    {code:"Q2B_T05_EX18",tipo:'examenes',title:"Examen de equilibrio químico 2018",url:"materiales/quimica-2bach/Q2B_T05_EX18_examen-equilibrio-2018.pdf",pages:2,kb:79},
+    {code:"Q2B_T05_EX20",tipo:'examenes',title:"Examen de equilibrio químico 2020",url:"materiales/quimica-2bach/Q2B_T05_EX20_examen-equilibrio-2020.pdf",pages:1,kb:73},
+    {code:"Q2B_T05_EX25",tipo:'examenes',title:"Examen de equilibrio químico (curso 2024-25)",url:"materiales/quimica-2bach/Q2B_T05_EX25_examen-equilibrio-2025.pdf",pages:1,kb:76},
+    {code:"Q2B_T05_EX26",tipo:'examenes',title:"Examen de equilibrio químico (curso 2025-26)",url:"materiales/quimica-2bach/Q2B_T05_EX26_examen-equilibrio-2026.pdf",pages:6,kb:102},
+    {code:"Q2B_T05_EX26S",tipo:'examenes',title:"Examen de equilibrio químico 2025-26: resolución",url:"materiales/quimica-2bach/Q2B_T05_EX26S_examen-equilibrio-2026-resolucion.pdf",pages:8,kb:204}]
 };
+
 /* Color de cada curso: c = color fuerte (detalles), t = fondo pastel (siempre con texto oscuro) */
 const LOOK = {
-  '2-eso':{c:'#15803d',t:'#dcfce7',lv:'2º ESO'}, '3-eso':{c:'#0369a1',t:'#dbeafe',lv:'3º ESO'}, '4-eso':{c:'#6d28d9',t:'#ede9fe',lv:'4º ESO'},
-  '1-bach':{c:'#c2410c',t:'#ffedd5',lv:'1º Bach'}, 'quimica-2-bach':{c:'#be185d',t:'#fce7f3',lv:'Química'}, 'fisica-2-bach':{c:'#a16207',t:'#fef3c7',lv:'Física'}
+  '2-eso':{c:'#15803d',t:'#dcfce7',lv:'2º ESO',sub:'Física y Química'}, '3-eso':{c:'#0369a1',t:'#dbeafe',lv:'3º ESO',sub:'Física y Química'}, '4-eso':{c:'#6d28d9',t:'#ede9fe',lv:'4º ESO',sub:'Física y Química'},
+  '1-bach':{c:'#c2410c',t:'#ffedd5',lv:'1º Bach',sub:'Física y Química'}, 'quimica-2-bach':{c:'#be185d',t:'#fce7f3',lv:'Química',sub:'2º Bachillerato'}, 'fisica-2-bach':{c:'#a16207',t:'#fef3c7',lv:'Física',sub:'2º Bachillerato'}
 };
 const CODE = {'2-eso':'E2','3-eso':'E3','4-eso':'E4','1-bach':'B1','quimica-2-bach':'Q2B','fisica-2-bach':'F2B'};
 const sty = id => `--c:${LOOK[id].c};--t:${LOOK[id].t}`;
@@ -560,7 +624,7 @@ function home(){
       <div><i style="background:#fef3c7">★</i><h3>Exámenes y PAU</h3><p>Exámenes de otros cursos y preguntas de la PAU de la Comunitat Valenciana.</p></div>
     </div>
   </div></section>
-  <section class="band"><div class="wrap">
+  <section class="band alt2"><div class="wrap">
     <div class="sh"><h2>Más vídeos del canal</h2><p>Curiosidades, divulgación y otros contenidos.</p></div>
     <div class="grid">${EXTRA.map(card).join('')}</div>
   </div></section>`;
@@ -583,7 +647,7 @@ function course(c, ti){
     const M = mats(c,ti), list = M.filter(m=>m.tipo===tab);
     let inner;
     if(tab==='videos') inner = `<div class="grid ${t.pl.length===1?'solo':'big'}">${t.pl.map(card).join('')}</div>`;
-    else if(list.length) inner = `<div class="docs">${list.map(m=>`<div class="doc"><span class="pdf">PDF</span>
+    else if(list.length) inner = `<div class="docs">${list.map(m=>`<div class="doc ${m.tipo}"><span class="pdf">PDF</span>
         <div><div class="t">${esc(m.title)}</div><div class="s"><span class="code">${esc(m.code)}</span><span>${m.pages} ${plural(m.pages,'página','páginas')}</span><span>${size(m.kb)}</span></div></div>
         <a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Abrir PDF</a></div>`).join('')}</div>`;
     else inner = `<div class="empty"><b>Todavía no hay ${esc(TABS.find(x=>x[0]===tab)[1].toLowerCase())} en este tema.</b><br>¡Pronto habrá más!</div>`;
@@ -597,7 +661,7 @@ function course(c, ti){
   }
   app.innerHTML = `
   <section class="chead" style="${sty(c.id)}"><div class="wrap chg">
-    <div><div class="crumb"><a href="#">Inicio</a> › <a href="#${c.id}">${esc(c.full)}</a>${t?` › Tema ${ti+1}`:''}</div><h1>${esc(c.full)}</h1></div>
+    <div><div class="crumb"><a href="#">Inicio</a> › <a href="#${c.id}">${esc(c.full)}</a>${t?` › Tema ${ti+1}`:''}</div><h1><span class="lv">${esc(LOOK[c.id].lv)}</span>${esc(LOOK[c.id].sub)}</h1></div>
     ${sbox('cq')}
   </div></section>
   <div class="wrap layout" style="${sty(c.id)}"><nav class="side" aria-label="Temas">${side}</nav><div>${body}</div></div>`;
