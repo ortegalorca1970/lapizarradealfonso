@@ -809,7 +809,9 @@ function course(c, ti){
       ${c.topics.map((x,i)=>`<tr><td><a href="#${c.id}/${i+1}">${i+1}. ${esc(x.t)}</a></td><td class="n">${cnt(x.pl)||'—'}</td><td class="n">${mats(c,i).length||'—'}</td></tr>`).join('')}</tbody></table>
       ${(c.course||c.course2)?`<div class="thead"><h2>Curso completo en vídeo</h2></div><div class="grid big" style="margin-top:18px">${[c.course,c.course2].filter(Boolean).map(card).join('')}</div>`:''}`;
   } else {
-    const M = mats(c,ti), list = M.filter(m=>m.tipo===tab);
+    const M = mats(c,ti);
+    if(tab==='videos' && !t.pl.length && M.length) tab = M[0].tipo;
+    const list = M.filter(m=>m.tipo===tab);
     let inner;
     if(tab==='videos') inner = `<div class="grid ${t.pl.length===1?'solo':'big'}">${t.pl.map(card).join('')}</div>`;
     else if(list.length) inner = `<div class="docs">${list.map(m=>`<div class="doc ${m.tipo}"><span class="pdf">PDF</span>
