@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Practica con ejercicios · La Pizarra de Alfonso</title>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.right-3\.5{right:.875rem}.top-1\/2{top:50%}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-4{height:1rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-full{width:100%}.w-px{width:1px}.max-w-4xl{max-width:56rem}.max-w-md{max-width:28rem}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-brand-200\/60{border-color:rgba(199,215,254,.6)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-200\/90{border-color:rgba(226,232,240,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.bg-amber-100\/70{background-color:hsla(48,96%,89%,.7)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/80{background-color:rgba(255,251,235,.8)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-brand-50{--tw-bg-opacity:1;background-color:rgb(240 245 255/var(--tw-bg-opacity,1))}.bg-brand-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-100\/80{background-color:rgba(241,245,249,.8)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/80{background-color:rgba(248,250,252,.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pr-24{padding-right:6rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-900\/95{color:rgba(120,53,15,.95)}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-brand-300{--tw-text-opacity:1;color:rgb(164 188 253/var(--tw-text-opacity,1))}.text-brand-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-brand-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-brand-100 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(224 234 255/var(--tw-bg-opacity,1))}.selection\:bg-brand-100 ::selection{--tw-bg-opacity:1;background-color:rgb(224 234 255/var(--tw-bg-opacity,1))}.selection\:text-brand-900 ::-moz-selection{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.selection\:text-brand-900 ::selection{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.selection\:bg-brand-100::-moz-selection{--tw-bg-opacity:1;background-color:rgb(224 234 255/var(--tw-bg-opacity,1))}.selection\:bg-brand-100::selection{--tw-bg-opacity:1;background-color:rgb(224 234 255/var(--tw-bg-opacity,1))}.selection\:text-brand-900::-moz-selection{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.selection\:text-brand-900::selection{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.hover\:bg-amber-100\/80:hover{background-color:hsla(48,96%,89%,.8)}.hover\:bg-brand-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-brand-600:focus{--tw-border-opacity:1;border-color:rgb(37 99 235/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-brand-600:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(37 99 235/var(--tw-ring-opacity,1))}.focus-visible\:ring-2:focus-visible{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus-visible\:ring-amber-500:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11/var(--tw-ring-opacity,1))}.focus-visible\:ring-brand-600:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(37 99 235/var(--tw-ring-opacity,1))}.focus-visible\:ring-slate-900:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(15 23 42/var(--tw-ring-opacity,1))}.focus-visible\:ring-offset-2:focus-visible{--tw-ring-offset-width:2px}.active\:bg-brand-800:active{--tw-bg-opacity:1;background-color:rgb(30 64 175/var(--tw-bg-opacity,1))}.active\:bg-slate-950:active{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:self-center{align-self:center}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-7{padding-left:1.75rem;padding-right:1.75rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-\[17px\]{font-size:17px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}</style>
+  <style>
+    /* Fuentes del sistema: sin peticiones a servidores externos */
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    sub, sup { font-size: 74%; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.45em; }
+    sub { bottom: -0.22em; }
+    .chem-eq { letter-spacing: 0.01em; }
+    .panel-reveal { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .panel-reveal { animation: none; } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-brand-100 selection:text-brand-900">
+
+  <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-grow">
+
+    <!-- Cabecera -->
+    <header class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-5 sm:p-6 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <a href="../" class="inline-block text-sm font-semibold text-brand-700 hover:underline mb-3">← Volver a La Pizarra de Alfonso</a><br>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold tracking-wide uppercase mb-2 border border-brand-200/60">
+            <span>ESO · Bachillerato</span>
+            <span class="text-brand-300">•</span>
+            <span>Sistema Internacional</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Generador de Ejercicios de Física y Química</h1>
+          <p class="text-sm text-slate-500 mt-1">Practica con enunciados aleatorios, pistas conceptuales y resolución detallada paso a paso.</p>
+        </div>
+
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 self-start sm:self-center shrink-0" aria-live="polite">
+          <div class="text-center">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Aciertos</span>
+            <span id="stat-correct" class="text-lg sm:text-xl font-bold text-emerald-600 font-mono">0</span>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Intentos</span>
+            <span id="stat-attempts" class="text-lg sm:text-xl font-bold text-slate-700 font-mono">0</span>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Eficacia</span>
+            <span id="stat-rate" class="text-sm sm:text-base font-semibold text-slate-600 font-mono">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col md:flex-row gap-3 items-stretch md:items-end">
+        <div class="flex-grow">
+          <label for="topic-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Bloque temático</label>
+          <select id="topic-select" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-base font-medium rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition cursor-pointer">
+            <option value="cinematica">1. Física — Cinemática (Tiro parabólico y MRUA)</option>
+            <option value="dinamica">2. Física — Dinámica (Plano inclinado con rozamiento)</option>
+            <option value="estequiometria">3. Química — Estequiometría (Reactivo limitante y rendimiento)</option>
+            <option value="disoluciones">4. Química — Disoluciones y Ácido-Base (Molaridad, riqueza y pH)</option>
+          </select>
+        </div>
+        <button id="btn-new" type="button" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-semibold text-sm sm:text-base px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-600">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+          <span>Nuevo ejercicio</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tarjeta del ejercicio -->
+    <main class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
+      <div class="bg-slate-50/80 border-b border-slate-200/80 px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="badge-subject" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">Física</span>
+          <span id="badge-subtopic" class="text-xs sm:text-sm font-medium text-slate-600">Cinemática</span>
+        </div>
+        <span id="badge-level" class="text-xs font-medium text-slate-500">Nivel</span>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <div id="problem-statement" class="text-base sm:text-[17px] leading-relaxed text-slate-800 space-y-3"></div>
+        <div id="problem-constants" class="mt-4 px-3.5 py-2.5 bg-slate-50 border border-slate-200/80 rounded-xl text-xs sm:text-sm text-slate-600 font-mono"></div>
+
+        <form id="answer-form" class="mt-6 pt-6 border-t border-slate-100" novalidate>
+          <label for="user-answer" id="question-prompt" class="block text-sm font-semibold text-slate-700 mb-2">Tu respuesta:</label>
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+            <div class="relative flex-grow max-w-md">
+              <input type="text" inputmode="decimal" id="user-answer" autocomplete="off" placeholder="Ej. 14,5 o 14.5"
+                class="w-full bg-white border border-slate-300 rounded-xl pl-4 pr-24 py-3 text-base font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition">
+              <span id="answer-unit" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/80">m</span>
+            </div>
+            <button type="submit" id="btn-check" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-semibold text-sm sm:text-base px-6 py-3 rounded-xl shadow-sm transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-900">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Comprobar</span>
+            </button>
+          </div>
+          <p id="tolerance-note" class="text-xs text-slate-500 mt-2">Acepta punto o coma decimal.</p>
+        </form>
+
+        <div id="feedback-box" class="hidden mt-5 rounded-xl p-4 border text-sm sm:text-base panel-reveal" role="status" aria-live="polite"></div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100">
+          <div class="flex flex-wrap gap-3">
+            <button type="button" id="btn-hint" aria-expanded="false" aria-controls="hint-panel" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-amber-300 bg-amber-50/70 text-amber-900 hover:bg-amber-100/80 transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+              <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+              <span id="btn-hint-text">Ver pista</span>
+            </button>
+            <button type="button" id="btn-solution" aria-expanded="false" aria-controls="solution-panel" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+              <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+              <span id="btn-solution-text">Ver resolución paso a paso</span>
+            </button>
+          </div>
+          <p id="solution-note" class="text-xs text-slate-500 mt-2">La pista no penaliza. Si abres la resolución antes de acertar, este ejercicio deja de puntuar.</p>
+        </div>
+
+        <div id="hint-panel" class="hidden mt-4 bg-amber-50/80 border border-amber-200 rounded-xl p-4 sm:p-5 text-sm sm:text-base text-amber-950 panel-reveal">
+          <div class="font-semibold text-amber-900 mb-2">Pista conceptual y ecuaciones clave</div>
+          <div id="hint-content" class="space-y-2 leading-relaxed text-amber-900/95"></div>
+        </div>
+
+        <div id="solution-panel" class="hidden mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-6 text-sm sm:text-base text-slate-800 panel-reveal">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 mb-4">
+            <span class="font-bold text-slate-900">Resolución paso a paso (S.I.)</span>
+            <span class="text-xs text-slate-500">Cada paso usa el valor redondeado del paso anterior</span>
+          </div>
+          <div id="solution-content" class="space-y-3.5 leading-relaxed"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="max-w-4xl w-full mx-auto px-4 sm:px-6 pb-6 text-center text-xs text-slate-500">
+    <a href="../" class="font-semibold text-brand-700 hover:underline">La Pizarra de Alfonso</a> · Prof. Alfonso Ortega Lorca · Unidades del Sistema Internacional (S.I.)
+  </footer>
+
+  <script>
+  {
+    /* ==================== UTILIDADES ==================== */
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const randStep = (min, max, step) => Number((min + randInt(0, Math.round((max - min) / step)) * step).toFixed(4));
+    const pickRandom = arr => arr[Math.floor(Math.random() * arr.length)];
+
+    // Redondeo numérico (el valor redondeado se arrastra al paso siguiente)
+    const r = (x, d = 2) => Math.round((x + Number.EPSILON * Math.sign(x)) * 10 ** d) / 10 ** d;
+    // Redondeo a 3 cifras significativas
+    const sig3 = x => Number(x.toPrecision(3));
+
+    // Formato español con decimales fijos
+    const fx = (num, d = 2) => (Math.abs(num) < 1e-12 ? 0 : num).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+    // Formato español sin ceros finales (datos del enunciado)
+    const fd = (num, d = 2) => num.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: d });
+    // Formato español con 3 cifras significativas (concentraciones pequeñas)
+    const fs = num => num.toLocaleString('es-ES', { minimumSignificantDigits: 3, maximumSignificantDigits: 3 });
+
+    const PHYS = 'bg-blue-100 text-blue-800';
+    const CHEM = 'bg-emerald-100 text-emerald-800';
+    const TOL_REL = { rel: 0.02 };      // ±2 % para magnitudes lineales
+    const TOL_PH = { abs: 0.05 };       // ±0,05 unidades para escalas logarítmicas
+
+    /* ==================== GENERADORES ==================== */
+    const generators = {
+
+      /* 1. CINEMÁTICA */
+      cinematica() {
+        if (randInt(1, 2) === 1) {
+          const v0 = randStep(18, 42, 2);
+          const ang = pickRandom([25, 30, 35, 37, 40, 45, 50, 53, 60]);
+          const rad = ang * Math.PI / 180;
+          const s = r(Math.sin(rad), 4), c = r(Math.cos(rad), 4);
+          const v0x = r(v0 * c, 2), v0y = r(v0 * s, 2);
+
+          if (Math.random() < 0.6) {
+            const t = r(2 * v0y / 9.8, 2);
+            const x = r(v0x * t, 2);
+            return {
+              subject: 'Física', badgeClass: PHYS, subtopic: 'Cinemática · Tiro parabólico', level: 'Nivel: 1.º Bachillerato',
+              statement: `
+                <p>Desde una superficie horizontal se lanza un proyectil con una velocidad inicial de módulo <strong>v<sub>0</sub> = ${fd(v0, 1)} m/s</strong> formando un ángulo de <strong>α = ${ang}°</strong> con la horizontal.</p>
+                <p>Despreciando el rozamiento con el aire, calcula el <strong>alcance horizontal (x)</strong> del proyectil, es decir, la distancia horizontal a la que vuelve a impactar contra el suelo.</p>`,
+              constants: `Datos: g = 9,8 m/s² · sen(${ang}°) = ${fx(s, 4)} · cos(${ang}°) = ${fx(c, 4)}`,
+              prompt: 'Alcance horizontal (x):', unit: 'm', expected: x, tol: TOL_REL,
+              errors: [
+                { v: r(v0x * r(v0y / 9.8, 2), 2), msg: 'Parece que has usado el tiempo de subida. El tiempo de vuelo completo (hasta que y = 0) es el doble.' }
+              ],
+              hint: `
+                <p>El tiro parabólico es la composición de dos movimientos independientes:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li><strong>Eje X (MRU):</strong> v<sub>0x</sub> = v<sub>0</sub> · cos(α) → x(t) = v<sub>0x</sub> · t</li>
+                  <li><strong>Eje Y (MRUA):</strong> v<sub>0y</sub> = v<sub>0</sub> · sen(α) → y(t) = v<sub>0y</sub> · t − ½ · g · t²</li>
+                </ul>
+                <p class="mt-1">Calcula el tiempo de vuelo imponiendo la llegada al suelo (<strong>y = 0</strong> con t &gt; 0) y sustitúyelo en la ecuación de la posición horizontal.</p>`,
+              solution: `
+                <p><strong>1. Descomposición de la velocidad inicial:</strong><br>
+                v<sub>0x</sub> = v<sub>0</sub> · cos(${ang}°) = ${fd(v0, 1)} · ${fx(c, 4)} = <strong>${fx(v0x)} m/s</strong><br>
+                v<sub>0y</sub> = v<sub>0</sub> · sen(${ang}°) = ${fd(v0, 1)} · ${fx(s, 4)} = <strong>${fx(v0y)} m/s</strong></p>
+                <p><strong>2. Tiempo de vuelo:</strong><br>
+                Al volver al suelo, y = 0: 0 = v<sub>0y</sub> · t − ½ · g · t² ⇒ t · (v<sub>0y</sub> − ½ · g · t) = 0<br>
+                Descartando t = 0 (instante del lanzamiento):<br>
+                t<sub>vuelo</sub> = 2 · v<sub>0y</sub> / g = 2 · ${fx(v0y)} / 9,8 = <strong>${fx(t)} s</strong></p>
+                <p><strong>3. Alcance horizontal:</strong><br>
+                x = v<sub>0x</sub> · t<sub>vuelo</sub> = ${fx(v0x)} m/s · ${fx(t)} s = <strong class="text-brand-700">${fx(x)} m</strong></p>`
+            };
+          }
+
+          const v0y2 = r(v0y * v0y, 2);
+          const h = r(v0y2 / 19.6, 2);
+          return {
+            subject: 'Física', badgeClass: PHYS, subtopic: 'Cinemática · Tiro parabólico', level: 'Nivel: 1.º Bachillerato',
+            statement: `
+              <p>Un balón es golpeado desde el suelo con una rapidez inicial de <strong>v<sub>0</sub> = ${fd(v0, 1)} m/s</strong> y un ángulo de elevación de <strong>α = ${ang}°</strong> respecto a la horizontal.</p>
+              <p>Suponiendo despreciable la resistencia del aire, determina la <strong>altura máxima (y<sub>máx</sub>)</strong> que alcanza sobre el suelo.</p>`,
+            constants: `Datos: g = 9,8 m/s² · sen(${ang}°) = ${fx(s, 4)}`,
+            prompt: 'Altura máxima alcanzada (y<sub>máx</sub>):', unit: 'm', expected: h, tol: TOL_REL,
+            errors: [
+              { v: r(v0 * v0 / 19.6, 2), msg: 'Has usado el módulo v<sub>0</sub>. En el eje vertical solo interviene la componente v<sub>0y</sub> = v<sub>0</sub> · sen(α).' },
+              { v: r(v0y2 / 9.8, 2), msg: 'Revisa el despeje: en v<sub>y</sub>² = v<sub>0y</sub>² − 2 · g · y aparece el factor 2.' }
+            ],
+            hint: `
+              <p>En el punto más alto de la trayectoria la componente vertical de la velocidad se anula (<strong>v<sub>y</sub> = 0</strong>).</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Componente vertical inicial: <strong>v<sub>0y</sub> = v<sub>0</sub> · sen(α)</strong></li>
+                <li>Ecuación del eje vertical sin tiempo: <strong>v<sub>y</sub>² = v<sub>0y</sub>² − 2 · g · y</strong></li>
+              </ul>`,
+            solution: `
+              <p><strong>1. Componente vertical de la velocidad inicial:</strong><br>
+              v<sub>0y</sub> = v<sub>0</sub> · sen(${ang}°) = ${fd(v0, 1)} · ${fx(s, 4)} = <strong>${fx(v0y)} m/s</strong></p>
+              <p><strong>2. Condición de altura máxima (v<sub>y</sub> = 0):</strong><br>
+              0 = v<sub>0y</sub>² − 2 · g · y<sub>máx</sub> ⇒ y<sub>máx</sub> = v<sub>0y</sub>² / (2 · g)</p>
+              <p><strong>3. Cálculo:</strong><br>
+              y<sub>máx</sub> = (${fx(v0y)})² / (2 · 9,8) = ${fx(v0y2)} / 19,6 = <strong class="text-brand-700">${fx(h)} m</strong></p>`
+          };
+        }
+
+        // MRU + MRUA: distancia de detención
+        const vKmh = pickRandom([72, 90, 108, 126]);
+        const v0 = vKmh / 3.6;
+        const tr = randStep(0.6, 1.2, 0.2);
+        const a = randStep(4.0, 7.5, 0.5);
+        const dR = r(v0 * tr, 2);
+        const dF = r(v0 * v0 / (2 * a), 2);
+        const dT = r(dR + dF, 2);
+        return {
+          subject: 'Física', badgeClass: PHYS, subtopic: 'Cinemática · MRU y MRUA (frenado)', level: 'Nivel: 4.º ESO / 1.º Bachillerato',
+          statement: `
+            <p>Un automóvil circula por una carretera recta a una velocidad constante de <strong>${vKmh} km/h</strong> cuando el conductor observa un obstáculo en la calzada.</p>
+            <p>Si el tiempo de reacción del conductor es <strong>t<sub>r</sub> = ${fd(tr, 1)} s</strong> y, una vez accionados los frenos, el vehículo decelera uniformemente a razón de <strong>${fd(a, 1)} m/s²</strong> hasta detenerse, calcula la <strong>distancia total de detención</strong> desde que percibe el peligro.</p>`,
+          constants: 'Conversión: 1 m/s = 3,6 km/h · Velocidad final: v = 0 m/s',
+          prompt: 'Distancia total de detención (d<sub>total</sub>):', unit: 'm', expected: dT, tol: TOL_REL,
+          errors: [
+            { v: dF, msg: 'Solo has calculado la distancia de frenado. Falta sumar lo que recorre el coche durante el tiempo de reacción.' },
+            { v: r(vKmh * tr + vKmh * vKmh / (2 * a), 2), msg: 'Parece que has trabajado con la velocidad en km/h. Pásala antes a m/s.' }
+          ],
+          hint: `
+            <p>Divide el movimiento en dos tramos y trabaja en unidades del S.I. (<strong>m/s, m, s</strong>):</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Tramo 1, reacción (MRU):</strong> d<sub>1</sub> = v<sub>0</sub> · t<sub>r</sub></li>
+              <li><strong>Tramo 2, frenado (MRUA, a = −${fd(a, 1)} m/s²):</strong> v² − v<sub>0</sub>² = 2 · a · d<sub>2</sub></li>
+            </ul>`,
+          solution: `
+            <p><strong>1. Cambio de unidades:</strong><br>
+            v<sub>0</sub> = ${vKmh} km/h · (1000 m / 3600 s) = <strong>${fd(v0, 1)} m/s</strong></p>
+            <p><strong>2. Distancia durante el tiempo de reacción (MRU):</strong><br>
+            d<sub>reacción</sub> = v<sub>0</sub> · t<sub>r</sub> = ${fd(v0, 1)} · ${fd(tr, 1)} = <strong>${fx(dR)} m</strong></p>
+            <p><strong>3. Distancia de frenado (MRUA):</strong><br>
+            0 = v<sub>0</sub>² − 2 · ${fd(a, 1)} · d<sub>frenado</sub> ⇒ d<sub>frenado</sub> = ${fd(v0 * v0, 1)} / ${fd(2 * a, 1)} = <strong>${fx(dF)} m</strong></p>
+            <p><strong>4. Distancia total:</strong><br>
+            d<sub>total</sub> = ${fx(dR)} + ${fx(dF)} = <strong class="text-brand-700">${fx(dT)} m</strong></p>`
+        };
+      },
+
+      /* 2. DINÁMICA */
+      dinamica() {
+        if (randInt(1, 2) === 1) {
+          const m = randStep(4, 20, 2);
+          const ang = pickRandom([30, 35, 37, 40, 45, 50]);
+          const mu = randStep(0.10, 0.30, 0.05);
+          const rad = ang * Math.PI / 180;
+          const s = r(Math.sin(rad), 4), c = r(Math.cos(rad), 4);
+          const P = r(m * 9.8, 2), Px = r(P * s, 2), Py = r(P * c, 2), Fr = r(mu * Py, 2);
+          const acc = r((Px - Fr) / m, 2);
+          return {
+            subject: 'Física', badgeClass: PHYS, subtopic: 'Dinámica · Plano inclinado con rozamiento', level: 'Nivel: 4.º ESO / 1.º Bachillerato',
+            statement: `
+              <p>Se deja en libertad un bloque de masa <strong>m = ${fd(m, 1)} kg</strong> en la parte superior de un plano inclinado que forma un ángulo de <strong>α = ${ang}°</strong> con la horizontal.</p>
+              <p>Sabiendo que el coeficiente de rozamiento dinámico entre el bloque y el plano es <strong>μ = ${fx(mu)}</strong>, calcula el módulo de la <strong>aceleración (a)</strong> con la que desciende el bloque.</p>`,
+            constants: `Datos: g = 9,8 m/s² · sen(${ang}°) = ${fx(s, 4)} · cos(${ang}°) = ${fx(c, 4)}`,
+            prompt: 'Aceleración de descenso (a):', unit: 'm/s²', expected: acc, tol: TOL_REL,
+            errors: [
+              { v: r(9.8 * s, 2), msg: 'Ese sería el resultado sin rozamiento. Falta restar la fuerza de rozamiento.' },
+              { v: r((Px + Fr) / m, 2), msg: 'Revisa el sentido del rozamiento: al bajar, se opone al movimiento (hacia arriba del plano).' }
+            ],
+            hint: `
+              <p>Toma ejes paralelo (X) y perpendicular (Y) al plano y aplica la segunda ley de Newton:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Eje perpendicular:</strong> N = P<sub>y</sub> = m · g · cos(α)</li>
+                <li><strong>Rozamiento (opuesto al descenso):</strong> F<sub>r</sub> = μ · N</li>
+                <li><strong>Eje paralelo:</strong> P<sub>x</sub> − F<sub>r</sub> = m · a, con P<sub>x</sub> = m · g · sen(α)</li>
+              </ul>`,
+            solution: `
+              <p><strong>1. Peso y sus componentes:</strong><br>
+              P = m · g = ${fd(m, 1)} · 9,8 = <strong>${fx(P)} N</strong><br>
+              P<sub>x</sub> = P · sen(${ang}°) = ${fx(P)} · ${fx(s, 4)} = <strong>${fx(Px)} N</strong><br>
+              P<sub>y</sub> = P · cos(${ang}°) = ${fx(P)} · ${fx(c, 4)} = <strong>${fx(Py)} N</strong></p>
+              <p><strong>2. Normal y rozamiento:</strong><br>
+              ΣF<sub>y</sub> = 0 ⇒ N = P<sub>y</sub> = <strong>${fx(Py)} N</strong><br>
+              F<sub>r</sub> = μ · N = ${fx(mu)} · ${fx(Py)} = <strong>${fx(Fr)} N</strong> (hacia arriba del plano)</p>
+              <p><strong>3. Segunda ley de Newton en el eje del movimiento:</strong><br>
+              P<sub>x</sub> − F<sub>r</sub> = m · a ⇒ ${fx(Px)} − ${fx(Fr)} = ${fd(m, 1)} · a<br>
+              a = ${fx(r(Px - Fr, 2))} / ${fd(m, 1)} = <strong class="text-brand-700">${fx(acc)} m/s²</strong></p>`
+          };
+        }
+
+        const m = randStep(5, 25, 5);
+        const ang = pickRandom([20, 25, 30, 35]);
+        const mu = randStep(0.15, 0.35, 0.05);
+        const a = randStep(0.8, 2.4, 0.2);
+        const rad = ang * Math.PI / 180;
+        const s = r(Math.sin(rad), 4), c = r(Math.cos(rad), 4);
+        const P = r(m * 9.8, 2), Px = r(P * s, 2), Py = r(P * c, 2), Fr = r(mu * Py, 2);
+        const ma = r(m * a, 2);
+        const F = r(ma + Px + Fr, 2);
+        return {
+          subject: 'Física', badgeClass: PHYS, subtopic: 'Dinámica · Ascenso por plano inclinado', level: 'Nivel: 1.º Bachillerato',
+          statement: `
+            <p>Queremos arrastrar hacia arriba una caja de masa <strong>m = ${fd(m, 1)} kg</strong> por una rampa inclinada <strong>α = ${ang}°</strong> respecto a la horizontal, aplicándole una fuerza <strong>F</strong> paralela al plano y dirigida hacia arriba.</p>
+            <p>Si el coeficiente de rozamiento cinético entre la caja y la rampa es <strong>μ = ${fx(mu)}</strong>, determina la fuerza <strong>F</strong> necesaria para que la caja ascienda con una aceleración constante de <strong>a = ${fd(a, 1)} m/s²</strong>.</p>`,
+          constants: `Datos: g = 9,8 m/s² · sen(${ang}°) = ${fx(s, 4)} · cos(${ang}°) = ${fx(c, 4)}`,
+          prompt: 'Fuerza aplicada paralela al plano (F):', unit: 'N', expected: F, tol: TOL_REL,
+          errors: [
+            { v: r(ma + Px - Fr, 2), msg: 'Revisa el sentido del rozamiento: al subir, el rozamiento apunta hacia abajo del plano.' },
+            { v: r(ma + Fr, 2), msg: 'Falta la componente del peso paralela al plano (P<sub>x</sub>), que también se opone a la subida.' },
+            { v: r(ma + Px, 2), msg: 'Falta la fuerza de rozamiento.' }
+          ],
+          hint: `
+            <p>Al subir, tanto la componente tangencial del peso (<strong>P<sub>x</sub></strong>) como el rozamiento (<strong>F<sub>r</sub></strong>) se oponen al movimiento:</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Normal:</strong> N = m · g · cos(α)</li>
+              <li><strong>Rozamiento:</strong> F<sub>r</sub> = μ · N (hacia abajo del plano)</li>
+              <li><strong>Ecuación del movimiento:</strong> F − P<sub>x</sub> − F<sub>r</sub> = m · a</li>
+            </ul>`,
+          solution: `
+            <p><strong>1. Componentes del peso:</strong><br>
+            P = m · g = ${fd(m, 1)} · 9,8 = <strong>${fx(P)} N</strong><br>
+            P<sub>x</sub> = ${fx(P)} · ${fx(s, 4)} = <strong>${fx(Px)} N</strong> · P<sub>y</sub> = ${fx(P)} · ${fx(c, 4)} = <strong>${fx(Py)} N</strong></p>
+            <p><strong>2. Normal y rozamiento:</strong><br>
+            N = P<sub>y</sub> = <strong>${fx(Py)} N</strong> · F<sub>r</sub> = μ · N = ${fx(mu)} · ${fx(Py)} = <strong>${fx(Fr)} N</strong> (hacia abajo)</p>
+            <p><strong>3. Despeje de F:</strong><br>
+            F − P<sub>x</sub> − F<sub>r</sub> = m · a ⇒ F = m · a + P<sub>x</sub> + F<sub>r</sub><br>
+            F = ${fd(m, 1)} · ${fd(a, 1)} + ${fx(Px)} + ${fx(Fr)} = ${fx(ma)} + ${fx(Px)} + ${fx(Fr)} = <strong class="text-brand-700">${fx(F)} N</strong></p>`
+        };
+      },
+
+      /* 3. ESTEQUIOMETRÍA */
+      estequiometria() {
+        const variant = randInt(1, 3);
+
+        if (variant === 1) {
+          // N2 + 3 H2 -> 2 NH3 (reactivo limitante)
+          const mN2 = randStep(28, 112, 14), mH2 = randStep(6, 30, 3);
+          const nN2 = r(mN2 / 28, 3), nH2 = r(mH2 / 2, 3);
+          const need = r(nN2 * 3, 3);
+          const n2Lim = nH2 >= need;
+          const nNH3 = n2Lim ? r(nN2 * 2, 3) : r(nH2 * 2 / 3, 3);
+          const mNH3 = r(nNH3 * 17, 2);
+          const wrong = n2Lim ? r(r(nH2 * 2 / 3, 3) * 17, 2) : r(r(nN2 * 2, 3) * 17, 2);
+          const limText = nH2 === need
+            ? `Disponemos exactamente de ${fd(nH2, 3)} mol de H<sub>2</sub>: los reactivos están en <strong>proporción estequiométrica</strong> y ambos se consumen por completo.`
+            : n2Lim
+            ? `Disponemos de ${fd(nH2, 3)} mol de H<sub>2</sub> (sobra), así que el <strong>reactivo limitante es el N<sub>2</sub></strong>.`
+            : `Solo disponemos de ${fd(nH2, 3)} mol de H<sub>2</sub>, así que el <strong>reactivo limitante es el H<sub>2</sub></strong>.`;
+          return {
+            subject: 'Química', badgeClass: CHEM, subtopic: 'Estequiometría · Reactivo limitante', level: 'Nivel: 4.º ESO / 1.º Bachillerato',
+            statement: `
+              <p>En un reactor se introducen <strong>${fd(mN2, 1)} g de nitrógeno (N<sub>2</sub>)</strong> y <strong>${fd(mH2, 1)} g de hidrógeno (H<sub>2</sub>)</strong> para sintetizar amoníaco según la reacción ajustada:</p>
+              <p class="chem-eq bg-slate-100/80 border border-slate-200 rounded-lg px-3.5 py-2 text-center font-semibold text-slate-900">N<sub>2</sub> (g) + 3 H<sub>2</sub> (g) → 2 NH<sub>3</sub> (g)</p>
+              <p>Suponiendo un rendimiento del 100 %, determina la <strong>masa máxima de amoníaco (NH<sub>3</sub>)</strong> que se puede obtener.</p>`,
+            constants: 'Masas atómicas: M(N) = 14,0 g/mol · M(H) = 1,0 g/mol',
+            prompt: 'Masa máxima de NH<sub>3</sub> obtenida:', unit: 'g', expected: mNH3, tol: TOL_REL,
+            errors: [{ v: wrong, msg: 'Has calculado a partir del reactivo que está en exceso. El producto se calcula siempre con el reactivo limitante.' }],
+            hint: `
+              <ol class="list-decimal pl-5 space-y-1">
+                <li>Pasa las masas a moles: <strong>M(N<sub>2</sub>) = 28,0 g/mol</strong>, <strong>M(H<sub>2</sub>) = 2,0 g/mol</strong>.</li>
+                <li>Compara con la proporción de la ecuación (<strong>1 mol N<sub>2</sub> : 3 mol H<sub>2</sub></strong>) para encontrar el limitante.</li>
+                <li>Calcula el NH<sub>3</sub> (<strong>M = 17,0 g/mol</strong>) a partir del limitante.</li>
+              </ol>`,
+            solution: `
+              <p><strong>1. Moles iniciales:</strong><br>
+              n(N<sub>2</sub>) = ${fd(mN2, 1)} g / 28,0 g/mol = <strong>${fd(nN2, 3)} mol</strong><br>
+              n(H<sub>2</sub>) = ${fd(mH2, 1)} g / 2,0 g/mol = <strong>${fd(nH2, 3)} mol</strong></p>
+              <p><strong>2. Reactivo limitante:</strong><br>
+              Para consumir ${fd(nN2, 3)} mol de N<sub>2</sub> hacen falta ${fd(nN2, 3)} · 3 = <strong>${fd(need, 3)} mol de H<sub>2</sub></strong>. ${limText}</p>
+              <p><strong>3. Masa de NH<sub>3</sub>:</strong><br>
+              ${n2Lim
+                ? `n(NH<sub>3</sub>) = ${fd(nN2, 3)} mol N<sub>2</sub> · (2 mol NH<sub>3</sub> / 1 mol N<sub>2</sub>) = <strong>${fd(nNH3, 3)} mol</strong>`
+                : `n(NH<sub>3</sub>) = ${fd(nH2, 3)} mol H<sub>2</sub> · (2 mol NH<sub>3</sub> / 3 mol H<sub>2</sub>) = <strong>${fd(nNH3, 3)} mol</strong>`}<br>
+              m(NH<sub>3</sub>) = ${fd(nNH3, 3)} mol · 17,0 g/mol = <strong class="text-brand-700">${fx(mNH3)} g</strong></p>`
+          };
+        }
+
+        if (variant === 2) {
+          // CaCO3 -> CaO + CO2 (rendimiento)
+          const mC = randStep(50, 250, 25);
+          const y = pickRandom([75, 80, 82, 85, 90]);
+          const n = r(mC / 100, 3);
+          const mT = r(n * 56, 2);
+          const mR = r(mT * y / 100, 2);
+          return {
+            subject: 'Química', badgeClass: CHEM, subtopic: 'Estequiometría · Rendimiento de reacción', level: 'Nivel: 4.º ESO / 1.º Bachillerato',
+            statement: `
+              <p>Al calentar fuertemente <strong>${fd(mC, 1)} g de carbonato de calcio puro (CaCO<sub>3</sub>)</strong>, se descompone en óxido de calcio (CaO) y dióxido de carbono (CO<sub>2</sub>):</p>
+              <p class="chem-eq bg-slate-100/80 border border-slate-200 rounded-lg px-3.5 py-2 text-center font-semibold text-slate-900">CaCO<sub>3</sub> (s) → CaO (s) + CO<sub>2</sub> (g)</p>
+              <p>Si el <strong>rendimiento del proceso es del ${y} %</strong>, calcula la masa de <strong>óxido de calcio (CaO)</strong> obtenida realmente.</p>`,
+            constants: 'Masas atómicas: M(Ca) = 40,0 g/mol · M(C) = 12,0 g/mol · M(O) = 16,0 g/mol',
+            prompt: 'Masa real de CaO obtenida:', unit: 'g', expected: mR, tol: TOL_REL,
+            errors: [
+              { v: mT, msg: 'Esa es la masa teórica (rendimiento del 100 %). Falta aplicar el rendimiento.' },
+              { v: r(mT * 100 / y, 2), msg: 'Has dividido entre el rendimiento. La masa real es menor que la teórica: hay que multiplicar por el tanto por uno.' }
+            ],
+            hint: `
+              <ol class="list-decimal pl-5 space-y-1">
+                <li>Masas molares: <strong>M(CaCO<sub>3</sub>) = 100,0 g/mol</strong> y <strong>M(CaO) = 56,0 g/mol</strong>.</li>
+                <li>Calcula la <strong>masa teórica</strong> de CaO (proporción 1 : 1).</li>
+                <li>Multiplica por el rendimiento (<strong>${y}/100</strong>) para obtener la masa real.</li>
+              </ol>`,
+            solution: `
+              <p><strong>1. Masas molares y moles de CaCO<sub>3</sub>:</strong><br>
+              M(CaCO<sub>3</sub>) = 40,0 + 12,0 + 3 · 16,0 = 100,0 g/mol · M(CaO) = 40,0 + 16,0 = 56,0 g/mol<br>
+              n(CaCO<sub>3</sub>) = ${fd(mC, 1)} g / 100,0 g/mol = <strong>${fd(n, 3)} mol</strong></p>
+              <p><strong>2. Masa teórica de CaO (1 mol CaCO<sub>3</sub> → 1 mol CaO):</strong><br>
+              m(CaO)<sub>teórica</sub> = ${fd(n, 3)} mol · 56,0 g/mol = <strong>${fx(mT)} g</strong></p>
+              <p><strong>3. Aplicación del rendimiento:</strong><br>
+              m(CaO)<sub>real</sub> = ${fx(mT)} · (${y} / 100) = <strong class="text-brand-700">${fx(mR)} g</strong></p>`
+          };
+        }
+
+        // Fe2O3 + 3 CO -> 2 Fe + 3 CO2 (limitante + rendimiento)
+        const mOx = pickRandom([100, 150, 200, 250]);
+        const mCO = randStep(42, 140, 14);
+        const y = pickRandom([70, 75, 80, 85, 90]);
+        const nOx = r(mOx / 159.6, 3), nCO = r(mCO / 28, 3);
+        const needCO = r(nOx * 3, 3);
+        const oxLim = nCO >= needCO;
+        const nFeLim = oxLim ? r(nOx * 2, 3) : r(nCO * 2 / 3, 3);
+        const nFeExc = oxLim ? r(nCO * 2 / 3, 3) : r(nOx * 2, 3);
+        const mT = r(nFeLim * 55.8, 2);
+        const mR = r(mT * y / 100, 2);
+        const limText = nCO === needCO
+          ? `Disponemos exactamente de ${fd(nCO, 3)} mol de CO: los reactivos están en <strong>proporción estequiométrica</strong> y ambos se consumen por completo.`
+          : oxLim
+          ? `Disponemos de ${fd(nCO, 3)} mol de CO (sobra), así que el <strong>reactivo limitante es el Fe<sub>2</sub>O<sub>3</sub></strong>.`
+          : `Solo disponemos de ${fd(nCO, 3)} mol de CO, así que el <strong>reactivo limitante es el CO</strong>.`;
+        return {
+          subject: 'Química', badgeClass: CHEM, subtopic: 'Estequiometría · Reactivo limitante y rendimiento', level: 'Nivel: 1.º Bachillerato',
+          statement: `
+            <p>En un alto horno se hacen reaccionar <strong>${mOx} g de óxido de hierro(III) (Fe<sub>2</sub>O<sub>3</sub>)</strong> con <strong>${fd(mCO, 1)} g de monóxido de carbono (CO)</strong>:</p>
+            <p class="chem-eq bg-slate-100/80 border border-slate-200 rounded-lg px-3.5 py-2 text-center font-semibold text-slate-900">Fe<sub>2</sub>O<sub>3</sub> (s) + 3 CO (g) → 2 Fe (s) + 3 CO<sub>2</sub> (g)</p>
+            <p>Si el <strong>rendimiento del proceso es del ${y} %</strong>, calcula la <strong>masa de hierro</strong> obtenida realmente.</p>`,
+          constants: 'Masas atómicas: M(Fe) = 55,8 g/mol · M(C) = 12,0 g/mol · M(O) = 16,0 g/mol',
+          prompt: 'Masa real de Fe obtenida:', unit: 'g', expected: mR, tol: TOL_REL,
+          errors: [
+            { v: mT, msg: 'Esa es la masa teórica. Falta aplicar el rendimiento del proceso.' },
+            { v: r(r(nFeExc * 55.8, 2) * y / 100, 2), msg: 'Has calculado a partir del reactivo en exceso. Identifica primero el reactivo limitante.' },
+            { v: r(nFeExc * 55.8, 2), msg: 'Has calculado a partir del reactivo en exceso y además falta aplicar el rendimiento.' }
+          ],
+          hint: `
+            <ol class="list-decimal pl-5 space-y-1">
+              <li>Masas molares: <strong>M(Fe<sub>2</sub>O<sub>3</sub>) = 159,6 g/mol</strong>, <strong>M(CO) = 28,0 g/mol</strong>.</li>
+              <li>Determina el <strong>reactivo limitante</strong> con la proporción <strong>1 : 3</strong>.</li>
+              <li>Calcula la masa teórica de Fe a partir del limitante y aplica después el <strong>rendimiento</strong>.</li>
+            </ol>`,
+          solution: `
+            <p><strong>1. Masas molares y moles iniciales:</strong><br>
+            M(Fe<sub>2</sub>O<sub>3</sub>) = 2 · 55,8 + 3 · 16,0 = 159,6 g/mol · M(CO) = 12,0 + 16,0 = 28,0 g/mol<br>
+            n(Fe<sub>2</sub>O<sub>3</sub>) = ${mOx} g / 159,6 g/mol = <strong>${fd(nOx, 3)} mol</strong><br>
+            n(CO) = ${fd(mCO, 1)} g / 28,0 g/mol = <strong>${fd(nCO, 3)} mol</strong></p>
+            <p><strong>2. Reactivo limitante:</strong><br>
+            Para consumir ${fd(nOx, 3)} mol de Fe<sub>2</sub>O<sub>3</sub> hacen falta ${fd(nOx, 3)} · 3 = <strong>${fd(needCO, 3)} mol de CO</strong>. ${limText}</p>
+            <p><strong>3. Masa teórica de Fe:</strong><br>
+            ${oxLim
+              ? `n(Fe) = ${fd(nOx, 3)} mol Fe<sub>2</sub>O<sub>3</sub> · (2 mol Fe / 1 mol Fe<sub>2</sub>O<sub>3</sub>) = <strong>${fd(nFeLim, 3)} mol</strong>`
+              : `n(Fe) = ${fd(nCO, 3)} mol CO · (2 mol Fe / 3 mol CO) = <strong>${fd(nFeLim, 3)} mol</strong>`}<br>
+            m(Fe)<sub>teórica</sub> = ${fd(nFeLim, 3)} mol · 55,8 g/mol = <strong>${fx(mT)} g</strong></p>
+            <p><strong>4. Aplicación del rendimiento:</strong><br>
+            m(Fe)<sub>real</sub> = ${fx(mT)} · (${y} / 100) = <strong class="text-brand-700">${fx(mR)} g</strong></p>`
+        };
+      },
+
+      /* 4. DISOLUCIONES Y ÁCIDO-BASE */
+      disoluciones() {
+        if (randInt(1, 2) === 1) {
+          const volMl = pickRandom([250, 500, 1000]);
+          const volL = volMl / 1000;
+          const M = randStep(0.20, 1.00, 0.10);
+          const acid = pickRandom([
+            { name: 'ácido clorhídrico', f: 'HCl', mm: 36.5, d: 1.18, p: 36 },
+            { name: 'ácido nítrico', f: 'HNO<sub>3</sub>', mm: 63.0, d: 1.40, p: 65 },
+            { name: 'ácido sulfúrico', f: 'H<sub>2</sub>SO<sub>4</sub>', mm: 98.0, d: 1.84, p: 96 }
+          ]);
+          const n = r(M * volL, 3);
+          const mPure = r(n * acid.mm, 2);
+          const mCom = r(mPure * 100 / acid.p, 2);
+          const V = r(mCom / acid.d, 2);
+          return {
+            subject: 'Química', badgeClass: CHEM, subtopic: 'Disoluciones · Riqueza y densidad', level: 'Nivel: 1.º / 2.º Bachillerato',
+            statement: `
+              <p>En el laboratorio se desea preparar <strong>${volMl} mL</strong> de una disolución acuosa de <strong>${acid.name} (${acid.f})</strong> de concentración <strong>${fx(M)} M</strong>.</p>
+              <p>Se dispone de un frasco comercial cuya etiqueta indica una <strong>riqueza en masa del ${acid.p} %</strong> y una <strong>densidad de ${fx(acid.d)} g/mL</strong>. Calcula el <strong>volumen de ácido comercial</strong> que debe medirse con la pipeta.</p>`,
+            constants: `Masa molar: M(${acid.f}) = ${fx(acid.mm, 1)} g/mol`,
+            prompt: 'Volumen de ácido comercial necesario:', unit: 'mL', expected: V, tol: TOL_REL,
+            errors: [
+              { v: r(mPure / acid.d, 2), msg: 'Falta tener en cuenta la riqueza: el ácido comercial no es puro.' },
+              { v: mCom, msg: 'Eso es la masa de ácido comercial (en g). Divide entre la densidad para obtener el volumen.' },
+              { v: mPure, msg: 'Eso es la masa de soluto puro. Faltan la riqueza y la densidad.' }
+            ],
+            hint: `
+              <ol class="list-decimal pl-5 space-y-1">
+                <li>Moles de soluto necesarios: <strong>n = M · V(L)</strong>.</li>
+                <li>Pásalos a <strong>gramos de soluto puro</strong> con la masa molar.</li>
+                <li>Aplica la <strong>riqueza (${acid.p} %)</strong> para obtener los gramos de disolución comercial.</li>
+                <li>Divide entre la <strong>densidad (${fx(acid.d)} g/mL)</strong> para obtener el volumen.</li>
+              </ol>`,
+            solution: `
+              <p><strong>1. Moles y masa de soluto puro:</strong><br>
+              V = ${volMl} mL = ${fd(volL, 3)} L<br>
+              n = M · V = ${fx(M)} mol/L · ${fd(volL, 3)} L = <strong>${fd(n, 3)} mol</strong><br>
+              m<sub>pura</sub> = ${fd(n, 3)} mol · ${fx(acid.mm, 1)} g/mol = <strong>${fx(mPure)} g</strong></p>
+              <p><strong>2. Masa de ácido comercial (riqueza ${acid.p} %):</strong><br>
+              m<sub>comercial</sub> = ${fx(mPure)} · (100 / ${acid.p}) = <strong>${fx(mCom)} g</strong></p>
+              <p><strong>3. Volumen de ácido comercial:</strong><br>
+              V = m / ρ = ${fx(mCom)} g / ${fx(acid.d)} g/mL = <strong class="text-brand-700">${fx(V)} mL</strong></p>`
+          };
+        }
+
+        const mass = randStep(0.20, 1.80, 0.20);
+        const volMl = pickRandom([250, 500, 1000]);
+        const volL = volMl / 1000;
+        const volNote = volMl !== 1000;
+
+        if (Math.random() < 0.5) {
+          const sp = pickRandom([
+            { name: 'ácido clorhídrico', f: 'HCl', anion: 'Cl<sup>−</sup>', mm: 36.5 },
+            { name: 'ácido nítrico', f: 'HNO<sub>3</sub>', anion: 'NO<sub>3</sub><sup>−</sup>', mm: 63.0 }
+          ]);
+          const n = sig3(mass / sp.mm);
+          const c = sig3(n / volL);
+          const pH = r(-Math.log10(c), 2);
+          const errors = [];
+          if (volNote) errors.push({ v: r(-Math.log10(n / volMl), 2), msg: 'Revisa el volumen: para la molaridad debe estar en litros.' });
+          return {
+            subject: 'Química', badgeClass: CHEM, subtopic: 'Ácido-Base · pH de ácido fuerte', level: 'Nivel: 2.º Bachillerato',
+            statement: `
+              <p>Se disuelven <strong>${fd(mass, 2)} g de ${sp.name} (${sp.f})</strong> en agua destilada hasta completar <strong>${volMl} mL</strong> de disolución a 25 °C.</p>
+              <p>Sabiendo que el ${sp.f} es un <strong>ácido fuerte</strong> totalmente disociado, calcula el <strong>pH</strong> de la disolución.</p>`,
+            constants: `Masa molar: M(${sp.f}) = ${fx(sp.mm, 1)} g/mol`,
+            prompt: 'pH de la disolución:', unit: 'pH', expected: pH, tol: TOL_PH, errors,
+            hint: `
+              <p>Al ser un ácido monoprótico fuerte, su ionización es total:</p>
+              <p class="font-mono text-xs sm:text-sm bg-amber-100/70 px-3 py-1.5 rounded-lg inline-block">${sp.f} (ac) + H<sub>2</sub>O (l) → H<sub>3</sub>O<sup>+</sup> (ac) + ${sp.anion} (ac)</p>
+              <p class="mt-1">Calcula la concentración (<strong>c = n / V</strong>); entonces <strong>[H<sub>3</sub>O<sup>+</sup>] = c</strong> y <strong>pH = −log[H<sub>3</sub>O<sup>+</sup>]</strong>.</p>`,
+            solution: `
+              <p><strong>1. Concentración molar del ácido:</strong><br>
+              n = ${fd(mass, 2)} g / ${fx(sp.mm, 1)} g/mol = <strong>${fs(n)} mol</strong><br>
+              c = n / V = ${fs(n)} mol / ${fd(volL, 3)} L = <strong>${fs(c)} mol/L</strong></p>
+              <p><strong>2. Disociación completa:</strong><br>
+              ${sp.f} + H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + ${sp.anion} ⇒ [H<sub>3</sub>O<sup>+</sup>] = c = <strong>${fs(c)} M</strong></p>
+              <p><strong>3. pH:</strong><br>
+              pH = −log(${fs(c)}) = <strong class="text-brand-700">${fx(pH)}</strong></p>`
+          };
+        }
+
+        const sp = pickRandom([
+          { name: 'hidróxido de sodio', f: 'NaOH', cation: 'Na<sup>+</sup>', mm: 40.0, k: 1 },
+          { name: 'hidróxido de potasio', f: 'KOH', cation: 'K<sup>+</sup>', mm: 56.1, k: 1 },
+          { name: 'hidróxido de bario', f: 'Ba(OH)<sub>2</sub>', cation: 'Ba<sup>2+</sup>', mm: 171.3, k: 2 }
+        ]);
+        const n = sig3(mass / sp.mm);
+        const c = sig3(n / volL);
+        const oh = sig3(c * sp.k);
+        const pOH = r(-Math.log10(oh), 2);
+        const pH = r(14 - pOH, 2);
+        const errors = [{ v: pOH, msg: 'Eso es el pOH. Falta el último paso: pH = 14 − pOH.' }];
+        if (sp.k === 2) errors.push({ v: r(14 + Math.log10(c), 2), msg: 'Cada unidad de Ba(OH)<sub>2</sub> libera 2 iones OH<sup>−</sup>: [OH<sup>−</sup>] = 2 · c.' });
+        if (volNote) errors.push({ v: r(14 + Math.log10(n * sp.k / volMl), 2), msg: 'Revisa el volumen: para la molaridad debe estar en litros.' });
+        const eq = `${sp.f} (ac) → ${sp.cation} (ac) + ${sp.k > 1 ? sp.k + ' ' : ''}OH<sup>−</sup> (ac)`;
+        return {
+          subject: 'Química', badgeClass: CHEM, subtopic: 'Ácido-Base · pH de base fuerte', level: 'Nivel: 2.º Bachillerato',
+          statement: `
+            <p>Se prepara una disolución acuosa disolviendo <strong>${fd(mass, 2)} g de ${sp.name} (${sp.f})</strong> en agua hasta un volumen total de <strong>${volMl} mL</strong> a 25 °C.</p>
+            <p>Considerando que el ${sp.f} es una <strong>base fuerte</strong> totalmente disociada, calcula el <strong>pH</strong> de la disolución.</p>`,
+          constants: `Masa molar: M(${sp.f}) = ${fx(sp.mm, 1)} g/mol · K<sub>w</sub> (25 °C) = 1,0 · 10<sup>−14</sup> (pH + pOH = 14)`,
+          prompt: 'pH de la disolución:', unit: 'pH', expected: pH, tol: TOL_PH, errors,
+          hint: `
+            <p>Disocia completamente la base teniendo en cuenta su estequiometría:</p>
+            <p class="font-mono text-xs sm:text-sm bg-amber-100/70 px-3 py-1.5 rounded-lg inline-block">${eq}</p>
+            <p class="mt-1">Calcula <strong>[OH<sup>−</sup>]</strong>, luego <strong>pOH = −log[OH<sup>−</sup>]</strong> y finalmente <strong>pH = 14 − pOH</strong>.</p>`,
+          solution: `
+            <p><strong>1. Concentración molar de la base:</strong><br>
+            n = ${fd(mass, 2)} g / ${fx(sp.mm, 1)} g/mol = <strong>${fs(n)} mol</strong><br>
+            c = n / V = ${fs(n)} mol / ${fd(volL, 3)} L = <strong>${fs(c)} mol/L</strong></p>
+            <p><strong>2. Concentración de OH<sup>−</sup>:</strong><br>
+            ${eq}<br>
+            [OH<sup>−</sup>] = ${sp.k > 1 ? '2 · c = 2 · ' + fs(c) + ' = ' : 'c = '}<strong>${fs(oh)} M</strong></p>
+            <p><strong>3. pOH y pH (25 °C):</strong><br>
+            pOH = −log(${fs(oh)}) = <strong>${fx(pOH)}</strong><br>
+            pH = 14 − ${fx(pOH)} = <strong class="text-brand-700">${fx(pH)}</strong></p>`
+        };
+      }
+    };
+
+    /* ==================== ESTADO E INTERFAZ ==================== */
+    const state = { problem: null, solved: false, solutionSeen: false, fails: 0, correct: 0, attempts: 0 };
+    const $ = id => document.getElementById(id);
+    const el = {
+      topic: $('topic-select'), btnNew: $('btn-new'),
+      subject: $('badge-subject'), subtopic: $('badge-subtopic'), level: $('badge-level'),
+      statement: $('problem-statement'), constants: $('problem-constants'), prompt: $('question-prompt'),
+      answer: $('user-answer'), unit: $('answer-unit'), form: $('answer-form'), feedback: $('feedback-box'),
+      tolNote: $('tolerance-note'),
+      btnHint: $('btn-hint'), btnHintText: $('btn-hint-text'), hintPanel: $('hint-panel'), hintContent: $('hint-content'),
+      btnSol: $('btn-solution'), btnSolText: $('btn-solution-text'), solPanel: $('solution-panel'), solContent: $('solution-content'),
+      statCorrect: $('stat-correct'), statAttempts: $('stat-attempts'), statRate: $('stat-rate')
+    };
+
+    const allowed = (x, tol) => tol.abs != null ? tol.abs : Math.max(Math.abs(x) * tol.rel, 0.01);
+
+    function updateStats() {
+      el.statCorrect.textContent = state.correct;
+      el.statAttempts.textContent = state.attempts;
+      el.statRate.textContent = state.attempts ? `${Math.round(100 * state.correct / state.attempts)} %` : '—';
+    }
+
+    function setPanel(btn, label, panel, open, openText, closedText) {
+      panel.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? openText : closedText;
+    }
+
+    function showFeedback(kind, html) {
+      const styles = {
+        ok: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+        bad: 'bg-rose-50 border-rose-300 text-rose-950',
+        warn: 'bg-amber-50 border-amber-300 text-amber-950',
+        info: 'bg-sky-50 border-sky-300 text-sky-950'
+      };
+      el.feedback.className = `mt-5 rounded-xl p-4 border text-sm sm:text-base panel-reveal ${styles[kind]}`;
+      el.feedback.innerHTML = html;
+    }
+
+    function loadNewExercise() {
+      const gen = generators[el.topic.value] || generators.cinematica;
+      const p = gen();
+      Object.assign(state, { problem: p, solved: false, solutionSeen: false, fails: 0 });
+
+      el.subject.textContent = p.subject;
+      el.subject.className = `px-2.5 py-0.5 rounded-md text-xs font-semibold ${p.badgeClass}`;
+      el.subtopic.textContent = p.subtopic;
+      el.level.textContent = p.level;
+      el.statement.innerHTML = p.statement;
+      el.constants.innerHTML = p.constants;
+      el.prompt.innerHTML = p.prompt;
+      el.unit.textContent = p.unit;
+      el.hintContent.innerHTML = p.hint;
+      el.solContent.innerHTML = p.solution;
+      el.tolNote.textContent = p.tol.abs != null
+        ? `Acepta punto o coma decimal. Margen admitido: ±${fd(p.tol.abs, 2)} unidades de pH.`
+        : 'Acepta punto o coma decimal. Margen admitido: ±2 % por redondeos intermedios.';
+
+      el.feedback.classList.add('hidden');
+      el.feedback.innerHTML = '';
+      setPanel(el.btnHint, el.btnHintText, el.hintPanel, false, 'Ocultar pista', 'Ver pista');
+      setPanel(el.btnSol, el.btnSolText, el.solPanel, false, 'Ocultar resolución', 'Ver resolución paso a paso');
+      el.answer.value = '';
+      el.answer.classList.remove('border-emerald-500', 'border-rose-500');
+    }
+
+    function parseInput(raw) {
+      if (!raw) return NaN;
+      const s = raw.trim().replace(/\s+/g, '').replace(',', '.');
+      return /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(s) ? Number(s) : NaN;
+    }
+
+    function handleCheck(ev) {
+      ev.preventDefault();
+      const p = state.problem;
+      if (!p) return;
+      const val = parseInput(el.answer.value);
+
+      if (Number.isNaN(val)) {
+        showFeedback('warn', '<strong>Entrada no válida.</strong> Escribe solo el número (por ejemplo, <strong>12,4</strong> o <strong>12.4</strong>), sin las unidades.');
+        el.answer.focus();
+        return;
+      }
+
+      const ok = Math.abs(val - p.expected) <= allowed(p.expected, p.tol);
+      const scores = !state.solved && !state.solutionSeen;
+      if (scores) {
+        state.attempts += 1;
+        if (ok) state.correct += 1;
+        updateStats();
+      }
+      if (ok) state.solved = true; else state.fails += 1;
+
+      const u = p.unit === 'pH' ? '' : ` ${p.unit}`;
+      el.answer.classList.toggle('border-emerald-500', ok);
+      el.answer.classList.toggle('border-rose-500', !ok);
+
+      if (ok) {
+        const extra = scores ? 'Puedes revisar la resolución paso a paso para comparar el procedimiento.'
+          : state.solutionSeen ? 'Como ya habías abierto la resolución, este ejercicio no suma al marcador.'
+          : 'Este ejercicio ya estaba resuelto, así que no vuelve a contar.';
+        showFeedback('ok', `<p class="font-bold">¡Correcto!</p><p class="text-sm mt-1">Tu respuesta (<strong>${fx(val)}${u}</strong>) coincide con el valor esperado (<strong>${fx(p.expected)}${u}</strong>). ${extra}</p>`);
+        return;
+      }
+
+      const tip = (p.errors || []).find(e =>
+        Math.abs(e.v - p.expected) > allowed(p.expected, p.tol) && Math.abs(val - e.v) <= allowed(e.v, p.tol));
+      const msg = tip ? tip.msg : 'Revisa el planteamiento y los cálculos. Si te atascas, consulta la pista.';
+      const more = state.fails >= 3 && !state.solutionSeen
+        ? `<p class="text-sm mt-2">Llevas ${state.fails} intentos con este ejercicio. Si lo necesitas, abre la <strong>resolución paso a paso</strong> (el ejercicio dejará de puntuar).</p>` : '';
+      showFeedback('bad', `<p class="font-bold">Todavía no es correcto.</p><p class="text-sm mt-1">${msg}</p>${more}`);
+    }
+
+    el.btnNew.addEventListener('click', loadNewExercise);
+    el.topic.addEventListener('change', loadNewExercise);
+    el.form.addEventListener('submit', handleCheck);
+
+    el.btnHint.addEventListener('click', () => {
+      const open = el.hintPanel.classList.contains('hidden');
+      setPanel(el.btnHint, el.btnHintText, el.hintPanel, open, 'Ocultar pista', 'Ver pista');
+    });
+
+    el.btnSol.addEventListener('click', () => {
+      const open = el.solPanel.classList.contains('hidden');
+      if (open && !state.solved && !state.solutionSeen) {
+        state.solutionSeen = true;
+        showFeedback('info', 'Has abierto la resolución: puedes seguir comprobando tu respuesta, pero este ejercicio ya no suma al marcador.');
+      }
+      setPanel(el.btnSol, el.btnSolText, el.solPanel, open, 'Ocultar resolución', 'Ver resolución paso a paso');
+    });
+
+    updateStats();
+    loadNewExercise();
+  }
+  </script>
+</body>
+</html>
