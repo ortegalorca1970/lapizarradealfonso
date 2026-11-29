@@ -221,6 +221,18 @@ nav.desk{gap:2px}
 .bar .practb{margin-left:auto}
 .bar .cafe{margin-left:0}
 @media(max-width:480px){.practb .tx,.mobb .tx{display:none}.practb{padding:8px 13px}.bar{gap:10px}.brand{font-size:17px}.mobb{padding:8px 14px!important}}
+.hero-art{position:relative;aspect-ratio:1/1;width:100%;max-width:500px;margin:0 auto}
+.hero-art .art-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-art .me{position:absolute;left:19%;top:19%;width:62%;height:62%;object-fit:cover;border-radius:50%;border:5px solid var(--ink);box-shadow:0 0 0 7px #fde047,0 8px 0 7px var(--ink);background:#e5e7ef}
+.hero-art .chip{position:absolute;font:600 clamp(15px,2.2vw,20px)/1.1 Fredoka,Nunito,sans-serif;color:var(--ink);padding:8px 16px;border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.hero-art .chip sub,.hero-art .chip sup{font-size:65%}
+.hero-art .c1{top:5%;left:0;background:#fde047;transform:rotate(-6deg)}
+.hero-art .c2{top:44%;right:-2%;background:#7dd3fc;transform:rotate(5deg)}
+.hero-art .c3{bottom:20%;left:-2%;background:#f9a8d4;transform:rotate(-3deg)}
+.hero-art .tag{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:9px 18px;text-align:center;white-space:nowrap}
+.hero-art .tag b{display:block;font:600 clamp(15px,2vw,19px)/1.15 Fredoka,Nunito,sans-serif}
+.hero-art .tag span{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-top:2px}
+@media(max-width:420px){.hero-art .c2{right:0}.hero-art .c3{left:0}.hero-art .tag{padding:7px 12px}}
 #mob a.mprac{background:#dcfce7;border:2px solid var(--ink);border-radius:16px;margin-bottom:8px;font-weight:800}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1044,23 +1056,36 @@ function bindSearch(id){
 }
 
 /* Dibujo de la portada: átomo, matraz y onda */
-const DOODLE = `<svg class="doodle" viewBox="0 0 520 420" role="img" aria-label="Dibujo de un átomo, un matraz y una onda con fórmulas de física y química">
-  <rect x="20" y="20" width="480" height="380" rx="34" fill="#245746" stroke="#1d1b2e" stroke-width="4"/>
-  <rect x="20" y="370" width="480" height="30" rx="0" fill="#b07a3c"/><rect x="20" y="370" width="480" height="30" rx="14" fill="none" stroke="#1d1b2e" stroke-width="4"/>
-  <g fill="none" stroke-linecap="round" stroke-width="4">
-    <g stroke="#f2f1ea"><ellipse cx="150" cy="150" rx="92" ry="32"/><ellipse cx="150" cy="150" rx="92" ry="32" transform="rotate(60 150 150)"/><ellipse cx="150" cy="150" rx="92" ry="32" transform="rotate(-60 150 150)"/></g>
-    <path d="M330 250 q20 -40 40 0 t40 0 t40 0" stroke="#7dd3fc"/>
-    <path d="M118 262 v34 l-34 52 h96 l-34 -52 v-34 z" stroke="#f2f1ea"/><path d="M96 330 h72" stroke="#f9a8d4"/>
-  </g>
-  <circle cx="150" cy="150" r="16" fill="#f9a8d4"/><circle cx="242" cy="150" r="8" fill="#fde047"/><circle cx="104" cy="70" r="8" fill="#7dd3fc"/><circle cx="104" cy="230" r="8" fill="#bef264"/>
-  <path d="M90 342 h84 l-10 -12 h-64z" fill="#f9a8d4" opacity=".85"/>
-  <g font-family="Fredoka, sans-serif" font-weight="600">
-    <text x="300" y="92" font-size="38" fill="#fde047">E = mc²</text>
-    <text x="300" y="150" font-size="30" fill="#f2f1ea">F = m · a</text>
-    <text x="300" y="205" font-size="28" fill="#bef264">PV = nRT</text>
-    <text x="300" y="318" font-size="24" fill="#f9a8d4">ΔG = ΔH − TΔS</text>
-  </g>
-</svg>`;
+const DOODLE = `<div class="doodle hero-art">
+  <svg class="art-bg" viewBox="0 0 500 500" aria-hidden="true">
+    <defs>
+      <linearGradient id="haBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset=".55" stop-color="#4c1d95"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+      <pattern id="haDots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" opacity=".14"/></pattern>
+      <filter id="haGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <circle cx="256" cy="258" r="236" fill="#1d1b2e"/>
+    <circle cx="250" cy="250" r="236" fill="url(#haBg)" stroke="#1d1b2e" stroke-width="4"/>
+    <circle cx="250" cy="250" r="234" fill="url(#haDots)"/>
+    <g fill="none" stroke="#fff" stroke-width="2.5">
+      <circle cx="250" cy="250" r="188" stroke-opacity=".35" stroke-dasharray="3 9" stroke-linecap="round"/>
+      <circle cx="250" cy="250" r="216" stroke-opacity=".22"/>
+    </g>
+    <g filter="url(#haGlow)">
+      <circle r="9" fill="#fde047"><animateMotion dur="9s" repeatCount="indefinite" path="M250 62a188 188 0 1 1 0 376a188 188 0 1 1 0-376"/></circle>
+      <circle r="8" fill="#7dd3fc"><animateMotion dur="14s" begin="-5s" repeatCount="indefinite" path="M250 34a216 216 0 1 0 0 432a216 216 0 1 0 0-432"/></circle>
+      <circle r="7" fill="#bef264"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite" path="M250 62a188 188 0 1 1 0 376a188 188 0 1 1 0-376"/></circle>
+    </g>
+    <g fill="#fff">
+      <path d="M418 92l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" opacity=".9"/>
+      <path d="M86 300l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".7"/>
+    </g>
+  </svg>
+  <img class="me" src="img/alfonso.webp" width="360" height="360" alt="Alfonso Ortega Lorca, profesor de Física y Química, en el laboratorio">
+  <span class="chip c1">E = mc²</span>
+  <span class="chip c2">F = m · a</span>
+  <span class="chip c3">pH = −log [H<sub>3</sub>O<sup>+</sup>]</span>
+  <div class="tag"><b>Prof. Alfonso Ortega Lorca</b><span>Física y Química · ESO y Bachillerato</span></div>
+</div>`;
 
 /* ===================== portada ===================== */
 function home(){
@@ -1101,6 +1126,7 @@ function home(){
     <div class="grid">${EXTRA.map(card).join('')}</div>
   </div></section>`;
   bindSearch('hq');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.hero-art svg')?.pauseAnimations?.();
 }
 
 /* ===================== curso y tema ===================== */
