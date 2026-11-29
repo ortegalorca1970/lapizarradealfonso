@@ -220,7 +220,7 @@ nav.desk{gap:2px}
 .practb:focus-visible{outline:3px solid #0369a1;outline-offset:2px}
 .bar .practb{margin-left:auto}
 .bar .cafe{margin-left:0}
-@media(max-width:480px){.practb .tx{display:none}.practb{padding:8px 13px}}
+@media(max-width:480px){.practb .tx,.mobb .tx{display:none}.practb{padding:8px 13px}.bar{gap:10px}.brand{font-size:17px}.mobb{padding:8px 14px!important}}
 #mob a.mprac{background:#dcfce7;border:2px solid var(--ink);border-radius:16px;margin-bottom:8px;font-weight:800}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -233,7 +233,7 @@ nav.desk{gap:2px}
     <nav class="desk" id="desk" aria-label="Cursos"></nav>
     <a class="practb" href="practica/" aria-label="Practica con ejercicios" title="Practica con ejercicios">✎<span class="tx"> Practica</span></a>
     <a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener" aria-label="Invítame a un café en Buy Me a Coffee" title="Invítame a un café">☕<span class="tx"> Invítame a un café</span></a>
-    <button class="mobb" id="mobb" aria-expanded="false" aria-controls="mob">Cursos ☰</button>
+    <button class="mobb" id="mobb" aria-expanded="false" aria-controls="mob" aria-label="Cursos"><span class="tx">Cursos </span>☰</button>
   </div>
   <div id="mob"></div>
 </header>
