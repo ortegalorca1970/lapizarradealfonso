@@ -321,7 +321,10 @@ const COURSES = [
    {t:'La medida: magnitudes, unidades y factores de conversión', pl:['fact'], k:'densidad SI cambio de unidades', revisar:true},
    {t:'Gráficas y tablas de datos', pl:['graf'], k:'recta pendiente', revisar:true},
    {t:'La materia y los gases', pl:['leyg'], k:'estados de agregación Boyle', revisar:true},
-   {t:'Energía, calor y temperatura', pl:['calor'], k:'calor específico cambios de estado', revisar:true}
+   {t:'Energía, calor y temperatura', pl:['calor'], k:'calor específico cambios de estado luz sonido', revisar:true},
+   {t:'El átomo', pl:['atomo'], k:'partículas protones neutrones electrones modelos atómicos'},
+   {t:'Movimiento y fuerzas', pl:[], k:'velocidad posición trayectoria Hooke gravedad'},
+   {t:'Exámenes finales y recuperaciones', pl:[], k:'examen final julio recuperación'}
   ]},
  {id:'3-eso', name:'3 ESO', full:'Física y Química 3º ESO', color:'cyan', course:'e3',
   topics:[
@@ -394,6 +397,45 @@ const TABS = [['videos','Vídeos'],['apuntes','Apuntes'],['problemas','Problemas
 
 /* MATERIALES PDF por tema: 'curso/tema': [...] */
 const MATS = {
+  '2-eso/7':[
+    {code:"E2_T07_REC09",tipo:'examenes',title:"Examen final de recuperación (2009, en valencià)",url:"materiales/2-eso/e2_t07_rec09_examen-final-2009.pdf",pages:1,kb:50},
+    {code:"E2_T07_FIN17",tipo:'examenes',title:"Examen final 2017",url:"materiales/2-eso/e2_t07_fin17_examen-final-2017.pdf",pages:2,kb:63},
+    {code:"E2_T07_JUL17",tipo:'examenes',title:"Examen de julio 2017",url:"materiales/2-eso/e2_t07_jul17_examen-julio-2017.pdf",pages:2,kb:131},
+    {code:"E2_T07_REC18",tipo:'examenes',title:"Recuperación global 2018",url:"materiales/2-eso/e2_t07_rec18_recuperacion-global-2018.pdf",pages:2,kb:53},
+    {code:"E2_T07_FIN18",tipo:'examenes',title:"Examen final 2018 (en valencià)",url:"materiales/2-eso/e2_t07_fin18_examen-final-2018.pdf",pages:2,kb:91}],
+  '2-eso/6':[
+    {code:"E2_T06_PRO1",tipo:'problemas',title:"Elasticitat d’un moll: llei de Hooke (en valencià)",url:"materiales/2-eso/e2_t06_pro1_elasticitat-llei-de-hooke.pdf",pages:3,kb:173},
+    {code:"E2_T06_EX04A",tipo:'examenes',title:"Examen de canvis de posició, 2004 (model A)",url:"materiales/2-eso/e2_t06_ex04a_examen-canvis-de-posicio-2004-a.pdf",pages:3,kb:69},
+    {code:"E2_T06_EX04B",tipo:'examenes',title:"Examen de canvis de posició, 2004 (model B)",url:"materiales/2-eso/e2_t06_ex04b_examen-canvis-de-posicio-2004-b.pdf",pages:2,kb:62},
+    {code:"E2_T06_EX09",tipo:'examenes',title:"Examen de forces i energia (2009, en valencià)",url:"materiales/2-eso/e2_t06_ex09_examen-forces-i-energia-2009.pdf",pages:1,kb:43},
+    {code:"E2_T06_EX11",tipo:'examenes',title:"Examen del moviment (2011, en valencià)",url:"materiales/2-eso/e2_t06_ex11_examen-moviment-2011.pdf",pages:2,kb:69},
+    {code:"E2_T06_EX18A",tipo:'examenes',title:"Examen del moviment (2018, en valencià)",url:"materiales/2-eso/e2_t06_ex18a_examen-moviment-2018.pdf",pages:2,kb:64},
+    {code:"E2_T06_EX18B",tipo:'examenes',title:"Examen de forces i gravitació (2018, en valencià)",url:"materiales/2-eso/e2_t06_ex18b_examen-forces-i-gravitacio-2018.pdf",pages:3,kb:63}],
+  '2-eso/5':[
+    {code:"E2_T05_PRO1",tipo:'problemas',title:"Activitats de l’àtom (en valencià)",url:"materiales/2-eso/e2_t05_pro1_activitats-atom.pdf",pages:2,kb:154},
+    {code:"E2_T05_EX16",tipo:'examenes',title:"Examen de l’àtom (2016, en valencià)",url:"materiales/2-eso/e2_t05_ex16_examen-atom-2016.pdf",pages:3,kb:111}],
+  '2-eso/4':[
+    {code:"E2_T04_APU1",tipo:'apuntes',title:"Presentación: transmisión de la energía térmica",url:"materiales/2-eso/e2_t04_apu1_presentacion-transmision-del-calor.pdf",pages:7,kb:341},
+    {code:"E2_T04_PRO1",tipo:'problemas',title:"Activitats de Nadal: so, calor i temperatura (en valencià)",url:"materiales/2-eso/e2_t04_pro1_activitats-so-calor-temperatura.pdf",pages:2,kb:50},
+    {code:"E2_T04_EX05",tipo:'examenes',title:"Examen de llum, so, calor i temperatura (2005)",url:"materiales/2-eso/e2_t04_ex05_examen-llum-so-calor-2005.pdf",pages:3,kb:203},
+    {code:"E2_T04_EX15A",tipo:'examenes',title:"Examen de l’energia (2015, en valencià)",url:"materiales/2-eso/e2_t04_ex15a_examen-energia-2015.pdf",pages:3,kb:76},
+    {code:"E2_T04_EX15B",tipo:'examenes',title:"Examen de calor i temperatura (2015, en valencià)",url:"materiales/2-eso/e2_t04_ex15b_examen-calor-i-temperatura-2015.pdf",pages:3,kb:438},
+    {code:"E2_T04_EX15C",tipo:'examenes',title:"Examen de llum i so, temes 12 i 13 (2015)",url:"materiales/2-eso/e2_t04_ex15c_examen-llum-i-so-2015.pdf",pages:2,kb:53},
+    {code:"E2_T04_EX17A",tipo:'examenes',title:"Examen de canvis químics i energia (2017, en valencià)",url:"materiales/2-eso/e2_t04_ex17a_examen-canvis-i-energia-2017.pdf",pages:2,kb:86},
+    {code:"E2_T04_EX17B",tipo:'examenes',title:"Examen de calor, temperatura, moviments i forces (2017)",url:"materiales/2-eso/e2_t04_ex17b_examen-calor-i-moviments-2017.pdf",pages:1,kb:56},
+    {code:"E2_T04_EX18A",tipo:'examenes',title:"Examen de calor y temperatura 2018 (modelo A)",url:"materiales/2-eso/e2_t04_ex18a_examen-calor-y-temperatura-2018-a.pdf",pages:1,kb:54},
+    {code:"E2_T04_EX18B",tipo:'examenes',title:"Examen de calor y temperatura 2018 (modelo B)",url:"materiales/2-eso/e2_t04_ex18b_examen-calor-y-temperatura-2018-b.pdf",pages:2,kb:97}],
+  '2-eso/3':[
+    {code:"E2_T03_APU1",tipo:'apuntes',title:"Pràctica: fabrica la teua pròpia estalactita (en valencià)",url:"materiales/2-eso/e2_t03_apu1_practica-estalactita.pdf",pages:1,kb:18},
+    {code:"E2_T03_EX04",tipo:'examenes',title:"Examen de sistemes materials i energia (2004, en valencià)",url:"materiales/2-eso/e2_t03_ex04_examen-sistemes-materials-2004.pdf",pages:2,kb:297},
+    {code:"E2_T03_REC05A",tipo:'examenes',title:"Recuperació del tema 1: estats de la matèria (2005)",url:"materiales/2-eso/e2_t03_rec05a_recuperacio-tema-1-2005.pdf",pages:2,kb:66},
+    {code:"E2_T03_REC05B",tipo:'examenes',title:"Recuperació dels temes 1 i 2 (2005)",url:"materiales/2-eso/e2_t03_rec05b_recuperacio-temes-1-i-2-2005.pdf",pages:2,kb:71},
+    {code:"E2_T03_EX16",tipo:'examenes',title:"Examen de la materia (2016)",url:"materiales/2-eso/e2_t03_ex16_examen-la-materia-2016.pdf",pages:2,kb:62},
+    {code:"E2_T03_EX17A",tipo:'examenes',title:"Examen de estados de la materia (2017)",url:"materiales/2-eso/e2_t03_ex17a_examen-estados-de-la-materia-2017.pdf",pages:2,kb:74},
+    {code:"E2_T03_EX17B",tipo:'examenes',title:"Examen de la materia y disoluciones (2017)",url:"materiales/2-eso/e2_t03_ex17b_examen-materia-y-disoluciones-2017.pdf",pages:4,kb:88}],
+  '2-eso/1':[
+    {code:"E2_T01_APU1",tipo:'apuntes',title:"Presentación: ¿qué estudian la física y la química?",url:"materiales/2-eso/e2_t01_apu1_presentacion-que-es-la-fisica-y-quimica.pdf",pages:6,kb:1339},
+    {code:"E2_T01_EX17",tipo:'examenes',title:"Examen del tema 2: magnituds i densitat (2017, en valencià)",url:"materiales/2-eso/e2_t01_ex17_examen-densitat-2017.pdf",pages:1,kb:46}],
   '3-eso/10':[
     {code:"E3_T10_SEP04",tipo:'examenes',title:"Examen de septiembre 2004",url:"materiales/3-eso/e3_t10_sep04_examen-septiembre-2004.pdf",pages:2,kb:88},
     {code:"E3_T10_INI05",tipo:'examenes',title:"Prueba inicial de 3º ESO (2005)",url:"materiales/3-eso/e3_t10_ini05_prueba-inicial-2005.pdf",pages:2,kb:54},
@@ -459,7 +501,8 @@ const MATS = {
     {code:"E3_T06_PRO6",tipo:'problemas',title:"Ejercicios de oxoácidos y oxisales",url:"materiales/3-eso/e3_t06_pro6_ejercicios-oxoacidos-y-oxisales.pdf",pages:1,kb:51},
     {code:"E3_T06_EX05",tipo:'examenes',title:"Examen de formulación y reacciones químicas (2005)",url:"materiales/3-eso/e3_t06_ex05_examen-formulacion-2005.pdf",pages:1,kb:58},
     {code:"E3_T06_EX16",tipo:'examenes',title:"Examen de formulación y nomenclatura (2016)",url:"materiales/3-eso/e3_t06_ex16_examen-formulacion-2016.pdf",pages:2,kb:65},
-    {code:"E3_T06_EX22",tipo:'examenes',title:"Examen de formulación inorgánica 2022",url:"materiales/3-eso/e3_t06_ex22_examen-formulacion-2022.pdf",pages:2,kb:102}],
+    {code:"E3_T06_EX22",tipo:'examenes',title:"Examen de formulación inorgánica 2022",url:"materiales/3-eso/e3_t06_ex22_examen-formulacion-2022.pdf",pages:2,kb:102},
+    {code:"E3_T06_EX18",tipo:'examenes',title:"Examen de formulación y nomenclatura (2018)",url:"materiales/3-eso/e3_t06_ex18_examen-formulacion-2018.pdf",pages:2,kb:62}],
   '3-eso/5':[
     {code:"E3_T05_PRO1",tipo:'problemas',title:"Ejercicios: los elementos químicos e isótopos",url:"materiales/3-eso/e3_t05_pro1_ejercicios-isotopos.pdf",pages:1,kb:48},
     {code:"E3_T05_EX05",tipo:'examenes',title:"Examen de tabla periódica y enlace (2005)",url:"materiales/3-eso/e3_t05_ex05_examen-tabla-y-enlace-2005.pdf",pages:2,kb:50},
@@ -480,7 +523,8 @@ const MATS = {
     {code:"E3_T04_EX15",tipo:'examenes',title:"Examen del átomo y la tabla periódica (2015)",url:"materiales/3-eso/e3_t04_ex15_examen-atomo-2015.pdf",pages:1,kb:58},
     {code:"E3_T04_EX16",tipo:'examenes',title:"Examen de estructura atómica 2016",url:"materiales/3-eso/e3_t04_ex16_examen-estructura-atomica-2016.pdf",pages:2,kb:83},
     {code:"E3_T04_EX21",tipo:'examenes',title:"Examen del átomo 2021",url:"materiales/3-eso/e3_t04_ex21_examen-el-atomo-2021.pdf",pages:2,kb:154},
-    {code:"E3_T04_EX23",tipo:'examenes',title:"Examen del átomo y la tabla 2023",url:"materiales/3-eso/e3_t04_ex23_examen-atomo-y-tabla-2023.pdf",pages:2,kb:150}],
+    {code:"E3_T04_EX23",tipo:'examenes',title:"Examen del átomo y la tabla 2023",url:"materiales/3-eso/e3_t04_ex23_examen-atomo-y-tabla-2023.pdf",pages:2,kb:150},
+    {code:"E3_T04_EX18",tipo:'examenes',title:"Examen del átomo (2018)",url:"materiales/3-eso/e3_t04_ex18_examen-el-atomo-2018.pdf",pages:2,kb:109}],
   '3-eso/3':[
     {code:"E3_T03_APU1",tipo:'apuntes',title:"Presentación: modelo cinético-molecular de los gases",url:"materiales/3-eso/e3_t03_apu1_presentacion-modelo-cinetico-molecular.pdf",pages:9,kb:574},
     {code:"E3_T03_PRO1",tipo:'problemas',title:"Actividades de las leyes de los gases (con vídeos)",url:"materiales/3-eso/e3_t03_pro1_actividades-leyes-de-los-gases.pdf",pages:2,kb:74},
