@@ -1194,6 +1194,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const code = (c,i) => CODE[c.id] + '_T' + String(i+1).padStart(2,'0');
 const cnt = keys => keys.reduce((s,k)=> s + (L[k][2]||0), 0);
+/* nº de vídeos de un conjunto de listas; '+' si alguna lista no tiene recuento, '—' si no se sabe */
+const vn = keys => { const n = cnt(keys); return n ? n + (keys.every(k=>L[k][2]) ? '' : '+') : '—'; };
 const vids = c => (c.course?L[c.course][2]:0) + (c.course2?L[c.course2][2]:0) || cnt([...new Set(c.topics.flatMap(t=>t.pl))]);
 const mats = (c,i) => MATS[c.id+'/'+(i+1)] || [];
 const nmat = c => c.topics.reduce((s,t,i)=>s+mats(c,i).length,0);
@@ -1327,13 +1329,13 @@ function home(){
 function course(c, ti){
   const t = ti!=null ? c.topics[ti] : null;
   const side = `<p>Temas de ${esc(c.name)}</p>` + c.topics.map((x,i)=>{const m=mats(c,i).length;
-    return `<a href="#${c.id}/${i+1}" class="${i===ti?'on':''}" ${i===ti?'aria-current="page"':''}><b>${i+1}</b><span>${esc(x.t)}<small>${cnt(x.pl)||'—'} vídeos${m?` · ${m} PDF`:''}${x.revisar?' · <span class="rv">revisar</span>':''}</small></span></a>`}).join('');
+    return `<a href="#${c.id}/${i+1}" class="${i===ti?'on':''}" ${i===ti?'aria-current="page"':''}><b>${i+1}</b><span>${esc(x.t)}<small>${vn(x.pl)} vídeos${m?` · ${m} PDF`:''}${x.revisar?' · <span class="rv">revisar</span>':''}</small></span></a>`}).join('');
   let body;
   if(!t){
     body = `<div class="thead"><h2>Temas del curso</h2></div>
       ${c.note?`<div class="warn">${esc(c.note)}</div>`:''}
       <table class="ov stack" style="margin:14px 0 30px"><thead><tr><th>Tema</th><th class="n">Vídeos</th><th class="n">PDF</th></tr></thead><tbody>
-      ${c.topics.map((x,i)=>`<tr><td><a href="#${c.id}/${i+1}">${i+1}. ${esc(x.t)}</a></td><td class="n">${cnt(x.pl)||'—'}</td><td class="n">${mats(c,i).length||'—'}</td></tr>`).join('')}</tbody></table>
+      ${c.topics.map((x,i)=>`<tr><td><a href="#${c.id}/${i+1}">${i+1}. ${esc(x.t)}</a></td><td class="n">${vn(x.pl)}</td><td class="n">${mats(c,i).length||'—'}</td></tr>`).join('')}</tbody></table>
       ${(c.course||c.course2)?`<div class="thead"><h2>Curso completo en vídeo</h2></div><div class="grid big" style="margin-top:18px">${[c.course,c.course2].filter(Boolean).map(card).join('')}</div>`:''}`;
   } else {
     const M = mats(c,ti);
@@ -1346,9 +1348,9 @@ function course(c, ti){
         <a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Abrir PDF</a></div>`).join('')}</div>`;
     else inner = `<div class="empty"><b>Todavía no hay ${esc(TABS.find(x=>x[0]===tab)[1].toLowerCase())} en este tema.</b><br>¡Pronto habrá más!</div>`;
     body = `<div class="thead"><h2>${ti+1}. ${esc(t.t)}</h2>
-        <div class="meta"><span class="code">${code(c,ti)}</span><span><b>${cnt(t.pl)||'—'}</b> vídeos</span><span><b>${M.length}</b> PDF</span></div>
+        <div class="meta"><span class="code">${code(c,ti)}</span><span><b>${vn(t.pl)}</b> vídeos</span><span><b>${M.length}</b> PDF</span></div>
         ${t.revisar?'<div class="warn">Asignación provisional de vídeos: pendiente de revisar.</div>':''}</div>
-      <div class="tabs" role="tablist">${TABS.map(([key,n])=>{const q = key==='videos'?t.pl.length:M.filter(m=>m.tipo===key).length;
+      <div class="tabs" role="tablist">${TABS.map(([key,n])=>{const q = key==='videos'?(t.pl.length?vn(t.pl):0):M.filter(m=>m.tipo===key).length;
         return `<button class="tab ${tab===key?'on':''}" data-tab="${key}" role="tab" aria-selected="${tab===key}">${n}<span>${q}</span></button>`}).join('')}</div>
       ${inner}
       ${tab!=='videos'&&list.length?`<div class="cafebox"><p>¿Te ha servido este material? Todo es gratis; si quieres apoyar la web, puedes invitarme a un café.</p><a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">☕ Invítame a un café</a></div>`:''}
