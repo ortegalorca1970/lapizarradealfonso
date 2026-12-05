@@ -55,6 +55,15 @@ nav.desk{display:flex;gap:4px}
 .cafebox{margin:26px 0 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fffbea;border:2px dashed #b45309;border-radius:16px;padding:14px 18px;color:#1a1a1a}
 .cafebox p{margin:0;flex:1;min-width:220px;font-weight:600}
 footer .cafel{color:#ffdd00;font-weight:800}
+.ytb{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;background:#cc0000;color:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;min-height:44px;box-shadow:0 3px 0 var(--ink)}
+.ytb:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--ink);color:#fff}
+.ytb:focus-visible{outline:3px solid #0369a1;outline-offset:2px}
+.bar .ytb{margin-right:10px}
+@media(min-width:1301px){.bar .ytb .tx{display:none}.bar .ytb{padding:8px 12px;margin-right:0}}
+@media(max-width:560px),(min-width:1301px){.bar .ytb{display:none}}
+.sh .ytb{margin-top:12px}
+.cafebox .btns{display:flex;flex-wrap:wrap;gap:10px}
+
 .mobb{display:none;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;min-height:44px}
 #mob{display:none;padding:10px max(4vw,16px) 16px;max-height:75vh;overflow:auto;background:#fff;border-top:1px solid var(--line)}
 #mob details{background:var(--t);border-radius:16px;margin-bottom:8px;overflow:hidden}
@@ -246,6 +255,7 @@ nav.desk{gap:2px}
     <a href="#" class="brand"><span class="mark" aria-hidden="true"></span><span>La Pizarra de Alfonso<small>Física y Química · ESO y Bachillerato</small></span></a>
     <nav class="desk" id="desk" aria-label="Cursos"></nav>
     <a class="practb" href="practica/" aria-label="Practica con ejercicios" title="Practica con ejercicios">✎<span class="tx"> Practica</span></a>
+    <a class="ytb" href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Suscríbete al canal de YouTube" title="Suscríbete al canal de YouTube">▶<span class="tx"> Suscríbete</span></a>
     <a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener" aria-label="Invítame a un café en Buy Me a Coffee" title="Invítame a un café">☕<span class="tx"> Invítame a un café</span></a>
     <button class="mobb" id="mobb" aria-expanded="false" aria-controls="mob" aria-label="Cursos"><span class="tx">Cursos </span>☰</button>
   </div>
@@ -254,7 +264,7 @@ nav.desk{gap:2px}
 
 <main id="app"></main>
 
-<footer><div class="wrap"><span class="f">La Pizarra de Alfonso</span><span><a href="practica/">Practica con ejercicios →</a></span><span>Prof. Alfonso Ortega Lorca · <a href="https://www.youtube.com/@FisicayQuimicaConAlfonso" target="_blank" rel="noopener">Canal de YouTube «Física y Química» →</a></span><span>¿Te ha servido este material? <a class="cafel" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">Invítame a un café ☕</a></span></div></footer>
+<footer><div class="wrap"><span class="f">La Pizarra de Alfonso</span><span><a href="practica/">Practica con ejercicios →</a></span><span>Prof. Alfonso Ortega Lorca · <a href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener">Suscríbete al canal de YouTube →</a></span><span>¿Te ha servido este material? <a class="cafel" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">Invítame a un café ☕</a></span></div></footer>
 
 <script>
 {
@@ -1610,7 +1620,7 @@ function home(){
     </div>
   </div></section>
   <section class="band alt2"><div class="wrap">
-    <div class="sh"><h2>Cursos completos en vídeo</h2><p>Las listas del canal con todo el temario de cada curso, en orden.</p></div>
+    <div class="sh"><h2>Cursos completos en vídeo</h2><p>Las listas del canal con todo el temario de cada curso, en orden. Suscríbete para enterarte cuando suba vídeos nuevos.</p><a class="ytb" href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener">▶ Suscríbete al canal</a></div>
     <div class="grid">${EXTRA.map(card).join('')}</div>
   </div></section>`;
   bindSearch('hq');
@@ -1645,7 +1655,7 @@ function course(c, ti){
       <div class="tabs" role="tablist">${TABS.map(([key,n])=>{const q = key==='videos'?(t.pl.length?vn(t.pl):0):M.filter(m=>m.tipo===key).length;
         return `<button class="tab ${tab===key?'on':''}" data-tab="${key}" role="tab" aria-selected="${tab===key}">${n}<span>${q}</span></button>`}).join('')}</div>
       ${inner}
-      ${tab!=='videos'&&list.length?`<div class="cafebox"><p>¿Te ha servido este material? Todo es gratis; si quieres apoyar la web, puedes invitarme a un café.</p><a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">☕ Invítame a un café</a></div>`:''}
+      ${tab!=='videos'&&list.length?`<div class="cafebox"><p>¿Te ha servido este material? Todo es gratis. Puedes apoyar la web suscribiéndote al canal o invitándome a un café.</p><div class="btns"><a class="ytb" href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener">▶ Suscríbete</a><a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">☕ Invítame a un café</a></div></div>`:''}
       <div class="pn">${ti>0?`<a class="btn ghost" href="#${c.id}/${ti}">← Tema ${ti}</a>`:'<span></span>'}${ti<c.topics.length-1?`<a class="btn" href="#${c.id}/${ti+2}">Tema ${ti+2} →</a>`:''}</div>`;
   }
   app.innerHTML = `
