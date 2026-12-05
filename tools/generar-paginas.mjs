@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+/* ============================================================================
+   Genera una página real por curso y por tema (para que Google las encuentre),
+   además de 404.html, sitemap.xml y robots.txt.
+
+   Uso:  node tools/generar-paginas.mjs        (Node 18+, sin dependencias)
+
+   Cuándo ejecutarlo: después de cambiar index.html (cabecera, pie…) o los
+   cursos, temas, vídeos o PDF de assets/app.js. Las páginas generadas llevan
+   un aviso al principio: no se editan a mano.
+
+   Cómo funciona: cada página es una copia de index.html con su propio título,
+   descripción y dirección canónica, y con el contenido del tema ya escrito en
+   HTML (vídeos y PDF). Al cargarse, assets/app.js dibuja encima la misma
+   interfaz de siempre.
+   ============================================================================ */
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://' + readFileSync(join(ROOT, 'CNAME'), 'utf8').trim();
+const SHELL = readFileSync(join(ROOT, 'index.html'), 'utf8');
+const APP = readFileSync(join(ROOT, 'assets/app.js'), 'utf8');
+const MARK = '<!-- GENERADO por tools/generar-paginas.mjs a partir de index.html y assets/app.js: no editar a mano -->';
+
+/* ---- datos del catálogo (la parte de app.js anterior a las utilidades) ---- */
+const a = APP.indexOf('const P = '), b = APP.indexOf('/* ===================== utilidades');
+if (a < 0 || b < 0) throw new Error('No encuentro el catálogo en assets/app.js');
+const D = vm.runInNewContext(APP.slice(a, b) + ';({L, COURSES, MATS, LOOK, TABS})');
+const { L, COURSES, MATS, LOOK, TABS } = D;
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cu = (c) => `/${c.id}/`;
+const tu = (c, i) => `/${c.id}/${c.topics[i].s}/`;
+const mats = (c, i) => MATS[`${c.id}/${i + 1}`] || [];
+const vcount = (keys) => keys.reduce((s, k) => s + (L[k]?.[2] || 0), 0);
+
+/* ---- comprobaciones ---- */
+for (const c of COURSES) {
+  const seen = new Set();
+  c.topics.forEach((t, i) => {
+    if (!t.s) throw new Error(`Falta el slug (s:) en ${c.id}, tema ${i + 1}`);
+    if (seen.has(t.s)) throw new Error(`Slug repetido en ${c.id}: ${t.s}`);
+    seen.add(t.s);
+  });
+}
+
+/* ---- plantilla de página ---- */
+function page({ path, title, description, main, robots }) {
+  let h = SHELL;
+  const rep = (re, val, what) => { if (!re.test(h)) throw new Error(`No encuentro ${what} en index.html`); h = h.replace(re, val); };
+  rep(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`, '<title>');
+  rep(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`, 'la meta descripción');
+  rep(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}${path}">` +
+    `\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="La Pizarra de Alfonso">` +
+    `\n<meta property="og:title" content="${esc(title)}">\n<meta property="og:description" content="${esc(description)}">` +
+    `\n<meta property="og:url" content="${SITE}${path}">` +
+    (robots ? `\n<meta name="robots" content="${robots}">` : ''), 'la dirección canónica');
+  rep(/<main id="app">[\s\S]*?<\/main>/, `<main id="app">\n${main}\n</main>`, '<main id="app">');
+  return h.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK);
+}
+
+const head = (c, crumb, isTopic) => `<section class="chead" style="--c:${LOOK[c.id].c};--t:${LOOK[c.id].t}"><div class="wrap">
+<div class="crumb"><a href="/">Inicio</a> › <a href="${cu(c)}">${esc(c.full)}</a>${crumb ? ` › ${esc(crumb)}` : ''}</div>
+${isTopic ? `<p class="ct">${esc(c.full)}</p>` : `<h1>${esc(c.full)}</h1>`}</div></section>`;
+
+const side = (c, cur) => `<nav class="side" aria-label="Temas"><p>Temas de ${esc(c.name)}</p>${c.topics.map((t, i) =>
+  `<a href="${tu(c, i)}"${i === cur ? ' aria-current="page"' : ''}><b>${i + 1}</b><span>${esc(t.t)}</span></a>`).join('')}</nav>`;
+
+/* ---- páginas de tema ---- */
+const urls = [{ loc: '/', pr: '1.0' }, { loc: '/practica/', pr: '0.8' }];
+let n = 0;
+for (const c of COURSES) {
+  c.topics.forEach((t, i) => {
+    const M = mats(c, i);
+    const vids = vcount(t.pl);
+    const parts = [];
+    if (t.pl.length) parts.push(`<h2>Vídeos</h2><ul>${t.pl.map((k) => `<li><a href="https://www.youtube.com/playlist?list=${esc(L[k][0])}" target="_blank" rel="noopener">${esc(L[k][3])}</a>${L[k][2] ? ` (${L[k][2]} vídeos)` : ''}</li>`).join('')}</ul>`);
+    for (const [key, name] of TABS.slice(1)) {
+      const list = M.filter((m) => m.tipo === key);
+      if (list.length) parts.push(`<h2>${esc(name)}</h2><ul>${list.map((m) => `<li><a href="/${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> · PDF, ${m.pages} ${m.pages === 1 ? 'página' : 'páginas'}</li>`).join('')}</ul>`);
+    }
+    const what = [vids ? `${vids} vídeos` : (t.pl.length ? 'vídeos' : ''), M.some((m) => m.tipo === 'apuntes') ? 'apuntes' : '', M.some((m) => m.tipo === 'problemas') ? 'problemas resueltos' : '', M.some((m) => m.tipo === 'examenes') ? 'exámenes' : ''].filter(Boolean);
+    const whatTxt = what.length > 1 ? what.slice(0, -1).join(', ') + ' y ' + what.at(-1) : (what[0] || 'materiales');
+    let description = `${t.t} (${c.full}): ${whatTxt}, gratis. ${t.d || ''}`.trim();
+    if (description.length > 160) description = description.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+    const main = `${head(c, `Tema ${i + 1}`, true)}
+<div class="wrap layout">${side(c, i)}<div>
+<div class="thead"><h1>${i + 1}. ${esc(t.t)}</h1>${t.d ? `<p class="tintro">${esc(t.d)}</p>` : ''}</div>
+${parts.join('\n') || '<p>Pronto habrá materiales en este tema.</p>'}
+<p>${i > 0 ? `<a href="${tu(c, i - 1)}">← Tema ${i}: ${esc(c.topics[i - 1].t)}</a>` : ''}${i < c.topics.length - 1 ? ` · <a href="${tu(c, i + 1)}">Tema ${i + 2}: ${esc(c.topics[i + 1].t)} →</a>` : ''}</p>
+</div></div>`;
+    const path = tu(c, i);
+    mkdirSync(join(ROOT, path), { recursive: true });
+    writeFileSync(join(ROOT, path, 'index.html'), page({ path, title: `${t.t} · ${c.full} | La Pizarra de Alfonso`, description, main }));
+    urls.push({ loc: path, pr: '0.7' }); n++;
+  });
+
+  /* ---- página de curso ---- */
+  const total = c.topics.reduce((s, t, i) => s + mats(c, i).length, 0);
+  const main = `${head(c, '', false)}
+<div class="wrap layout">${side(c, -1)}<div>
+<div class="thead"><h2>Temas del curso</h2></div>
+<ul>${c.topics.map((t, i) => `<li><a href="${tu(c, i)}">${i + 1}. ${esc(t.t)}</a>${t.d ? ` — ${esc(t.d)}` : ''}</li>`).join('')}</ul>
+</div></div>`;
+  mkdirSync(join(ROOT, cu(c)), { recursive: true });
+  writeFileSync(join(ROOT, cu(c), 'index.html'), page({
+    path: cu(c), main,
+    title: `${c.full}: vídeos, apuntes y problemas resueltos | La Pizarra de Alfonso`,
+    description: `${c.full} explicada tema a tema: vídeos, apuntes, problemas resueltos y exámenes${total ? ` (${total} PDF)` : ''}. Gratis.`,
+  }));
+  urls.push({ loc: cu(c), pr: '0.9' });
+}
+
+/* ---- 404: misma web (muestra la portada), sin indexar ---- */
+writeFileSync(join(ROOT, '404.html'), page({ path: '/404.html', title: 'Página no encontrada | La Pizarra de Alfonso', description: 'Esta página no existe. Vuelve a la portada de La Pizarra de Alfonso.', main: '', robots: 'noindex' }));
+
+/* ---- prácticas de /lab/ ---- */
+const labDir = join(ROOT, 'lab');
+if (existsSync(labDir)) for (const d of readdirSync(labDir).sort()) if (existsSync(join(labDir, d, 'index.html'))) urls.push({ loc: `/lab/${d}/`, pr: '0.6' });
+
+/* ---- sitemap y robots ---- */
+const today = new Date().toISOString().slice(0, 10);
+writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${today}</lastmod><priority>${u.pr}</priority></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+console.log(`✔ ${n} temas, ${COURSES.length} cursos, 404.html, sitemap.xml (${urls.length} direcciones) y robots.txt`);
