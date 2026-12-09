@@ -1369,6 +1369,15 @@ function home(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.hero-art svg')?.pauseAnimations?.();
 }
 
+/* ===================== recomendados (Amazon Afiliados) =====================
+   Cada producto: n (nombre), u (ASIN de amazon.es), x (frase), donde(c, ti, tab) → true si se muestra. */
+const AFI_TAG = 'alfonso0a9-21';
+const AFI = [
+  {n:'Casio fx-991SP CW', u:'B0C43TZXK5', x:'Para los problemas, los exámenes y la PAU, la calculadora científica que recomiendo:',
+   donde:(c,ti,tab)=>['1-bach','quimica-2-bach','fisica-2-bach'].includes(c.id) && (tab==='problemas'||tab==='examenes')},
+];
+const afiBox = (c,ti,tab) => AFI.filter(p=>p.donde(c,ti,tab)).map(p=>`<div class="afibox" data-w="tema-${esc(c.id)}"><p><span class="ey2">Para este tema te ayuda</span>${esc(p.x)} <b>${esc(p.n)}</b></p><a class="amz" href="https://www.amazon.es/dp/${p.u}?tag=${AFI_TAG}" target="_blank" rel="sponsored noopener">Ver en Amazon</a></div>`).join('');
+
 /* ===================== curso y tema ===================== */
 function course(c, ti){
   const t = ti!=null ? c.topics[ti] : null;
@@ -1398,6 +1407,7 @@ function course(c, ti){
       <div class="tabs" role="tablist">${TABS.map(([key,n])=>{const q = key==='videos'?(t.pl.length?vn(t.pl):0):M.filter(m=>m.tipo===key).length;
         return `<button class="tab ${tab===key?'on':''}" data-tab="${key}" role="tab" aria-selected="${tab===key}">${n}<span>${q}</span></button>`}).join('')}</div>
       ${inner}
+      ${afiBox(c,ti,tab)}
       ${tab!=='videos'&&list.length?`<div class="cafebox"><p>¿Te ha servido este material? Todo es gratis. Puedes apoyar la web suscribiéndote al canal o invitándome a un café.</p><div class="btns"><a class="ytb" href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener">▶ Suscríbete</a><a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">☕ Invítame a un café</a></div></div>`:''}
       <div class="pn">${ti>0?`<a class="btn ghost" href="${tu(c,ti-1)}">← Tema ${ti}</a>`:'<span></span>'}${ti<c.topics.length-1?`<a class="btn" href="${tu(c,ti+1)}">Tema ${ti+2} →</a>`:''}</div>`;
   }
