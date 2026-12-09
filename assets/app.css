@@ -234,3 +234,31 @@ nav.desk{gap:2px}
 .hero-art .tag span{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-top:2px}
 @media(max-width:420px){.hero-art .c2{right:0}.hero-art .c3{left:0}.hero-art .tag{padding:7px 12px}}
 #mob a.mprac{background:#dcfce7;border:2px solid var(--ink);border-radius:16px;margin-bottom:8px;font-weight:800}
+
+/* libro «El laboratorio listo para usar»: recuadro, portada dibujada y página /libro/ */
+.bkcov{flex:none;width:150px;aspect-ratio:210/297;background:#fff;border:3px solid var(--ink);border-radius:6px 12px 12px 6px;box-shadow:inset 10px 0 0 #1d1b2e,6px 8px 0 var(--ink);padding:14px 12px 12px 22px;display:flex;flex-direction:column;gap:6px;transform:rotate(-3deg);font-family:Fredoka,Nunito,sans-serif;color:var(--ink)}
+.bkcov .k{font:800 9.5px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b3fd1}
+.bkcov b{font-weight:700;font-size:19px;line-height:1.05}
+.bkcov .fl{margin-top:auto;font-size:34px;line-height:1}
+.bkcov small{font:700 9px Nunito,sans-serif;color:var(--mute)}
+.bkbox{display:flex;align-items:center;gap:clamp(20px,4vw,44px);background:linear-gradient(120deg,#ede9fe,#e0f2fe);border:3px solid var(--ink);border-radius:24px;padding:clamp(22px,3vw,34px);box-shadow:0 6px 0 var(--ink)}
+.bkbox .tx2{flex:1}
+.bkbox .ey{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:800;font-size:13px;margin-bottom:10px}
+.bkbox h2{font-size:clamp(26px,3vw,34px);line-height:1.1}
+.bkbox p{margin:10px 0 18px;font-weight:600;color:#3d3a52;max-width:40em}
+.bkbtns{display:flex;flex-wrap:wrap;gap:10px}
+.amz{display:inline-flex;align-items:center;gap:8px;background:#ff9900;color:#1a1a1a;border:2px solid var(--ink);border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;white-space:nowrap;min-height:44px;box-shadow:0 3px 0 var(--ink)}
+.amz:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}
+@media(max-width:620px){.bkbox{flex-direction:column;align-items:flex-start}.bkbox .bkcov{display:none}}
+.bkline{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#ede9fe;border:2px dashed #5b3fd1;border-radius:16px;padding:14px 18px}
+.bkline p{margin:0;flex:1;min-width:220px;font-weight:600}
+.lbk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.lbk>div{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.lbk h3{font-size:20px;margin-bottom:6px}
+.lbk ul{margin:6px 0 0;padding-left:20px}
+.lbk li{margin:4px 0}
+@media(max-width:760px){.lbk{grid-template-columns:1fr}}
+.bkhero{display:flex;align-items:center;gap:clamp(24px,5vw,64px)}
+.bkhero .bkcov{width:clamp(150px,20vw,220px)}
+.bkhero .bkcov b{font-size:clamp(19px,2.2vw,27px)}
+@media(max-width:700px){.bkhero{flex-direction:column-reverse;align-items:flex-start}.bkhero .bkcov{width:170px;margin-left:8px}}

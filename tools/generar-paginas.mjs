@@ -70,7 +70,7 @@ const side = (c, cur) => `<nav class="side" aria-label="Temas"><p>Temas de ${esc
   `<a href="${tu(c, i)}"${i === cur ? ' aria-current="page"' : ''}><b>${i + 1}</b><span>${esc(t.t)}</span></a>`).join('')}</nav>`;
 
 /* ---- páginas de tema ---- */
-const urls = [{ loc: '/', pr: '1.0' }, { loc: '/practica/', pr: '0.8' }];
+const urls = [{ loc: '/', pr: '1.0' }, { loc: '/libro/', pr: '0.9' }, { loc: '/practica/', pr: '0.8' }];
 let n = 0;
 for (const c of COURSES) {
   c.topics.forEach((t, i) => {

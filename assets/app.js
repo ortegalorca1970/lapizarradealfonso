@@ -1347,6 +1347,12 @@ function home(){
       <p>Elige curso, tema y dificultad, y resuelve problemas con datos siempre nuevos. Compruebas tu resultado al momento, con pista y resolución paso a paso.</p></div>
       <a class="pbtn" href="practica/">Empezar a practicar →</a></div>
   </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="bkbox" data-w="portada"><div class="bkcov" aria-hidden="true"><span class="k">Física y Química · Bachillerato</span><b>El laboratorio listo para usar</b><small>132 prácticas y demostraciones</small><span class="fl">⚗️</span><small>Alfonso Ortega Lorca</small></div><div class="tx2"><span class="ey">📗 Para el profesorado</span>
+      <h2>Mi libro: El laboratorio listo para usar</h2>
+      <p>132 prácticas de Física y Química para Bachillerato, listas para llevar al laboratorio, con rúbricas, hojas de cálculo y demostraciones para el profesor. Las plantillas de cada práctica se descargan gratis en esta web.</p>
+      <div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/B0HTJX8N4M" target="_blank" rel="noopener">Ver en Amazon</a><a class="btn ghost" href="libro/">Qué incluye</a></div></div></div>
+  </div></section>
   <section class="band alt"><div class="wrap">
     <div class="sh"><h2>Qué encontrarás en cada tema</h2></div>
     <div class="how">
