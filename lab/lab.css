@@ -262,3 +262,5 @@ nav.desk{gap:2px}
 .bkimg{flex:none;width:170px;height:auto;border:3px solid var(--ink);border-radius:4px 10px 10px 4px;box-shadow:6px 8px 0 var(--ink);transform:rotate(-2deg);background:#fff}
 .bkhero .bkimg{width:clamp(170px,22vw,250px)}
 @media(max-width:620px){.bkbox .bkimg{width:130px}}
+
+footer .afi{flex-basis:100%;font-size:13px;font-weight:600;opacity:.8}

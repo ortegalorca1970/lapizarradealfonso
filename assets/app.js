@@ -1351,7 +1351,7 @@ function home(){
     <div class="bkbox" data-w="portada"><img class="bkimg" src="img/libro-portada.webp" width="480" height="681" alt="Portada del libro El laboratorio listo para usar, de Alfonso Ortega Lorca"><div class="tx2"><span class="ey">📗 Para el profesorado</span>
       <h2>Mi libro: El laboratorio listo para usar</h2>
       <p>132 prácticas de Física y Química para Bachillerato, listas para llevar al laboratorio, con rúbricas, hojas de cálculo y demostraciones para el profesor. Las plantillas de cada práctica se descargan gratis en esta web.</p>
-      <div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/B0HTJX8N4M" target="_blank" rel="noopener">Ver en Amazon</a><a class="btn ghost" href="libro/">Qué incluye</a></div></div></div>
+      <div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/B0HTJX8N4M?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="libro/">Qué incluye</a></div></div></div>
   </div></section>
   <section class="band alt"><div class="wrap">
     <div class="sh"><h2>Qué encontrarás en cada tema</h2></div>
