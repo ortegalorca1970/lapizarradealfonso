@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Laboratorio Virtual: Efecto Fotoeléctrico</title>
+    <meta name="claude:search" content="Laboratorio virtual interactivo del efecto fotoeléctrico para Física de 2º de Bachillerato. Tubo de vacío con lámpara de longitud de onda e intensidad variables, ocho metales, fuente de tensión, amperímetro, curva intensidad-voltaje, experimento de Millikan con regresión lineal para medir la constante de Planck y problemas PAU autocorregibles. Modo proyector y tema claro u oscuro.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        /* Estilo personalizado para deslizadores de alto contraste */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #cbd5e1;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            margin-top: -7px;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #1d4ed8;
+        }
+        input[type="range"]:disabled::-webkit-slider-thumb {
+            background: #94a3b8;
+            transform: none;
+        }
+        /* Contenedores de canvas responsivos */
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        /* Animación suave para alertas pedagógicas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+:root{--bg:#eef2ff;--bg2:#fdf2f8;--card:#fff;--card2:#f8fafc;--card3:#f1f5f9;--ink:#0f172a;--ink2:#334155;--mute:#475569;--mute2:#94a3b8;--line:#e2e8f0;--glow:rgba(99,102,241,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060a16;--bg2:#101a3a;--card:#0f192e;--card2:#16223d;--card3:#1c2a4a;--ink:#eaf0ff;--ink2:#cbd6ee;--mute:#a3b2d0;--mute2:#7e8fb3;--line:#28395e;--glow:rgba(129,140,248,.45);color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#060a16;--bg2:#101a3a;--card:#0f192e;--card2:#16223d;--card3:#1c2a4a;--ink:#eaf0ff;--ink2:#cbd6ee;--mute:#a3b2d0;--mute2:#7e8fb3;--line:#28395e;--glow:rgba(129,140,248,.45);color-scheme:dark;}
+body{background:radial-gradient(900px 500px at 8% -5%,rgba(99,102,241,.22),transparent 60%),radial-gradient(800px 500px at 100% 10%,rgba(236,72,153,.18),transparent 60%),radial-gradient(900px 600px at 50% 110%,rgba(14,165,233,.18),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink)}
+header.bg-slate-900{background:linear-gradient(115deg,#1e1b4b,#4338ca 30%,#be185d 65%,#ea580c);background-size:250% 250%;animation:hdr 16s ease-in-out infinite;border:0;box-shadow:0 8px 30px rgba(67,56,202,.35)}
+header h1{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+header .bg-blue-600.p-2{background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 0 22px rgba(251,146,60,.8);animation:beat 2.4s ease-in-out infinite}
+nav button[aria-selected="true"]{background:linear-gradient(135deg,#6366f1,#ec4899)!important;box-shadow:0 0 18px rgba(236,72,153,.55)}
+nav button{transition:all .2s}
+nav button:hover{transform:translateY(-1px)}
+.bg-white{background:var(--card)!important}.bg-slate-50{background:var(--card2)!important}.bg-slate-100,.bg-slate-200{background:var(--card3)!important}
+.hover\:bg-slate-300:hover,.hover\:bg-slate-200:hover{background:var(--line)!important}
+.text-slate-900,.text-slate-800{color:var(--ink)!important}.text-slate-700{color:var(--ink2)!important}.text-slate-600,.text-slate-500{color:var(--mute)!important}.text-slate-400{color:var(--mute2)!important}
+.border-slate-100,.border-slate-200,.border-slate-300{border-color:var(--line)!important}
+.canvas-wrapper{background:#f8fafc!important}
+section .rounded-2xl.shadow-sm{box-shadow:0 4px 20px rgba(15,23,42,.08);transition:box-shadow .25s,border-color .25s}
+section .rounded-2xl.shadow-sm:hover{box-shadow:0 10px 36px var(--glow);border-color:rgba(129,140,248,.7)!important}
+section:not(.hidden){animation:rise .5s ease both}
+button{transition:transform .15s,box-shadow .2s,background-color .2s}
+button:active{transform:scale(.97)}
+#btn-cal-start.bg-emerald-600{animation:ring 1.8s infinite}
+#btn-sim-reaction{background:linear-gradient(135deg,#2563eb,#7c3aed)!important;box-shadow:0 6px 20px rgba(124,58,237,.45)}
+#btn-challenge{box-shadow:0 0 16px rgba(245,158,11,.35)}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#818cf8,#f472b6)!important;opacity:.55}
+input[type=range]::-webkit-slider-thumb{background:linear-gradient(135deg,#6366f1,#ec4899)!important;box-shadow:0 0 0 4px rgba(99,102,241,.25),0 2px 8px rgba(0,0,0,.35)!important}
+#readout-temp{transition:all .3s}
+#readout-temp.hot{background:linear-gradient(135deg,#ea580c,#e11d48)!important;box-shadow:0 0 20px rgba(244,63,94,.7);animation:beat 1.2s infinite}
+#readout-temp.cold{background:linear-gradient(135deg,#0284c7,#6366f1)!important;box-shadow:0 0 20px rgba(56,189,248,.7);animation:beat 1.8s infinite}
+#info-bar{padding-top:1rem}
+.glassbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:.7rem 1rem;border-radius:1rem;background:color-mix(in srgb,var(--card) 78%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(15,23,42,.08)}
+#fact{cursor:pointer;flex:1 1 320px;min-width:0;font-size:.85rem;color:var(--ink2);transition:opacity .35s}
+#fact .tag{display:inline-block;margin-right:.5rem;padding:.1rem .6rem;border-radius:999px;font-weight:800;font-size:.75rem;color:#fff;background:linear-gradient(135deg,#f59e0b,#ec4899)}
+#xp-wrap{display:flex;align-items:center;gap:.6rem}
+#xp{min-width:190px}
+.xp-top{display:flex;justify-content:space-between;gap:.5rem;font-size:.75rem;font-weight:800;color:var(--ink)}
+.xp-track{height:8px;border-radius:99px;background:var(--card3);overflow:hidden;margin-top:.25rem}
+#xp-bar{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#facc15,#f97316);transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+#theme-btn{width:2.4rem;height:2.4rem;border-radius:.8rem;background:var(--card3);border:1px solid var(--line);font-size:1.1rem}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+@keyframes hdr{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(16,185,129,.65)}70%{box-shadow:0 0 0 14px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) [class*="text-rose-8"],:root:not([data-theme="light"]) [class*="text-rose-9"]{color:#fecdd3!important}
+:root:not([data-theme="light"]) [class*="text-rose-7"]{color:#fda4af!important}
+:root:not([data-theme="light"]) [class*="text-sky-8"],:root:not([data-theme="light"]) [class*="text-sky-9"]{color:#bae6fd!important}
+:root:not([data-theme="light"]) [class*="text-sky-7"]{color:#7dd3fc!important}
+:root:not([data-theme="light"]) [class*="text-amber-8"],:root:not([data-theme="light"]) [class*="text-amber-9"]{color:#fde68a!important}
+:root:not([data-theme="light"]) [class*="text-amber-7"]{color:#fcd34d!important}
+:root:not([data-theme="light"]) [class*="text-indigo-8"],:root:not([data-theme="light"]) [class*="text-indigo-9"]{color:#c7d2fe!important}
+:root:not([data-theme="light"]) [class*="text-indigo-7"]{color:#a5b4fc!important}
+:root:not([data-theme="light"]) [class*="text-blue-8"],:root:not([data-theme="light"]) [class*="text-blue-9"]{color:#bfdbfe!important}
+:root:not([data-theme="light"]) [class*="text-blue-7"]{color:#93c5fd!important}
+:root:not([data-theme="light"]) [class*="text-emerald-8"],:root:not([data-theme="light"]) [class*="text-emerald-9"]{color:#a7f3d0!important}
+:root:not([data-theme="light"]) [class*="text-emerald-7"]{color:#6ee7b7!important}
+:root:not([data-theme="light"]) [class*="bg-rose-50"],:root:not([data-theme="light"]) [class*="bg-rose-100"],:root:not([data-theme="light"]) [class*="bg-sky-50"],:root:not([data-theme="light"]) [class*="bg-sky-100"],:root:not([data-theme="light"]) [class*="bg-amber-50"],:root:not([data-theme="light"]) [class*="bg-amber-100"],:root:not([data-theme="light"]) [class*="bg-indigo-50"],:root:not([data-theme="light"]) [class*="bg-indigo-100"],:root:not([data-theme="light"]) [class*="bg-blue-50"],:root:not([data-theme="light"]) [class*="bg-blue-100"],:root:not([data-theme="light"]) [class*="bg-emerald-50"],:root:not([data-theme="light"]) [class*="bg-emerald-100"]{background:rgba(148,163,184,.13)!important}
+:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) input[type=text]{background:var(--card2)!important;color:var(--ink)!important}
+}
+:root[data-theme="dark"] [class*="text-rose-8"],:root[data-theme="dark"] [class*="text-rose-9"]{color:#fecdd3!important}
+:root[data-theme="dark"] [class*="text-rose-7"]{color:#fda4af!important}
+:root[data-theme="dark"] [class*="text-sky-8"],:root[data-theme="dark"] [class*="text-sky-9"]{color:#bae6fd!important}
+:root[data-theme="dark"] [class*="text-sky-7"]{color:#7dd3fc!important}
+:root[data-theme="dark"] [class*="text-amber-8"],:root[data-theme="dark"] [class*="text-amber-9"]{color:#fde68a!important}
+:root[data-theme="dark"] [class*="text-amber-7"]{color:#fcd34d!important}
+:root[data-theme="dark"] [class*="text-indigo-8"],:root[data-theme="dark"] [class*="text-indigo-9"]{color:#c7d2fe!important}
+:root[data-theme="dark"] [class*="text-indigo-7"]{color:#a5b4fc!important}
+:root[data-theme="dark"] [class*="text-blue-8"],:root[data-theme="dark"] [class*="text-blue-9"]{color:#bfdbfe!important}
+:root[data-theme="dark"] [class*="text-blue-7"]{color:#93c5fd!important}
+:root[data-theme="dark"] [class*="text-emerald-8"],:root[data-theme="dark"] [class*="text-emerald-9"]{color:#a7f3d0!important}
+:root[data-theme="dark"] [class*="text-emerald-7"]{color:#6ee7b7!important}
+:root[data-theme="dark"] [class*="bg-rose-50"],:root[data-theme="dark"] [class*="bg-rose-100"],:root[data-theme="dark"] [class*="bg-sky-50"],:root[data-theme="dark"] [class*="bg-sky-100"],:root[data-theme="dark"] [class*="bg-amber-50"],:root[data-theme="dark"] [class*="bg-amber-100"],:root[data-theme="dark"] [class*="bg-indigo-50"],:root[data-theme="dark"] [class*="bg-indigo-100"],:root[data-theme="dark"] [class*="bg-blue-50"],:root[data-theme="dark"] [class*="bg-blue-100"],:root[data-theme="dark"] [class*="bg-emerald-50"],:root[data-theme="dark"] [class*="bg-emerald-100"]{background:rgba(148,163,184,.13)!important}
+:root[data-theme="dark"] select,:root[data-theme="dark"] input[type=text]{background:var(--card2)!important;color:var(--ink)!important}
+/* ---- Modo proyector ---- */
+html.projector{font-size:19px}
+html.projector #info-bar,html.projector .hide-proj{display:none!important}
+html.projector .canvas-wrapper.h-\[340px\]{height:440px!important}
+html.projector #canvas-enthalpy{min-height:0}
+html.projector .canvas-wrapper.h-\[380px\]{height:500px!important}
+.top-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border-radius:.7rem;font-size:.8rem;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);text-decoration:none;white-space:nowrap}
+.top-btn:hover{background:rgba(255,255,255,.25)}
+html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#facc15}
+.warn-box{background:#fef3c7;border:2px solid #f59e0b;color:#78350f}
+:root[data-theme="dark"] .warn-box{background:rgba(245,158,11,.15);color:#fde68a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn-box{background:rgba(245,158,11,.15);color:#fde68a}}
+.reto-box{border:2px dashed #f59e0b;border-radius:.9rem;padding:.75rem;background:rgba(245,158,11,.08)}
+    
+header .bg-blue-600.p-2{background:linear-gradient(135deg,#a855f7,#06b6d4)!important;box-shadow:0 0 22px rgba(168,85,247,.85)}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:.9rem;padding:.55rem .75rem}
+.stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--ink)}
+.stat span{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.sel-in{width:100%;border-radius:.75rem;border:2px solid var(--line);background:var(--card2);padding:.55rem .8rem;font-size:.9rem;font-weight:600;color:var(--ink)}
+.num-in{border-radius:.75rem;border:2px solid #fbbf24;background:#fff;padding:.5rem .7rem;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.9rem;color:#0f172a}
+.btn-p{background:#2563eb;color:#fff;font-weight:800;padding:.55rem 1rem;border-radius:.75rem;font-size:.85rem}
+.btn-p:hover{background:#1d4ed8}
+.btn-s{background:var(--card3);color:var(--ink);font-weight:800;padding:.55rem .9rem;border-radius:.75rem;font-size:.85rem}
+.btn-s:hover{background:var(--line)}
+.btn-add{background:#7c3aed;color:#fff;font-weight:800;padding:.55rem .8rem;border-radius:.75rem;font-size:.85rem}
+.btn-add:hover{background:#6d28d9}
+#sl-lam{background:linear-gradient(90deg,#4c1d95 0%,#6d28d9 22%,#7c3aed 37%,#2563eb 47%,#06b6d4 53%,#22c55e 60%,#eab308 69%,#f97316 76%,#dc2626 85%,#7f1d1d 100%);border-radius:999px;height:10px}
+#sl-lam::-webkit-slider-runnable-track{background:transparent!important;opacity:1!important}
+table.data{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:.8rem}
+table.data th{font-family:Inter,sans-serif;font-size:.68rem;color:var(--mute);text-align:right;padding:.35rem .45rem;border-bottom:2px solid var(--line);text-transform:uppercase}
+table.data td{text-align:right;padding:.35rem .45rem;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.pbtn{padding:.5rem .7rem;border-radius:.75rem;font-weight:800;font-size:.8rem;border:2px solid var(--line);background:var(--card2);color:var(--ink)}
+.pbtn.sel{border-color:#6366f1;background:#eef2ff;color:#312e81}
+    </style>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.invisible{visibility:hidden}.fixed{position:fixed}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2\.5{height:.625rem}.h-7{height:1.75rem}.h-\[260px\]{height:260px}.h-\[330px\]{height:330px}.h-\[380px\]{height:380px}.min-h-screen{min-height:100vh}.w-2\.5{width:.625rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-slate-700\/60:hover{background-color:rgba(51,65,85,.6)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:h-\[420px\]{height:420px}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:w-auto{width:auto}.lg\:flex-initial{flex:0 1 auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 p-2 rounded-xl flex items-center justify-center">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M2 12c1.5-3 3-3 4.5 0s3 3 4.5 0 3-3 4.5 0"/><circle cx="19.5" cy="12" r="2.5"/><path stroke-linecap="round" d="M19.5 6V3M19.5 21v-3"/></svg>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Laboratorio Virtual: Efecto Fotoeléctrico</h1>
+                <p class="text-xs sm:text-sm text-slate-300">Física cuántica · Einstein (1905) y la medida de h de Millikan (1916)</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <a href="./" class="top-btn">← Simulaciones</a>
+                    <button id="btn-projector" class="top-btn" onclick="toggleProjector()">📽️ Modo proyector</button>
+                    <button class="top-btn" onclick="toggleTheme()" aria-label="Cambiar entre tema claro y oscuro">🌓 Tema</button>
+                </div>
+            </div>
+        </div>
+        <nav class="flex flex-wrap sm:flex-nowrap bg-slate-800 p-1.5 rounded-xl border border-slate-700 w-full lg:w-auto gap-1" role="tablist">
+            <button data-tab="experimento" role="tab" onclick="switchTab('experimento')">1. Experimento</button>
+            <button data-tab="millikan" role="tab" onclick="switchTab('millikan')">2. Medir h (Millikan)</button>
+            <button data-tab="problemas" role="tab" onclick="switchTab('problemas')">3. Problemas</button>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+
+<!-- ===================================================================== -->
+<!-- VISTA 1: EXPERIMENTO                                                  -->
+<!-- ===================================================================== -->
+<section id="view-experimento" class="space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <div class="flex justify-between items-center mb-2"><label for="sl-lam" class="text-xs sm:text-sm font-bold text-slate-700">Longitud de onda λ</label><span id="v-lam" class="text-sm font-bold font-mono-num text-violet-700"></span></div>
+                <input type="range" id="sl-lam" min="100" max="850" step="1" value="400" class="w-full" oninput="exUpdate()">
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span>UV</span><span>visible</span><span>IR</span></div>
+            </div>
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <div class="flex justify-between items-center mb-1"><label for="sl-int" class="text-xs sm:text-sm font-bold text-slate-700">Intensidad de la luz</label><span id="v-int" class="text-sm font-bold font-mono-num text-amber-700"></span></div>
+                <input type="range" id="sl-int" min="0" max="100" step="1" value="60" class="w-full" oninput="exUpdate()">
+            </div>
+            <label class="block text-xs font-bold text-slate-700" for="sel-metal">Metal del cátodo</label>
+            <select id="sel-metal" class="sel-in" onchange="exUpdate()"></select>
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <div class="flex justify-between items-center mb-1"><label for="sl-v" class="text-xs sm:text-sm font-bold text-slate-700">Tensión ánodo–cátodo</label><span id="v-v" class="text-sm font-bold font-mono-num text-blue-700"></span></div>
+                <input type="range" id="sl-v" min="-6" max="6" step="0.01" value="0" class="w-full" oninput="exUpdate()">
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span>frena (−)</span><span>acelera (+)</span></div>
+                <div class="flex gap-1.5 mt-2"><button class="btn-s flex-1" onclick="nudgeV(-0.1)">−0,1 V</button><button class="btn-s flex-1" onclick="nudgeV(-0.01)">−0,01</button><button class="btn-s flex-1" onclick="nudgeV(0.01)">+0,01</button><button class="btn-s flex-1" onclick="nudgeV(0.1)">+0,1 V</button></div>
+            </div>
+            <label class="flex items-center gap-2 text-sm font-bold text-slate-700 cursor-pointer"><input type="checkbox" id="tg-show" checked onchange="exUpdate()"> Mostrar valores calculados</label>
+        </div>
+
+        <div class="lg:col-span-8 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="canvas-wrapper h-[380px] sm:h-[420px] rounded-xl overflow-hidden border border-slate-200" style="background:#0b1020!important"><canvas id="cv-tube"></canvas></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-3" id="ex-stats"></div>
+                <div id="ex-msg" class="mt-3 text-sm text-slate-800 rounded-xl p-3 border leading-relaxed"></div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <h3 class="text-base font-extrabold text-slate-900">Curva característica I–V</h3>
+                    <button class="btn-s" onclick="keepCurve()">📌 Fijar curva para comparar</button>
+                </div>
+                <p class="text-[11px] text-slate-500 mb-2">Con tensión positiva llegan todos los electrones (corriente de saturación, ∝ intensidad). Con tensión negativa solo llegan los más rápidos; la corriente se anula en −V₀ (potencial de frenado), que solo depende de λ y del metal.</p>
+                <div class="canvas-wrapper h-[260px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-iv"></canvas></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 2: EXPERIMENTO DE MILLIKAN                                      -->
+<!-- ===================================================================== -->
+<section id="view-millikan" class="hidden space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+            <h2 class="text-lg font-extrabold text-slate-900">Mide la constante de Planck</h2>
+            <ol class="text-sm text-slate-700 list-decimal pl-5 space-y-1">
+                <li>En la pestaña 1, elige un metal y una longitud de onda.</li>
+                <li>Baja la tensión (negativa) hasta que el amperímetro marque justo <strong>0</strong>: ese es −V₀.</li>
+                <li>Pulsa «Anotar medida». Repite con 4–6 longitudes de onda distintas.</li>
+                <li>La recta eV₀ = h·f − W₀ da h (pendiente) y W₀ (ordenada en el origen).</li>
+            </ol>
+            <div class="flex flex-wrap gap-2">
+                <button class="btn-add" onclick="mkAdd()">📋 Anotar medida actual</button>
+                <button class="btn-s" onclick="mkAuto()">⚡ Medidas automáticas</button>
+                <button class="btn-s" onclick="mkClear()">Borrar</button>
+            </div>
+            <p id="mk-cur" class="text-xs font-mono-num text-slate-600"></p>
+            <div class="overflow-x-auto"><table class="data"><thead><tr><th>Metal</th><th>λ (nm)</th><th>f (10¹⁴ Hz)</th><th>V₀ (V)</th><th></th></tr></thead><tbody id="mk-table"></tbody></table></div>
+            <p id="mk-empty" class="text-xs text-slate-500">Todavía no hay medidas.</p>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <h3 class="text-base font-extrabold text-slate-900">Gráfica de Millikan: E<sub>c,máx</sub> = eV₀ frente a f</h3>
+                <div class="canvas-wrapper h-[330px] rounded-xl overflow-hidden border border-slate-200 mt-2"><canvas id="cv-mk"></canvas></div>
+                <div id="mk-fit" class="mt-3 text-sm font-mono-num bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed text-slate-800"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 3: PROBLEMAS                                                    -->
+<!-- ===================================================================== -->
+<section id="view-problemas" class="hidden space-y-5">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Problemas tipo PAU con datos nuevos cada vez</h2>
+            <button class="pbtn" onclick="pbNew()">🎲 Otro problema</button>
+        </div>
+        <div id="pb-text" class="text-base sm:text-lg text-slate-800 leading-relaxed bg-violet-50 border-2 border-violet-200 rounded-xl p-4"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="pb-fields"></div>
+        <div class="flex flex-wrap gap-2"><button class="btn-p" onclick="pbCheck()">Comprobar</button><button class="btn-s" onclick="pbSol()">Ver resolución</button></div>
+        <div id="pb-fbs" class="space-y-1"></div>
+        <div id="pb-sol" class="hidden text-sm font-mono-num bg-slate-50 border border-slate-200 rounded-xl p-4 leading-relaxed text-slate-800"></div>
+        <p class="text-xs text-slate-500">h = 6,63·10⁻³⁴ J·s; c = 3,00·10⁸ m/s; e = 1,60·10⁻¹⁹ C; mₑ = 9,11·10⁻³¹ kg; 1 eV = 1,60·10⁻¹⁹ J. Tolerancia ±2 %.</p>
+    </div>
+</section>
+</main>
+
+<div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-semibold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span id="toast-text"></span>
+</div>
+
+<script>
+/* ======================================================================
+   BASE COMÚN DE LAS SIMULACIONES (La Pizarra de Alfonso)
+   Utilidades numéricas, retroalimentación, pestañas, canvas, tema y modo proyector.
+   ====================================================================== */
+const $ = id => document.getElementById(id);
+
+// --- Números en formato español ---
+function fmt(n, d = 2) {
+    if (!isFinite(n)) return '—';
+    const s = (Math.abs(n) < 0.5 * Math.pow(10, -d) ? 0 : n);
+    return (s < 0 ? '−' : '') + Math.abs(s).toFixed(d).replace('.', ',');
+}
+function fmtSigned(n, d = 2) {
+    if (Math.abs(n) < 0.5 * Math.pow(10, -d)) return fmt(0, d);
+    return (n > 0 ? '+' : '−') + Math.abs(n).toFixed(d).replace('.', ',');
+}
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+// Notación científica: 1,23·10⁻³ (sig = cifras significativas)
+function fmtSci(n, sig = 3) {
+    if (!isFinite(n)) return '—';
+    if (n === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(n)));
+    if (e >= -2 && e <= 3) return fmt(n, Math.max(0, sig - 1 - e));
+    let m = n / Math.pow(10, e);
+    let mm = Number(m.toFixed(sig - 1)), ee = e;
+    if (Math.abs(mm) >= 10) { mm /= 10; ee += 1; }
+    return fmt(mm, sig - 1) + '·10' + String(ee).split('').map(c => SUP[c]).join('');
+}
+// Acepta coma o punto, signo −, y notación 1,2e-3 · 1,2·10^-3 · 1,2x10^-3 · 1,2·10-3
+function parseUserNumber(str) {
+    let r = String(str).trim().replace(/\s/g, '').replace(/[−–]/g, '-').replace(/,/g, '.');
+    r = r.replace(/[·x×*]10\^?([+-]?\d+)$/i, 'e$1');
+    if (r === '' || !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(r)) return NaN;
+    return parseFloat(r);
+}
+const near = (a, b, rel = 0.02, abs = 0) => Math.abs(a - b) <= Math.max(abs, Math.abs(b) * rel);
+
+// --- Retroalimentación ---
+function setFeedback(el, kind, text) {
+    const cls = {
+        ok: 'bg-emerald-100 border-emerald-400 text-emerald-950',
+        warn: 'bg-amber-100 border-amber-400 text-amber-950',
+        bad: 'bg-rose-100 border-rose-300 text-rose-950',
+        info: 'bg-slate-100 border-slate-300 text-slate-800'
+    }[kind];
+    el.className = 'mt-2 text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border animate-fade-in ' + cls;
+    el.textContent = text;
+    el.classList.remove('hidden');
+}
+function showToast(msg) {
+    const t = $('toast-notification');
+    $('toast-text').textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+}
+
+// --- Pestañas genéricas: botones [data-tab] y secciones id="view-<tab>" ---
+let activeTab = null;
+function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('[data-tab]').forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.className = 'flex-1 lg:flex-initial px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ' +
+            (on ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:text-white hover:bg-slate-700/60');
+    });
+    document.querySelectorAll('section[id^="view-"]').forEach(s => s.classList.toggle('hidden', s.id !== 'view-' + tab));
+    try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+    requestAnimationFrame(() => window.redrawAll && window.redrawAll());
+}
+
+// --- Canvas ---
+function fitCanvas(id) {
+    const c = $(id);
+    if (!c) return null;
+    const r = c.parentElement.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return null;
+    const dpr = window.devicePixelRatio || 1;
+    const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { c, ctx, w: r.width, h: r.height };
+}
+function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    if (fill) ctx.fill(); if (stroke) ctx.stroke();
+}
+function drawArrow(ctx, x1, y1, x2, y2, head = 7) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(a - Math.PI / 6), y2 - head * Math.sin(a - Math.PI / 6));
+    ctx.lineTo(x2 - head * Math.cos(a + Math.PI / 6), y2 - head * Math.sin(a + Math.PI / 6));
+    ctx.closePath(); ctx.fill();
+}
+function drawPill(ctx, text, cx, cy, bg, fg) {
+    ctx.save();
+    ctx.font = 'bold 11.5px JetBrains Mono';
+    const w = ctx.measureText(text).width + 16;
+    ctx.fillStyle = bg; ctx.strokeStyle = fg; ctx.lineWidth = 1.2;
+    roundRect(ctx, cx - w / 2, cy - 11, w, 22, 6, true, true);
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy + 1);
+    ctx.restore();
+}
+// Ejes con cuadrícula. o = {pad, xMin,xMax,yMin,yMax, xTicks, yTicks, xLabel, yLabel, xFmt, yFmt}
+function drawAxes(ctx, w, h, o) {
+    const p = o.pad, pw = w - p.l - p.r, ph = h - p.t - p.b;
+    const X = v => p.l + (v - o.xMin) / (o.xMax - o.xMin) * pw;
+    const Y = v => p.t + ph - (v - o.yMin) / (o.yMax - o.yMin) * ph;
+    ctx.save();
+    ctx.font = '500 11px JetBrains Mono';
+    ctx.fillStyle = '#475569';
+    ctx.lineWidth = 1;
+    (o.yTicks || []).forEach(v => {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(p.l, Y(v)); ctx.lineTo(p.l + pw, Y(v)); ctx.stroke();
+        ctx.textAlign = 'right'; ctx.fillText((o.yFmt || fmt)(v), p.l - 7, Y(v) + 4);
+    });
+    (o.xTicks || []).forEach(v => {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(X(v), p.t); ctx.lineTo(X(v), p.t + ph); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.fillText((o.xFmt || fmt)(v), X(v), p.t + ph + 17);
+    });
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, p.t + ph); ctx.lineTo(p.l + pw, p.t + ph); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+    if (o.xLabel) ctx.fillText(o.xLabel, p.l + pw / 2, h - 6);
+    if (o.yLabel) { ctx.translate(14, p.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(o.yLabel, 0, 0); }
+    ctx.restore();
+    return { X, Y, pw, ph };
+}
+function niceTicks(min, max, n = 6) {
+    const span = max - min || 1;
+    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+    const out = [];
+    for (let v = Math.ceil(min / step) * step; v <= max + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+    return out;
+}
+
+// --- Modo proyector: interfaz y textos de canvas más grandes ---
+(function () {
+    const D = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+    window.__canvasFontScale = 1;
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', {
+        configurable: true,
+        get() { return D.get.call(this); },
+        set(v) {
+            const k = window.__canvasFontScale;
+            D.set.call(this, k === 1 ? v : String(v).replace(/(\d+(?:\.\d+)?)px/, (m, n) => (n * k).toFixed(1) + 'px'));
+        }
+    });
+})();
+function applyProjector(on) {
+    document.documentElement.classList.toggle('projector', on);
+    window.__canvasFontScale = on ? 1.3 : 1;
+    const b = $('btn-projector');
+    if (b) b.textContent = on ? '📽️ Salir del modo proyector' : '📽️ Modo proyector';
+    try { localStorage.setItem('sim-projector', on ? '1' : '0'); } catch (e) {}
+    requestAnimationFrame(() => window.redrawAll && window.redrawAll());
+}
+function toggleProjector() { applyProjector(!document.documentElement.classList.contains('projector')); }
+function toggleTheme() {
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+}
+window.addEventListener('resize', () => window.redrawAll && window.redrawAll());
+function initCommon(defaultTab) {
+    try { if (localStorage.getItem('sim-projector') === '1') applyProjector(true); } catch (e) {}
+    const h = (location.hash || '').slice(1);
+    switchTab(document.querySelector(`[data-tab="${h}"]`) ? h : defaultTab);
+}
+
+
+const H = 6.63e-34, C = 3.00e8, QE = 1.60e-19, ME = 9.11e-31;
+/* Trabajos de extracción (eV), valores habituales de tablas; varían algo con la superficie y la fuente. */
+const METALS = {
+    Cs: { name: 'Cesio', W: 2.14, col: '#e5c07b' }, K: { name: 'Potasio', W: 2.30, col: '#cbd5e1' }, Na: { name: 'Sodio', W: 2.36, col: '#d6d3d1' },
+    Ca: { name: 'Calcio', W: 2.87, col: '#e7e5e4' }, Mg: { name: 'Magnesio', W: 3.66, col: '#d4d4d8' }, Zn: { name: 'Cinc', W: 4.33, col: '#a1a1aa' },
+    Cu: { name: 'Cobre', W: 4.65, col: '#c2410c' }, Pt: { name: 'Platino', W: 5.65, col: '#e4e4e7' }
+};
+const ISAT_MAX = 2.0; // µA a intensidad 100 %
+
+/* Color aproximado de una longitud de onda (nm) */
+function lamRGB(l) {
+    let r = 0, g = 0, b = 0;
+    if (l < 380) return [167, 139, 250];          // UV: se dibuja violeta pálido (invisible al ojo)
+    if (l > 780) return [127, 29, 29];            // IR: rojo oscuro (invisible)
+    if (l < 440) { r = -(l - 440) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; }
+    else if (l < 510) { g = 1; b = -(l - 510) / 20; } else if (l < 580) { r = (l - 510) / 70; g = 1; }
+    else if (l < 645) { r = 1; g = -(l - 645) / 65; } else r = 1;
+    const f = l < 420 ? 0.3 + 0.7 * (l - 380) / 40 : l > 700 ? 0.3 + 0.7 * (780 - l) / 80 : 1;
+    return [r, g, b].map(v => Math.round(255 * Math.pow(v * f, 0.8)));
+}
+function phys() {
+    const lam = +$('sl-lam').value, I = +$('sl-int').value / 100, V = +$('sl-v').value, m = METALS[$('sel-metal').value];
+    const Ef = H * C / (lam * 1e-9), EeV = Ef / QE, f = C / (lam * 1e-9);
+    const Ec = Math.max(0, EeV - m.W), V0 = Ec;
+    const f0 = m.W * QE / H, lam0 = H * C / (m.W * QE) * 1e9;
+    const Is = Ec > 0 ? ISAT_MAX * I : 0;
+    return { lam, I, V, m, Ef, EeV, f, Ec, V0, f0, lam0, Is, cur: current(Is, V0, V, Ec > 0) };
+}
+// Modelo: energías de los electrones repartidas uniformemente entre 0 y Ec,máx
+function current(Is, V0, V, emits) {
+    if (!emits) return 0;
+    if (V >= 0) return Is;
+    if (-V >= V0) return 0;
+    return Is * (1 + V / V0);
+}
+
+/* ======================================================================
+   VISTA 1: EXPERIMENTO
+   ====================================================================== */
+const sim = { photons: [], electrons: [], acc: 0, t: 0, kept: [] };
+function nudgeV(d) { const s = $('sl-v'); s.value = Math.max(-6, Math.min(6, +s.value + d)).toFixed(2); exUpdate(); }
+function exUpdate() {
+    const P = phys(), show = $('tg-show').checked;
+    $('v-lam').textContent = `${P.lam} nm` + (P.lam < 380 ? ' (UV)' : P.lam > 780 ? ' (IR)' : '');
+    $('v-int').textContent = `${Math.round(P.I * 100)} %`;
+    $('v-v').textContent = fmtSigned(P.V, 2) + ' V';
+    const st = [
+        ['Energía del fotón', show ? `${fmt(P.EeV, 2)} eV` : '?'],
+        ['Frecuencia', `${fmt(P.f / 1e14, 2)}·10¹⁴ Hz`],
+        ['W₀ del ' + P.m.name.toLowerCase(), `${fmt(P.m.W, 2)} eV`],
+        ['Ec,máx de los e⁻', show ? `${fmt(P.Ec, 2)} eV` : '?'],
+        ['v máx de los e⁻', show ? (P.Ec > 0 ? `${fmtSci(Math.sqrt(2 * P.Ec * QE / ME), 3)} m/s` : '0') : '?'],
+        ['Potencial de frenado V₀', show ? `${fmt(P.V0, 2)} V` : '?'],
+        ['λ umbral (λ₀)', show ? `${fmt(P.lam0, 0)} nm` : '?'],
+        ['Amperímetro', `${fmt(P.cur, 3)} µA`]
+    ];
+    $('ex-stats').innerHTML = st.map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('');
+    const msg = $('ex-msg');
+    if (P.I === 0) { msg.className = 'mt-3 text-sm rounded-xl p-3 border leading-relaxed bg-slate-50 border-slate-200 text-slate-700'; msg.innerHTML = 'La lámpara está apagada: no llegan fotones.'; }
+    else if (P.Ec <= 0) { msg.className = 'mt-3 text-sm rounded-xl p-3 border leading-relaxed bg-rose-50 border-rose-200 text-rose-900'; msg.innerHTML = `<strong>No se emiten electrones.</strong> Cada fotón lleva ${fmt(P.EeV, 2)} eV, menos que W₀ = ${fmt(P.m.W, 2)} eV. Da igual que subas la intensidad: más fotones «débiles» no arrancan electrones. Hace falta λ &lt; ${fmt(P.lam0, 0)} nm (f &gt; ${fmt(P.f0 / 1e14, 2)}·10¹⁴ Hz).`; }
+    else if (P.cur === 0) { msg.className = 'mt-3 text-sm rounded-xl p-3 border leading-relaxed bg-amber-50 border-amber-200 text-amber-900'; msg.innerHTML = `<strong>Se emiten electrones, pero ninguno llega al ánodo:</strong> la tensión de frenado (${fmt(-P.V, 2)} V) supera su energía cinética máxima${show ? ` (${fmt(P.Ec, 2)} eV)` : ''}. Vuelven al cátodo.`; }
+    else { msg.className = 'mt-3 text-sm rounded-xl p-3 border leading-relaxed bg-emerald-50 border-emerald-200 text-emerald-900'; msg.innerHTML = `<strong>Efecto fotoeléctrico.</strong> E<sub>fotón</sub> = W₀ + E<sub>c,máx</sub> → ${show ? `${fmt(P.EeV, 2)} eV = ${fmt(P.m.W, 2)} eV + ${fmt(P.Ec, 2)} eV` : 'calcula tú los valores'}. ${P.V >= 0 ? 'Con tensión positiva llegan todos: la corriente solo depende de la intensidad de la luz.' : 'La tensión negativa frena a los más lentos.'}`; }
+    drawIV(P);
+    $('mk-cur') && ($('mk-cur').textContent = `Medida actual: ${P.m.name}, λ = ${P.lam} nm, V = ${fmtSigned(P.V, 2)} V, I = ${fmt(P.cur, 3)} µA`);
+}
+function tubeGeom(w, h) {
+    const tx = w * 0.2, tw = w * 0.62, ty = h * 0.12, th = h * 0.46;
+    return { tx, tw, ty, th, cx: tx + tw * 0.12, ax: tx + tw * 0.88, cy: ty + th / 2, plateH: th * 0.62 };
+}
+function drawTube(dt) {
+    const f = fitCanvas('cv-tube'); if (!f) return;
+    const { ctx, w, h } = f, P = phys(), G = tubeGeom(w, h);
+    // fondo de laboratorio oscuro
+    const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0b1020'); bg.addColorStop(1, '#151b33');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    // tubo de vidrio
+    ctx.save();
+    const glass = ctx.createLinearGradient(0, G.ty, 0, G.ty + G.th);
+    glass.addColorStop(0, 'rgba(148,163,184,.25)'); glass.addColorStop(0.5, 'rgba(148,163,184,.08)'); glass.addColorStop(1, 'rgba(148,163,184,.22)');
+    ctx.fillStyle = glass; ctx.strokeStyle = 'rgba(203,213,225,.7)'; ctx.lineWidth = 2;
+    roundRect(ctx, G.tx, G.ty, G.tw, G.th, G.th / 2, true, true);
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; roundRect(ctx, G.tx + 20, G.ty + 6, G.tw - 40, 8, 4, true);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '600 11px Inter'; ctx.textAlign = 'center'; ctx.fillText('vacío', G.tx + G.tw / 2, G.ty + G.th - 10);
+    ctx.restore();
+    // cátodo (placa metálica) y ánodo
+    const m = P.m;
+    ctx.fillStyle = m.col; ctx.fillRect(G.cx - 6, G.cy - G.plateH / 2, 12, G.plateH);
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(G.ax - 4, G.cy - G.plateH / 2, 8, G.plateH);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter';
+    ctx.fillText(`Cátodo (${$('sel-metal').value})`, G.cx, G.cy - G.plateH / 2 - 8);
+    ctx.fillText('Ánodo', G.ax, G.cy - G.plateH / 2 - 8);
+    // lámpara y haz
+    const lx = G.tx + G.tw * 0.55, ly = 30;
+    const rgb = lamRGB(P.lam), a = 0.08 + 0.32 * P.I;
+    if (P.I > 0) {
+        const beam = ctx.createLinearGradient(lx, ly, G.cx, G.cy);
+        beam.addColorStop(0, `rgba(${rgb.join(',')},${a})`); beam.addColorStop(1, `rgba(${rgb.join(',')},${a * 0.6})`);
+        ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(lx - 16, ly + 10); ctx.lineTo(lx + 16, ly + 10); ctx.lineTo(G.cx + 6, G.cy + G.plateH * 0.35); ctx.lineTo(G.cx + 6, G.cy - G.plateH * 0.35); ctx.closePath(); ctx.fill();
+    }
+    ctx.fillStyle = '#334155'; roundRect(ctx, lx - 34, ly - 22, 68, 32, 8, true);
+    ctx.fillStyle = P.I > 0 ? `rgb(${rgb.join(',')})` : '#1e293b'; ctx.beginPath(); ctx.ellipse(lx, ly + 10, 18, 6, 0, 0, 6.283); ctx.fill();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Inter'; ctx.fillText(`${P.lam} nm`, lx, ly - 2);
+    // fotones
+    const rate = P.I * 45;
+    sim.acc += rate * dt;
+    while (sim.acc >= 1) {
+        sim.acc -= 1;
+        const s = Math.random();
+        sim.photons.push({ t: 0, sx: lx + (Math.random() - 0.5) * 24, sy: ly + 10, ex: G.cx + 6, ey: G.cy + (s - 0.5) * G.plateH * 0.65 });
+    }
+    const pv = 1.4;
+    sim.photons = sim.photons.filter(p => {
+        p.t += dt * pv;
+        if (p.t >= 1) {
+            if (P.Ec > 0 && Math.random() < 0.8) sim.electrons.push({ x: 0, y: p.ey, E: Math.random() * P.Ec, dir: 1, vy: (Math.random() - 0.5) * 6 });
+            return false;
+        }
+        const x = p.sx + (p.ex - p.sx) * p.t, y = p.sy + (p.ey - p.sy) * p.t;
+        const ang = Math.atan2(p.ey - p.sy, p.ex - p.sx), wl = 4 + (P.lam - 100) / 750 * 10;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+        ctx.strokeStyle = `rgb(${rgb.join(',')})`; ctx.lineWidth = 2; ctx.beginPath();
+        for (let i = -14; i <= 14; i++) { const yy = Math.sin(i / wl * 6.283) * 4 * Math.exp(-(i * i) / 90); i === -14 ? ctx.moveTo(i, yy) : ctx.lineTo(i, yy); }
+        ctx.stroke(); ctx.restore();
+        return true;
+    });
+    // electrones: energía cinética (eV) a lo largo del tubo, con campo uniforme
+    const D = G.ax - G.cx - 10, Vt = P.V;
+    sim.electrons = sim.electrons.filter(e => {
+        const s = e.x / D;                                   // fracción recorrida
+        const KE = e.E + Vt * s;                             // eV
+        const speed = 30 + 90 * Math.sqrt(Math.max(0, KE));  // px/s (escala visual)
+        if (e.dir > 0 && KE <= 0.005) e.dir = -1;
+        e.x += e.dir * speed * dt; e.y += e.vy * dt;
+        if (e.x >= D) return false;                          // llega al ánodo
+        if (e.x <= 0 && e.dir < 0) return false;             // vuelve al cátodo
+        const x = G.cx + 8 + e.x, y = e.y;
+        ctx.fillStyle = 'rgba(56,189,248,.25)'; ctx.beginPath(); ctx.arc(x, y, 7, 0, 6.283); ctx.fill();
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 6.283); ctx.fill();
+        return true;
+    });
+    if (sim.electrons.length > 300) sim.electrons.splice(0, sim.electrons.length - 300);
+    // circuito
+    const cyb = G.ty + G.th + 50, wireY = h - 40;
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(G.cx, G.cy + G.plateH / 2); ctx.lineTo(G.cx, wireY); ctx.lineTo(G.ax, wireY); ctx.lineTo(G.ax, G.cy + G.plateH / 2); ctx.stroke();
+    // corriente: puntos que circulan (sentido de los electrones: ánodo → cátodo por el hilo)
+    if (P.cur > 0) {
+        const n = 10, len = (wireY - (G.cy + G.plateH / 2)) * 2 + (G.ax - G.cx);
+        for (let i = 0; i < n; i++) {
+            let d = ((sim.t * 60 * (0.4 + P.cur)) + i * len / n) % len, x, y;
+            const seg1 = wireY - (G.cy + G.plateH / 2);
+            if (d < seg1) { x = G.ax; y = G.cy + G.plateH / 2 + d; }
+            else if (d < seg1 + (G.ax - G.cx)) { x = G.ax - (d - seg1); y = wireY; }
+            else { x = G.cx; y = wireY - (d - seg1 - (G.ax - G.cx)); }
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x, y, 3, 0, 6.283); ctx.fill();
+        }
+    }
+    // fuente variable
+    const bx = G.tx + G.tw * 0.32, ax = G.tx + G.tw * 0.66;
+    ctx.fillStyle = '#151b33'; ctx.fillRect(bx - 34, wireY - 18, 68, 36);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+    const plus = Vt >= 0;
+    ctx.beginPath(); ctx.moveTo(bx - 6, wireY - 14); ctx.lineTo(bx - 6, wireY + 14); ctx.stroke();
+    ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bx + 6, wireY - 8); ctx.lineTo(bx + 6, wireY + 8); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px JetBrains Mono';
+    ctx.fillText(`${fmtSigned(Vt, 2)} V`, bx, wireY - 24);
+    ctx.font = 'bold 13px Inter'; ctx.fillText(plus ? '+' : '−', bx - 16, wireY + 30); ctx.fillText(plus ? '−' : '+', bx + 18, wireY + 30);
+    // amperímetro
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(ax, wireY, 22, 0, 6.283); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 14px Inter'; ctx.fillText('A', ax, wireY + 5);
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px JetBrains Mono'; ctx.fillText(`${fmt(P.cur, 3)} µA`, ax, wireY - 30);
+    // leyenda
+    ctx.textAlign = 'left'; ctx.font = '600 11px Inter';
+    ctx.fillStyle = `rgb(${rgb.join(',')})`; ctx.fillText('〰 fotón', 12, h - 34);
+    ctx.fillStyle = '#38bdf8'; ctx.fillText('● electrón', 12, h - 16);
+}
+function ivPoints(P, Is, V0, emits) {
+    const pts = [];
+    for (let i = 0; i <= 240; i++) { const V = -6 + 12 * i / 240; pts.push([V, current(Is, V0, V, emits)]); }
+    return pts;
+}
+function keepCurve() {
+    const P = phys();
+    if (sim.kept.length >= 4) sim.kept.shift();
+    sim.kept.push({ Is: P.Is, V0: P.V0, emits: P.Ec > 0, label: `${P.lam} nm, ${Math.round(P.I * 100)} %, ${$('sel-metal').value}`, col: `rgb(${lamRGB(P.lam).join(',')})` });
+    drawIV(P);
+}
+function drawIV(P) {
+    const f = fitCanvas('cv-iv'); if (!f) return;
+    const { ctx, w, h } = f;
+    ctx.clearRect(0, 0, w, h);
+    const ax = drawAxes(ctx, w, h, { pad: { l: 50, r: 16, t: 16, b: 38 }, xMin: -6, xMax: 6, yMin: 0, yMax: 2.2, xTicks: [-6, -4, -2, 0, 2, 4, 6], yTicks: [0, 0.5, 1, 1.5, 2], xLabel: 'V ánodo–cátodo (V)', yLabel: 'I (µA)', xFmt: v => fmt(v, 0), yFmt: v => fmt(v, 1) });
+    sim.kept.forEach(k => {
+        ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = k.col; ctx.lineWidth = 2; ctx.beginPath();
+        ivPoints(P, k.Is, k.V0, k.emits).forEach(([V, I], i) => i ? ctx.lineTo(ax.X(V), ax.Y(I)) : ctx.moveTo(ax.X(V), ax.Y(I)));
+        ctx.stroke(); ctx.restore();
+    });
+    ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 3.2; ctx.beginPath();
+    ivPoints(P, P.Is, P.V0, P.Ec > 0).forEach(([V, I], i) => i ? ctx.lineTo(ax.X(V), ax.Y(I)) : ctx.moveTo(ax.X(V), ax.Y(I)));
+    ctx.stroke();
+    ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(ax.X(P.V), ax.Y(P.cur), 6, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    if (P.Ec > 0 && $('tg-show').checked) drawPill(ctx, `−V₀ = ${fmtSigned(-P.V0, 2)} V`, Math.max(80, ax.X(-P.V0)), ax.Y(0) - 16, '#fff1f2', '#9f1239');
+    if (sim.kept.length) {
+        ctx.font = '600 10px Inter'; ctx.textAlign = 'left';
+        sim.kept.forEach((k, i) => { ctx.fillStyle = k.col; ctx.fillText('- - ' + k.label, ax.X(-5.8), 28 + i * 14); });
+    }
+}
+
+/* ======================================================================
+   VISTA 2: MILLIKAN
+   ====================================================================== */
+const mk = { rows: [] };
+function mkAdd() {
+    const P = phys();
+    if (P.I === 0) { showToast('Enciende la lámpara.'); return; }
+    if (P.Ec <= 0) { showToast('Con esta λ no hay efecto fotoeléctrico: no se puede medir V₀.'); return; }
+    if (P.cur > Math.max(0.005, 0.01 * P.Is)) { showToast('Aún pasa corriente: baja más la tensión hasta que el amperímetro marque 0.'); return; }
+    if (-P.V > P.V0 + 0.15) { showToast('Te has pasado: busca la tensión a la que la corriente justo se anula.'); return; }
+    mk.rows.push({ metal: $('sel-metal').value, lam: P.lam, f: P.f, V0: -P.V });
+    mkRender();
+    showToast(`Anotado: λ = ${P.lam} nm, V₀ = ${fmt(-P.V, 2)} V`);
+}
+function mkAuto() {
+    const metal = $('sel-metal').value, W = METALS[metal].W, lam0 = H * C / (W * QE) * 1e9;
+    const lams = [0.45, 0.55, 0.65, 0.75, 0.85, 0.95].map(k => Math.round(Math.max(110, lam0 * k)));
+    lams.forEach(l => { const E = H * C / (l * 1e-9) / QE; mk.rows.push({ metal, lam: l, f: C / (l * 1e-9), V0: Number((E - W + (Math.random() - 0.5) * 0.04).toFixed(2)) }); });
+    mkRender();
+}
+function mkClear() { mk.rows = []; mkRender(); }
+function mkDel(i) { mk.rows.splice(i, 1); mkRender(); }
+function fitLine(pts) {
+    const n = pts.length, sx = pts.reduce((s, p) => s + p[0], 0), sy = pts.reduce((s, p) => s + p[1], 0);
+    const sxx = pts.reduce((s, p) => s + p[0] * p[0], 0), sxy = pts.reduce((s, p) => s + p[0] * p[1], 0);
+    const m = (n * sxy - sx * sy) / (n * sxx - sx * sx), b = (sy - m * sx) / n;
+    const ym = sy / n, ssr = pts.reduce((s, p) => s + (p[1] - (m * p[0] + b)) ** 2, 0), sst = pts.reduce((s, p) => s + (p[1] - ym) ** 2, 0);
+    return { m, b, r2: 1 - ssr / sst };
+}
+const MCOL = { Cs: '#d97706', K: '#7c3aed', Na: '#e11d48', Ca: '#0891b2', Mg: '#16a34a', Zn: '#475569', Cu: '#c2410c', Pt: '#0f172a' };
+function mkRender() {
+    $('mk-table').innerHTML = mk.rows.map((r, i) => `<tr><td style="text-align:left;color:${MCOL[r.metal]}">${r.metal}</td><td>${r.lam}</td><td>${fmt(r.f / 1e14, 3)}</td><td>${fmt(r.V0, 2)}</td><td><button class="text-rose-600 font-bold" onclick="mkDel(${i})" aria-label="Borrar medida">✕</button></td></tr>`).join('');
+    $('mk-empty').classList.toggle('hidden', mk.rows.length > 0);
+    const f = fitCanvas('cv-mk'); if (!f) return;
+    const { ctx, w, h } = f;
+    ctx.clearRect(0, 0, w, h);
+    const xMax = Math.max(30, ...mk.rows.map(r => r.f / 1e14 * 1.1)), yMax = Math.max(4, ...mk.rows.map(r => r.V0 * 1.15));
+    const ax = drawAxes(ctx, w, h, { pad: { l: 50, r: 16, t: 16, b: 40 }, xMin: 0, xMax, yMin: -6, yMax, xTicks: niceTicks(0, xMax, 6), yTicks: niceTicks(-6, yMax, 6), xLabel: 'f (10¹⁴ Hz)', yLabel: 'Ec,máx (eV)', xFmt: v => fmt(v, 0), yFmt: v => fmt(v, 0) });
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(ax.X(0), ax.Y(0)); ctx.lineTo(ax.X(xMax), ax.Y(0)); ctx.stroke();
+    const byMetal = {};
+    mk.rows.forEach(r => (byMetal[r.metal] = byMetal[r.metal] || []).push([r.f / 1e14, r.V0]));
+    const res = [];
+    Object.entries(byMetal).forEach(([mt, pts]) => {
+        const col = MCOL[mt];
+        if (pts.length >= 2) {
+            const L = fitLine(pts);
+            ctx.save(); ctx.beginPath(); ctx.rect(ax.X(0), ax.Y(yMax), ax.pw, ax.ph); ctx.clip();
+            ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+            ctx.beginPath(); ctx.moveTo(ax.X(0), ax.Y(L.b)); ctx.lineTo(ax.X(xMax), ax.Y(L.m * xMax + L.b)); ctx.stroke(); ctx.restore();
+            const h_exp = L.m * QE / 1e14, W_exp = -L.b, f0 = -L.b / L.m;
+            res.push(`<span style="color:${col};font-weight:800">${METALS[mt].name}</span>: pendiente = ${fmt(L.m, 4)} eV/(10¹⁴ Hz) → <strong>h = ${fmtSci(h_exp, 3)} J·s</strong> (error ${fmtSigned((h_exp / H - 1) * 100, 1)} %) · <strong>W₀ = ${fmt(W_exp, 2)} eV</strong> (tabla: ${fmt(METALS[mt].W, 2)}) · f₀ = ${fmt(f0, 2)}·10¹⁴ Hz · R² = ${fmt(L.r2, 4)}`);
+        }
+        pts.forEach(([x, y]) => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ax.X(x), ax.Y(y), 5.5, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); });
+    });
+    $('mk-fit').innerHTML = res.length ? res.join('<br>') + '<br><span class="text-xs">Todas las rectas son paralelas (misma pendiente h): la constante de Planck no depende del metal. La ordenada en el origen es −W₀.</span>'
+        : 'Anota al menos dos medidas del mismo metal para ajustar la recta eV₀ = h·f − W₀. Si lo haces con varios metales verás rectas paralelas.';
+}
+
+/* ======================================================================
+   VISTA 3: PROBLEMAS
+   ====================================================================== */
+const pb = {};
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function pbNew() {
+    const mk2 = pick(Object.keys(METALS)), M = METALS[mk2];
+    const lam0 = H * C / (M.W * QE) * 1e9;
+    const lam = Math.round(lam0 * pick([0.45, 0.55, 0.6, 0.7, 0.8]) / 5) * 5;
+    const type = pick(['a', 'b']);
+    const E = H * C / (lam * 1e-9), W = M.W * QE, Ec = E - W, v = Math.sqrt(2 * Ec / ME), V0 = Ec / QE;
+    Object.assign(pb, { type, M, lam, E, W, Ec, v, V0, lam0 });
+    let fields;
+    if (type === 'a') {
+        $('pb-text').innerHTML = `El trabajo de extracción del <strong>${M.name.toLowerCase()}</strong> es <strong>${fmt(M.W, 2)} eV</strong>. Se ilumina con luz de <strong>${lam} nm</strong>. Calcula: a) la energía cinética máxima de los electrones emitidos (en J); b) su velocidad máxima; c) el potencial de frenado; d) la longitud de onda umbral.`;
+        fields = [['Ec,máx (J)', 'J', Ec], ['v máx (m/s)', 'm/s', v], ['V₀ (V)', 'V', V0], ['λ₀ (nm)', 'nm', lam0]];
+    } else {
+        const V0r = Number(V0.toFixed(2));
+        pb.V0r = V0r;
+        const Wc = H * C / (lam * 1e-9) - V0r * QE;
+        $('pb-text').innerHTML = `Al iluminar un metal con luz de <strong>${lam} nm</strong>, el potencial de frenado medido es <strong>${fmt(V0r, 2)} V</strong>. Calcula: a) el trabajo de extracción del metal (en eV); b) la frecuencia umbral.`;
+        pb.Wb = Wc;
+        fields = [['W₀ (eV)', 'eV', Wc / QE], ['f₀ (Hz)', 'Hz', Wc / H]];
+    }
+    pb.fields = fields;
+    $('pb-fields').innerHTML = fields.map(([l, u], i) => `<label class="text-sm font-bold text-slate-700">${'abcd'[i]}) ${l}<input type="text" id="pb-in${i}" class="num-in w-full mt-1" placeholder="${u}"></label>`).join('');
+    $('pb-fbs').innerHTML = ''; $('pb-sol').classList.add('hidden');
+}
+function pbCheck() {
+    const out = [];
+    pb.fields.forEach(([l, u, ans], i) => {
+        const v = parseUserNumber($('pb-in' + i).value);
+        let kind, msg;
+        if (isNaN(v)) { kind = 'warn'; msg = `✏️ ${'abcd'[i]}) sin responder.`; }
+        else if (near(v, ans, 0.02)) { kind = 'ok'; msg = `✅ ${'abcd'[i]}) ${l.split(' (')[0]} = ${u === 'J' || u === 'Hz' || u === 'm/s' ? fmtSci(ans, 3) : fmt(ans, 2)} ${u}`; }
+        else {
+            kind = 'warn';
+            if (u === 'J' && near(v, ans / QE, 0.02)) msg = `🔍 ${'abcd'[i]}) Eso está en eV: multiplica por 1,60·10⁻¹⁹ para pasar a julios.`;
+            else if (u === 'J' && near(v, H * C / (pb.lam * 1e-9), 0.02)) msg = `🔍 ${'abcd'[i]}) Esa es la energía del fotón: falta restar el trabajo de extracción.`;
+            else if (u === 'J' && near(v, pb.E - pb.M.W, 0.02)) msg = `🔍 ${'abcd'[i]}) Has restado julios y eV: pasa W₀ a julios antes de restar.`;
+            else if (u === 'm/s' && near(v, Math.sqrt(pb.Ec / ME), 0.02)) msg = `🔍 ${'abcd'[i]}) Falta el 2: Ec = ½mv² → v = √(2Ec/m).`;
+            else if (u === 'nm' && near(v, ans * 1e-9, 0.02)) msg = `🔍 ${'abcd'[i]}) Expresa λ₀ en nanómetros.`;
+            else if (u === 'eV' && near(v, ans * QE, 0.02)) msg = `🔍 ${'abcd'[i]}) Eso está en julios: divide entre 1,60·10⁻¹⁹ para pasar a eV.`;
+            else if (u === 'Hz' && near(v, C / (pb.lam * 1e-9), 0.02)) msg = `🔍 ${'abcd'[i]}) Esa es la frecuencia de la luz incidente, no la umbral: f₀ = W₀/h.`;
+            else { kind = 'bad'; msg = `❌ ${'abcd'[i]}) No es correcto.`; }
+        }
+        out.push(`<div class="text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border ${kind === 'ok' ? 'bg-emerald-100 border-emerald-400 text-emerald-950' : kind === 'warn' ? 'bg-amber-100 border-amber-400 text-amber-950' : 'bg-rose-100 border-rose-300 text-rose-950'}">${msg}</div>`);
+    });
+    $('pb-fbs').innerHTML = out.join('');
+}
+function pbSol() {
+    const p = pb, el = $('pb-sol');
+    if (p.type === 'a') el.innerHTML = `E<sub>fotón</sub> = hc/λ = 6,63·10⁻³⁴ · 3,00·10⁸ / ${p.lam}·10⁻⁹ = ${fmtSci(p.E, 3)} J<br>W₀ = ${fmt(p.M.W, 2)} eV · 1,60·10⁻¹⁹ = ${fmtSci(p.W, 3)} J<br>a) Ec,máx = E − W₀ = ${fmtSci(p.Ec, 3)} J<br>b) v = √(2Ec/mₑ) = √(2·${fmtSci(p.Ec, 3)} / 9,11·10⁻³¹) = ${fmtSci(p.v, 3)} m/s<br>c) eV₀ = Ec,máx → V₀ = ${fmtSci(p.Ec, 3)} / 1,60·10⁻¹⁹ = ${fmt(p.V0, 2)} V<br>d) λ₀ = hc/W₀ = ${fmtSci(H * C / p.W, 3)} m = ${fmt(p.lam0, 0)} nm`;
+    else el.innerHTML = `E<sub>fotón</sub> = hc/λ = ${fmtSci(p.E, 3)} J ; Ec,máx = e·V₀ = 1,60·10⁻¹⁹ · ${fmt(p.V0r, 2)} = ${fmtSci(p.V0r * QE, 3)} J<br>a) W₀ = E − Ec,máx = ${fmtSci(p.Wb, 3)} J = ${fmt(p.Wb / QE, 2)} eV<br>b) f₀ = W₀/h = ${fmtSci(p.Wb, 3)} / 6,63·10⁻³⁴ = ${fmtSci(p.Wb / H, 3)} Hz`;
+    el.classList.remove('hidden');
+}
+
+/* ======================================================================
+   ARRANQUE
+   ====================================================================== */
+window.redrawAll = function () {
+    if (activeTab === 'experimento') exUpdate();
+    if (activeTab === 'millikan') mkRender();
+};
+let lastTs = null;
+function loop(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0; lastTs = ts;
+    sim.t += dt;
+    if (activeTab === 'experimento') drawTube(dt);
+    requestAnimationFrame(loop);
+}
+window.addEventListener('load', () => {
+    $('sel-metal').innerHTML = Object.entries(METALS).map(([k, m]) => `<option value="${k}">${m.name} (${k}) · W₀ = ${fmt(m.W, 2)} eV</option>`).join('');
+    $('sel-metal').value = 'Na';
+    exUpdate(); pbNew();
+    initCommon('experimento');
+    requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laboratorio virtual de Química · La Pizarra de Alfonso</title>
-<meta name="claude:search" content="Índice de simulaciones interactivas de Química de 2º de Bachillerato: termoquímica, cinética, equilibrio, solubilidad, ácido-base, redox, estequiometría y disoluciones. Tarjetas de colores que abren cada laboratorio virtual con retos autocorregibles y modo proyector.">
-<meta name="description" content="Simulaciones interactivas de Química de 2º de Bachillerato con retos autocorregibles y modo proyector para clase.">
+<title>Laboratorio virtual de Química y Física · La Pizarra de Alfonso</title>
+<meta name="claude:search" content="Índice de simulaciones interactivas de Química y Física de Bachillerato: termoquímica, cinética, equilibrio, solubilidad, ácido-base, redox, estequiometría, disoluciones y efecto fotoeléctrico. Tarjetas de colores que abren cada laboratorio virtual con retos autocorregibles y modo proyector.">
+<meta name="description" content="Simulaciones interactivas de Química y Física de Bachillerato con retos autocorregibles y modo proyector para clase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -34,8 +34,8 @@ h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0}
 </style>
 <header class="top"><div class="wrap">
   <a class="back" href="/">← La Pizarra de Alfonso</a>
-  <h1>Laboratorio virtual de Química</h1>
-  <p>Simulaciones para 2º de Bachillerato. Cambia las condiciones, observa qué pasa y comprueba tus cálculos en los retos autocorregibles. En clase, activa el <strong>modo proyector</strong> para verlas en grande.</p>
+  <h1>Laboratorio virtual</h1>
+  <p>Simulaciones de Química y Física para Bachillerato. Cambia las condiciones, observa qué pasa y comprueba tus cálculos en los retos autocorregibles. En clase, activa el <strong>modo proyector</strong> para verlas en grande.</p>
 </div></header>
 
 <style>
@@ -49,10 +49,14 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 10px 0 -2px var(--c)}
 .card h2{font-size:22px;line-height:1.15}
 .card p{margin:0;font-size:15px;line-height:1.45;color:#3d3f52}
 .card.soon{opacity:.62;border-style:dashed}
+.sec{font-size:26px;margin:8px 0 14px}.grid+.sec{margin-top:34px}
 .note{margin-top:28px;font-size:14px;color:var(--mute)}
 </style>
 <main><div class="wrap">
+  <h2 class="sec">Química</h2>
   <ul class="grid" id="grid"></ul>
+  <h2 class="sec">Física</h2>
+  <ul class="grid" id="grid-f"></ul>
   <p class="note">Las simulaciones usan modelos simplificados; cada una indica qué aproximaciones hace. Funcionan en el ordenador, la tableta y el móvil.</p>
 </div></main>
 
@@ -69,11 +73,16 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 10px 0 -2px var(--c)}
     ['disoluciones.html', 'Disoluciones', 'Preparación virtual con balanza, pipeta y enrase, unidades de concentración, diluciones y mezclas.', '#4f46e5', '#e0e7ff']
   ];
   const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('grid').innerHTML = SIMS.map(([href, t, d, c, bg], i) => {
+  const FIS = [
+    ['fotoelectrico.html', 'Efecto fotoeléctrico', 'Tubo de vacío con lámpara y metales, curva I–V, potencial de frenado y medida de la constante de Planck (Millikan).', '#7c3aed', '#f3e8ff']
+  ];
+  const render = (list) => list.map(([href, t, d, c, bg], i) => {
     const inner = `<div class="n"><b>${i + 1}</b><span class="tag">${href ? 'Abrir →' : 'Próximamente'}</span></div><h2>${esc(t)}</h2><p>${esc(d)}</p>`;
     const st = `style="--c:${c};--t:${bg}"`;
     return href ? `<li><a class="card" ${st} href="${href}">${inner}</a></li>` : `<li><div class="card soon" ${st}>${inner}</div></li>`;
   }).join('');
+  document.getElementById('grid').innerHTML = render(SIMS);
+  document.getElementById('grid-f').innerHTML = render(FIS);
 }
 </script>
 </body>

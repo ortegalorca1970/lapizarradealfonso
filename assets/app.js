@@ -128,7 +128,7 @@ const COURSES = [
    {s:'tema-4-vibraciones-ondas', d:'Movimiento armónico simple, ondas mecánicas, ecuación de onda, sonido, efecto Doppler y ondas estacionarias.', t:'Vibraciones y ondas', pl:['mas','ondas'], k:'MAS ondas sonido Doppler intensidad'},
    {s:'tema-5-optica', d:'Reflexión y refracción, ley de Snell, reflexión total, espejos, lentes e instrumentos ópticos.', t:'Óptica', pl:['opt','optg'], k:'espejos lentes refracción Snell lámina'},
    {s:'tema-6-relatividad-especial', d:'Postulados de Einstein, dilatación del tiempo, contracción de la longitud y equivalencia masa-energía.', t:'Relatividad especial', pl:['rel'], k:'dilatación del tiempo contracción longitud'},
-   {s:'tema-7-fisica-cuantica', d:'Efecto fotoeléctrico, hipótesis de De Broglie, dualidad onda-partícula y principio de incertidumbre.', t:'Física cuántica', pl:['cuant'], k:'efecto fotoeléctrico De Broglie dualidad'},
+   {s:'tema-7-fisica-cuantica', d:'Efecto fotoeléctrico, hipótesis de De Broglie, dualidad onda-partícula y principio de incertidumbre.', t:'Física cuántica', pl:['cuant'], k:'efecto fotoeléctrico De Broglie dualidad', sim:[['fotoelectrico','Efecto fotoeléctrico']]},
    {s:'tema-8-fisica-nuclear', d:'Radiactividad, ley de desintegración, energía de enlace, fisión y fusión nuclear.', t:'Física nuclear', pl:['nuc'], k:'defecto de masa desintegración radiactividad'},
    {s:'tema-9-examenes-finales-pau', d:'Exámenes finales y PAU completas de Física de 2º Bachillerato.', t:'Exámenes finales y PAU completas', pl:[], k:'examen final global recuperación extraordinario selectividad PAU completa'}
   ]}
@@ -1262,7 +1262,7 @@ function menus(cur){
         <a class="all" href="${cu(c)}">${esc(c.full)}<span>Ver curso →</span></a>
         ${c.topics.map((t,i)=>`<a href="${tu(c,i)}"><b>${i+1}</b><span>${esc(t.t)}</span></a>`).join('')}
       </div></div></div>`).join('');
-  document.getElementById('mob').innerHTML = `<a class="mprac" href="practica/">✎ Practica con ejercicios →</a><a class="mprac" href="simulaciones/">⚗️ Laboratorio virtual de Química →</a>` + COURSES.map(c => `
+  document.getElementById('mob').innerHTML = `<a class="mprac" href="practica/">✎ Practica con ejercicios →</a><a class="mprac" href="simulaciones/">⚗️ Laboratorio virtual →</a>` + COURSES.map(c => `
     <details style="${sty(c.id)}"><summary><span class="dot"></span>${esc(c.name)}</summary>
       <a href="${cu(c)}">Ver todo el curso →</a>
       ${c.topics.map((t,i)=>`<a href="${tu(c,i)}">${i+1}. ${esc(t.t)}</a>`).join('')}</details>`).join('');
