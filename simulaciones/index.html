@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio virtual de Química · La Pizarra de Alfonso</title>
+<meta name="claude:search" content="Índice de simulaciones interactivas de Química de 2º de Bachillerato: termoquímica, cinética, equilibrio, solubilidad, ácido-base, redox, estequiometría y disoluciones. Tarjetas de colores que abren cada laboratorio virtual con retos autocorregibles y modo proyector.">
+<meta name="description" content="Simulaciones interactivas de Química de 2º de Bachillerato con retos autocorregibles y modo proyector para clase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre y clara, para estudiantes; IDEA: mesa de laboratorio con frascos etiquetados;
+   PICTURE: cada tarjeta es un "frasco" con su color; COLOUR: blanco, tinta oscura, un pastel por tema;
+   TYPE: Fredoka + Nunito, como el resto de la web; LAYOUT: cabecera de banda y rejilla de tarjetas. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14121f);--soft:light-dark(#f6f7fb,#1d1a2c);--ink:light-dark(#1d1b2e,#f1effa);--mute:light-dark(#555a6e,#b4b0c8);--line:light-dark(#e5e7ef,#302c45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+:focus-visible{outline:3px solid #5b3fd1;outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(115deg,#1e1b4b,#4338ca 35%,#be185d 70%,#ea580c);color:#fff}
+.top::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#16a34a 0 16.6%,#0284c7 0 33.3%,#7c3aed 0 50%,#ea580c 0 66.6%,#db2777 0 83.3%,#eab308 0)}
+.top .wrap{padding-block:clamp(26px,4vw,48px)}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);min-height:44px}
+.top h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin-top:18px;text-wrap:balance}
+.top p{max-width:62ch;margin:10px 0 0;font-size:17px;color:#f3f0ff}
+</style>
+<header class="top"><div class="wrap">
+  <a class="back" href="/">← La Pizarra de Alfonso</a>
+  <h1>Laboratorio virtual de Química</h1>
+  <p>Simulaciones para 2º de Bachillerato. Cambia las condiciones, observa qué pasa y comprueba tus cálculos en los retos autocorregibles. En clase, activa el <strong>modo proyector</strong> para verlas en grande.</p>
+</div></header>
+
+<style>
+main .wrap{padding-block:clamp(28px,4vw,56px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.card{display:flex;flex-direction:column;gap:8px;height:100%;padding:20px;border-radius:22px;background:var(--t);border:2px solid var(--c);color:#1d1b2e;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 0 -2px var(--c)}
+.card .n{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card .n b{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 16px Fredoka,sans-serif}
+.tag{font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:#fff;border:1.5px solid var(--c);white-space:nowrap}
+.card h2{font-size:22px;line-height:1.15}
+.card p{margin:0;font-size:15px;line-height:1.45;color:#3d3f52}
+.card.soon{opacity:.62;border-style:dashed}
+.note{margin-top:28px;font-size:14px;color:var(--mute)}
+</style>
+<main><div class="wrap">
+  <ul class="grid" id="grid"></ul>
+  <p class="note">Las simulaciones usan modelos simplificados; cada una indica qué aproximaciones hace. Funcionan en el ordenador, la tableta y el móvil.</p>
+</div></main>
+
+<script>
+{
+  const SIMS = [
+    ['termoquimica.html', 'Termoquímica', 'Calorimetría con gráfica T–t, diagramas entálpicos con catalizador, Ley de Hess y entalpías de enlace.', '#ea580c', '#ffedd5'],
+    ['', 'Cinética química', 'Velocidad de reacción, orden por velocidades iniciales, temperatura y ecuación de Arrhenius.', '#0284c7', '#e0f2fe'],
+    ['', 'Equilibrio químico', 'Tabla ICE, Kc y Kp, cociente de reacción y principio de Le Châtelier.', '#7c3aed', '#ede9fe'],
+    ['', 'Equilibrios de solubilidad', 'Solubilidad y Kps, efecto del ion común y predicción de precipitados.', '#0d9488', '#ccfbf1'],
+    ['', 'Ácido-base', 'pH de ácidos y bases, hidrólisis, disoluciones reguladoras y curvas de valoración con indicadores.', '#db2777', '#fce7f3'],
+    ['', 'Reacciones redox', 'Ajuste ion-electrón, pilas y potenciales estándar, electrólisis y leyes de Faraday.', '#16a34a', '#dcfce7'],
+    ['', 'Estequiometría', 'Reactivo limitante, rendimiento y riqueza con la reacción animada.', '#ca8a04', '#fef9c3'],
+    ['', 'Disoluciones', 'Preparación virtual de disoluciones, unidades de concentración y diluciones.', '#4f46e5', '#e0e7ff']
+  ];
+  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('grid').innerHTML = SIMS.map(([href, t, d, c, bg], i) => {
+    const inner = `<div class="n"><b>${i + 1}</b><span class="tag">${href ? 'Abrir →' : 'Próximamente'}</span></div><h2>${esc(t)}</h2><p>${esc(d)}</p>`;
+    const st = `style="--c:${c};--t:${bg}"`;
+    return href ? `<li><a class="card" ${st} href="${href}">${inner}</a></li>` : `<li><div class="card soon" ${st}>${inner}</div></li>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
