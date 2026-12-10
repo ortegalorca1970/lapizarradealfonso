@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Laboratorio Virtual de Ácidos y Bases</title>
+    <meta name="claude:search" content="Laboratorio virtual interactivo de reacciones ácido-base para 2º de Bachillerato. pH de ácidos y bases fuertes y débiles e hidrólisis de sales con pH-metro e indicador universal, disoluciones reguladoras comparadas con agua pura y valoración con bureta, curva de pH e indicadores. Retos autocorregibles, modo proyector y tema claro u oscuro.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        /* Estilo personalizado para deslizadores de alto contraste */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #cbd5e1;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            margin-top: -7px;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #1d4ed8;
+        }
+        input[type="range"]:disabled::-webkit-slider-thumb {
+            background: #94a3b8;
+            transform: none;
+        }
+        /* Contenedores de canvas responsivos */
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        /* Animación suave para alertas pedagógicas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+:root{--bg:#eef2ff;--bg2:#fdf2f8;--card:#fff;--card2:#f8fafc;--card3:#f1f5f9;--ink:#0f172a;--ink2:#334155;--mute:#475569;--mute2:#94a3b8;--line:#e2e8f0;--glow:rgba(99,102,241,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060a16;--bg2:#101a3a;--card:#0f192e;--card2:#16223d;--card3:#1c2a4a;--ink:#eaf0ff;--ink2:#cbd6ee;--mute:#a3b2d0;--mute2:#7e8fb3;--line:#28395e;--glow:rgba(129,140,248,.45);color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#060a16;--bg2:#101a3a;--card:#0f192e;--card2:#16223d;--card3:#1c2a4a;--ink:#eaf0ff;--ink2:#cbd6ee;--mute:#a3b2d0;--mute2:#7e8fb3;--line:#28395e;--glow:rgba(129,140,248,.45);color-scheme:dark;}
+body{background:radial-gradient(900px 500px at 8% -5%,rgba(99,102,241,.22),transparent 60%),radial-gradient(800px 500px at 100% 10%,rgba(236,72,153,.18),transparent 60%),radial-gradient(900px 600px at 50% 110%,rgba(14,165,233,.18),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink)}
+header.bg-slate-900{background:linear-gradient(115deg,#1e1b4b,#4338ca 30%,#be185d 65%,#ea580c);background-size:250% 250%;animation:hdr 16s ease-in-out infinite;border:0;box-shadow:0 8px 30px rgba(67,56,202,.35)}
+header h1{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+header .bg-blue-600.p-2{background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 0 22px rgba(251,146,60,.8);animation:beat 2.4s ease-in-out infinite}
+nav button[aria-selected="true"]{background:linear-gradient(135deg,#6366f1,#ec4899)!important;box-shadow:0 0 18px rgba(236,72,153,.55)}
+nav button{transition:all .2s}
+nav button:hover{transform:translateY(-1px)}
+.bg-white{background:var(--card)!important}.bg-slate-50{background:var(--card2)!important}.bg-slate-100,.bg-slate-200{background:var(--card3)!important}
+.hover\:bg-slate-300:hover,.hover\:bg-slate-200:hover{background:var(--line)!important}
+.text-slate-900,.text-slate-800{color:var(--ink)!important}.text-slate-700{color:var(--ink2)!important}.text-slate-600,.text-slate-500{color:var(--mute)!important}.text-slate-400{color:var(--mute2)!important}
+.border-slate-100,.border-slate-200,.border-slate-300{border-color:var(--line)!important}
+.canvas-wrapper{background:#f8fafc!important}
+section .rounded-2xl.shadow-sm{box-shadow:0 4px 20px rgba(15,23,42,.08);transition:box-shadow .25s,border-color .25s}
+section .rounded-2xl.shadow-sm:hover{box-shadow:0 10px 36px var(--glow);border-color:rgba(129,140,248,.7)!important}
+section:not(.hidden){animation:rise .5s ease both}
+button{transition:transform .15s,box-shadow .2s,background-color .2s}
+button:active{transform:scale(.97)}
+#btn-cal-start.bg-emerald-600{animation:ring 1.8s infinite}
+#btn-sim-reaction{background:linear-gradient(135deg,#2563eb,#7c3aed)!important;box-shadow:0 6px 20px rgba(124,58,237,.45)}
+#btn-challenge{box-shadow:0 0 16px rgba(245,158,11,.35)}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#818cf8,#f472b6)!important;opacity:.55}
+input[type=range]::-webkit-slider-thumb{background:linear-gradient(135deg,#6366f1,#ec4899)!important;box-shadow:0 0 0 4px rgba(99,102,241,.25),0 2px 8px rgba(0,0,0,.35)!important}
+#readout-temp{transition:all .3s}
+#readout-temp.hot{background:linear-gradient(135deg,#ea580c,#e11d48)!important;box-shadow:0 0 20px rgba(244,63,94,.7);animation:beat 1.2s infinite}
+#readout-temp.cold{background:linear-gradient(135deg,#0284c7,#6366f1)!important;box-shadow:0 0 20px rgba(56,189,248,.7);animation:beat 1.8s infinite}
+#info-bar{padding-top:1rem}
+.glassbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:.7rem 1rem;border-radius:1rem;background:color-mix(in srgb,var(--card) 78%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(15,23,42,.08)}
+#fact{cursor:pointer;flex:1 1 320px;min-width:0;font-size:.85rem;color:var(--ink2);transition:opacity .35s}
+#fact .tag{display:inline-block;margin-right:.5rem;padding:.1rem .6rem;border-radius:999px;font-weight:800;font-size:.75rem;color:#fff;background:linear-gradient(135deg,#f59e0b,#ec4899)}
+#xp-wrap{display:flex;align-items:center;gap:.6rem}
+#xp{min-width:190px}
+.xp-top{display:flex;justify-content:space-between;gap:.5rem;font-size:.75rem;font-weight:800;color:var(--ink)}
+.xp-track{height:8px;border-radius:99px;background:var(--card3);overflow:hidden;margin-top:.25rem}
+#xp-bar{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#facc15,#f97316);transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+#theme-btn{width:2.4rem;height:2.4rem;border-radius:.8rem;background:var(--card3);border:1px solid var(--line);font-size:1.1rem}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+@keyframes hdr{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(16,185,129,.65)}70%{box-shadow:0 0 0 14px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) [class*="text-rose-8"],:root:not([data-theme="light"]) [class*="text-rose-9"]{color:#fecdd3!important}
+:root:not([data-theme="light"]) [class*="text-rose-7"]{color:#fda4af!important}
+:root:not([data-theme="light"]) [class*="text-sky-8"],:root:not([data-theme="light"]) [class*="text-sky-9"]{color:#bae6fd!important}
+:root:not([data-theme="light"]) [class*="text-sky-7"]{color:#7dd3fc!important}
+:root:not([data-theme="light"]) [class*="text-amber-8"],:root:not([data-theme="light"]) [class*="text-amber-9"]{color:#fde68a!important}
+:root:not([data-theme="light"]) [class*="text-amber-7"]{color:#fcd34d!important}
+:root:not([data-theme="light"]) [class*="text-indigo-8"],:root:not([data-theme="light"]) [class*="text-indigo-9"]{color:#c7d2fe!important}
+:root:not([data-theme="light"]) [class*="text-indigo-7"]{color:#a5b4fc!important}
+:root:not([data-theme="light"]) [class*="text-blue-8"],:root:not([data-theme="light"]) [class*="text-blue-9"]{color:#bfdbfe!important}
+:root:not([data-theme="light"]) [class*="text-blue-7"]{color:#93c5fd!important}
+:root:not([data-theme="light"]) [class*="text-emerald-8"],:root:not([data-theme="light"]) [class*="text-emerald-9"]{color:#a7f3d0!important}
+:root:not([data-theme="light"]) [class*="text-emerald-7"]{color:#6ee7b7!important}
+:root:not([data-theme="light"]) [class*="bg-rose-50"],:root:not([data-theme="light"]) [class*="bg-rose-100"],:root:not([data-theme="light"]) [class*="bg-sky-50"],:root:not([data-theme="light"]) [class*="bg-sky-100"],:root:not([data-theme="light"]) [class*="bg-amber-50"],:root:not([data-theme="light"]) [class*="bg-amber-100"],:root:not([data-theme="light"]) [class*="bg-indigo-50"],:root:not([data-theme="light"]) [class*="bg-indigo-100"],:root:not([data-theme="light"]) [class*="bg-blue-50"],:root:not([data-theme="light"]) [class*="bg-blue-100"],:root:not([data-theme="light"]) [class*="bg-emerald-50"],:root:not([data-theme="light"]) [class*="bg-emerald-100"]{background:rgba(148,163,184,.13)!important}
+:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) input[type=text]{background:var(--card2)!important;color:var(--ink)!important}
+}
+:root[data-theme="dark"] [class*="text-rose-8"],:root[data-theme="dark"] [class*="text-rose-9"]{color:#fecdd3!important}
+:root[data-theme="dark"] [class*="text-rose-7"]{color:#fda4af!important}
+:root[data-theme="dark"] [class*="text-sky-8"],:root[data-theme="dark"] [class*="text-sky-9"]{color:#bae6fd!important}
+:root[data-theme="dark"] [class*="text-sky-7"]{color:#7dd3fc!important}
+:root[data-theme="dark"] [class*="text-amber-8"],:root[data-theme="dark"] [class*="text-amber-9"]{color:#fde68a!important}
+:root[data-theme="dark"] [class*="text-amber-7"]{color:#fcd34d!important}
+:root[data-theme="dark"] [class*="text-indigo-8"],:root[data-theme="dark"] [class*="text-indigo-9"]{color:#c7d2fe!important}
+:root[data-theme="dark"] [class*="text-indigo-7"]{color:#a5b4fc!important}
+:root[data-theme="dark"] [class*="text-blue-8"],:root[data-theme="dark"] [class*="text-blue-9"]{color:#bfdbfe!important}
+:root[data-theme="dark"] [class*="text-blue-7"]{color:#93c5fd!important}
+:root[data-theme="dark"] [class*="text-emerald-8"],:root[data-theme="dark"] [class*="text-emerald-9"]{color:#a7f3d0!important}
+:root[data-theme="dark"] [class*="text-emerald-7"]{color:#6ee7b7!important}
+:root[data-theme="dark"] [class*="bg-rose-50"],:root[data-theme="dark"] [class*="bg-rose-100"],:root[data-theme="dark"] [class*="bg-sky-50"],:root[data-theme="dark"] [class*="bg-sky-100"],:root[data-theme="dark"] [class*="bg-amber-50"],:root[data-theme="dark"] [class*="bg-amber-100"],:root[data-theme="dark"] [class*="bg-indigo-50"],:root[data-theme="dark"] [class*="bg-indigo-100"],:root[data-theme="dark"] [class*="bg-blue-50"],:root[data-theme="dark"] [class*="bg-blue-100"],:root[data-theme="dark"] [class*="bg-emerald-50"],:root[data-theme="dark"] [class*="bg-emerald-100"]{background:rgba(148,163,184,.13)!important}
+:root[data-theme="dark"] select,:root[data-theme="dark"] input[type=text]{background:var(--card2)!important;color:var(--ink)!important}
+/* ---- Modo proyector ---- */
+html.projector{font-size:19px}
+html.projector #info-bar,html.projector .hide-proj{display:none!important}
+html.projector .canvas-wrapper.h-\[340px\]{height:440px!important}
+html.projector #canvas-enthalpy{min-height:0}
+html.projector .canvas-wrapper.h-\[380px\]{height:500px!important}
+.top-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border-radius:.7rem;font-size:.8rem;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);text-decoration:none;white-space:nowrap}
+.top-btn:hover{background:rgba(255,255,255,.25)}
+html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#facc15}
+.warn-box{background:#fef3c7;border:2px solid #f59e0b;color:#78350f}
+:root[data-theme="dark"] .warn-box{background:rgba(245,158,11,.15);color:#fde68a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn-box{background:rgba(245,158,11,.15);color:#fde68a}}
+.reto-box{border:2px dashed #f59e0b;border-radius:.9rem;padding:.75rem;background:rgba(245,158,11,.08)}
+    
+header .bg-blue-600.p-2{background:linear-gradient(135deg,#ef4444,#22c55e,#3b82f6)!important;box-shadow:0 0 22px rgba(236,72,153,.7)}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:.9rem;padding:.6rem .8rem}
+.stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:1.05rem;color:var(--ink)}
+.stat span{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.sel-in{width:100%;border-radius:.75rem;border:2px solid var(--line);background:var(--card2);padding:.55rem .8rem;font-size:.9rem;font-weight:600;color:var(--ink)}
+.num-in{border-radius:.75rem;border:2px solid #fbbf24;background:#fff;padding:.5rem .7rem;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.9rem;color:#0f172a}
+.btn-p{background:#2563eb;color:#fff;font-weight:800;padding:.55rem 1rem;border-radius:.75rem;font-size:.85rem}
+.btn-p:hover{background:#1d4ed8}
+.btn-s{background:var(--card3);color:var(--ink);font-weight:800;padding:.55rem .9rem;border-radius:.75rem;font-size:.85rem}
+.btn-s:hover{background:var(--line)}
+.btn-add{background:#0f766e;color:#fff;font-weight:800;padding:.55rem .8rem;border-radius:.75rem;font-size:.85rem}
+.btn-add:hover{background:#115e59}
+    </style>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:.625rem}.h-7{height:1.75rem}.h-\[270px\]{height:270px}.h-\[300px\]{height:300px}.h-\[310px\]{height:310px}.h-\[340px\]{height:340px}.min-h-screen{min-height:100vh}.w-2\.5{width:.625rem}.w-28{width:7rem}.w-32{width:8rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-slate-700\/60:hover{background-color:rgba(51,65,85,.6)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-3{grid-column:span 3/span 3}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:w-auto{width:auto}.lg\:flex-initial{flex:0 1 auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 p-2 rounded-xl flex items-center justify-center">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M9 3h6M10 3v5L5 19a2 2 0 002 2h10a2 2 0 002-2L14 8V3"/><path stroke-linecap="round" d="M7 14h10"/></svg>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Laboratorio Virtual de Ácidos y Bases</h1>
+                <p class="text-xs sm:text-sm text-slate-300">pH, hidrólisis, disoluciones reguladoras y valoraciones</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <a href="./" class="top-btn">← Simulaciones</a>
+                    <button id="btn-projector" class="top-btn" onclick="toggleProjector()">📽️ Modo proyector</button>
+                    <button class="top-btn" onclick="toggleTheme()" aria-label="Cambiar entre tema claro y oscuro">🌓 Tema</button>
+                </div>
+            </div>
+        </div>
+        <nav class="flex flex-wrap sm:flex-nowrap bg-slate-800 p-1.5 rounded-xl border border-slate-700 w-full lg:w-auto gap-1" role="tablist">
+            <button data-tab="ph" role="tab" onclick="switchTab('ph')">1. pH e hidrólisis</button>
+            <button data-tab="buffer" role="tab" onclick="switchTab('buffer')">2. Reguladoras</button>
+            <button data-tab="valoracion" role="tab" onclick="switchTab('valoracion')">3. Valoración</button>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+
+<!-- ===================================================================== -->
+<!-- VISTA 1: pH DE DISOLUCIONES E HIDRÓLISIS                              -->
+<!-- ===================================================================== -->
+<section id="view-ph" class="space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+            <label class="block text-sm font-bold text-slate-700 uppercase tracking-wider" for="p-sp">Sustancia disuelta</label>
+            <select id="p-sp" class="sel-in" onchange="pRender()"></select>
+            <div id="p-eq" class="text-sm font-mono-num bg-slate-100 text-slate-800 px-3 py-2 rounded-lg border border-slate-200 leading-relaxed"></div>
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <div class="flex justify-between items-center mb-1"><label for="p-c" class="text-xs sm:text-sm font-bold text-slate-700">Concentración</label><span id="p-c-v" class="text-sm font-bold font-mono-num text-blue-700"></span></div>
+                <input type="range" id="p-c" min="-7" max="0" step="0.05" value="-1" class="w-full" oninput="pRender()">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="stat"><span>[H₃O⁺]</span><b id="p-h">—</b></div>
+                <div class="stat"><span>[OH⁻]</span><b id="p-oh">—</b></div>
+                <div class="stat"><span>pOH</span><b id="p-poh">—</b></div>
+                <div class="stat"><span id="p-al-l">Grado de ionización α</span><b id="p-al">—</b></div>
+            </div>
+            <div id="p-msg" class="text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed"></div>
+        </div>
+        <div class="lg:col-span-8 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div class="md:col-span-2"><div class="canvas-wrapper h-[300px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-meter"></canvas></div></div>
+                    <div class="md:col-span-3">
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">Especies en la disolución</h2>
+                        <div class="canvas-wrapper h-[270px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-sp"></canvas></div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2"><h3 class="text-base font-extrabold text-slate-900">🎯 Reto: calcula el pH</h3><button class="btn-s" onclick="pRetoNew()">🎲 Otro</button></div>
+                <p id="p-reto-text" class="text-sm sm:text-base text-slate-800 leading-relaxed"></p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono-num font-bold text-sm">pH =</span>
+                    <input type="text" id="p-reto-in" class="num-in w-28" onkeydown="if(event.key==='Enter') pRetoCheck()">
+                    <button class="btn-p" onclick="pRetoCheck()">Comprobar</button>
+                    <button class="btn-s" onclick="pRetoSol()">Ver resolución</button>
+                </div>
+                <div id="p-reto-fb" class="hidden"></div>
+                <div id="p-reto-sol" class="hidden text-sm font-mono-num bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed text-slate-800"></div>
+                <p class="text-xs text-slate-500">25 °C, K<sub>w</sub> = 1,0·10⁻¹⁴. Tolerancia ±0,03 unidades de pH.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 2: DISOLUCIONES REGULADORAS                                     -->
+<!-- ===================================================================== -->
+<section id="view-buffer" class="hidden space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+            <label class="block text-sm font-bold text-slate-700 uppercase tracking-wider" for="b-pair">Par conjugado (1 L)</label>
+            <select id="b-pair" class="sel-in" onchange="bReset()">
+                <option value="ac">CH₃COOH / CH₃COONa (pKa = 4,74)</option>
+                <option value="nh">NH₄Cl / NH₃ (pKa = 9,25)</option>
+            </select>
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <div class="flex justify-between items-center mb-1"><label for="b-a" id="b-a-l" class="text-xs sm:text-sm font-bold text-slate-700">Ácido</label><span id="b-a-v" class="text-sm font-bold font-mono-num text-rose-700"></span></div>
+                <input type="range" id="b-a" min="0" max="0.5" step="0.01" value="0.10" class="w-full" oninput="bReset()">
+            </div>
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <div class="flex justify-between items-center mb-1"><label for="b-b" id="b-b-l" class="text-xs sm:text-sm font-bold text-slate-700">Base</label><span id="b-b-v" class="text-sm font-bold font-mono-num text-blue-700"></span></div>
+                <input type="range" id="b-b" min="0" max="0.5" step="0.01" value="0.10" class="w-full" oninput="bReset()">
+            </div>
+            <div>
+                <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Añadir a los dos vasos</span>
+                <div class="grid grid-cols-2 gap-2 mt-2">
+                    <button class="btn-add" onclick="bAdd('HCl', 0.01)">＋ 0,01 mol HCl</button>
+                    <button class="btn-add" onclick="bAdd('NaOH', 0.01)">＋ 0,01 mol NaOH</button>
+                    <button class="btn-add" onclick="bAdd('HCl', 0.05)">＋ 0,05 mol HCl</button>
+                    <button class="btn-add" onclick="bAdd('NaOH', 0.05)">＋ 0,05 mol NaOH</button>
+                </div>
+                <button class="btn-s w-full mt-2" onclick="bReset()">↺ Volver a empezar</button>
+            </div>
+            <div id="b-hh" class="text-sm font-mono-num bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed text-slate-800"></div>
+        </div>
+        <div class="lg:col-span-8 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Reguladora frente a agua pura</h2>
+                <p class="text-xs text-slate-500 mb-2">Se añade lo mismo a 1 L de disolución reguladora y a 1 L de agua. Cada punto es una adición.</p>
+                <div class="canvas-wrapper h-[300px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-b"></canvas></div>
+                <div id="b-msg" class="mt-3 text-sm text-slate-700 bg-teal-50 border border-teal-200 rounded-xl p-3 leading-relaxed"></div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2"><h3 class="text-base font-extrabold text-slate-900">🎯 Reto: pH de una reguladora</h3><button class="btn-s" onclick="bRetoNew()">🎲 Otro</button></div>
+                <p id="b-reto-text" class="text-sm sm:text-base text-slate-800 leading-relaxed"></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="text-xs font-bold text-slate-700">a) pH inicial<input type="text" id="b-in1" class="num-in w-full mt-1" onkeydown="if(event.key==='Enter') bRetoCheck()"></label>
+                    <label class="text-xs font-bold text-slate-700">b) pH tras la adición<input type="text" id="b-in2" class="num-in w-full mt-1" onkeydown="if(event.key==='Enter') bRetoCheck()"></label>
+                </div>
+                <button class="btn-p" onclick="bRetoCheck()">Comprobar</button>
+                <div id="b-fb1" class="hidden"></div><div id="b-fb2" class="hidden"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 3: VALORACIÓN                                                   -->
+<!-- ===================================================================== -->
+<section id="view-valoracion" class="hidden space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+            <label class="block text-sm font-bold text-slate-700 uppercase tracking-wider" for="v-case">Valoración</label>
+            <select id="v-case" class="sel-in" onchange="vReset()">
+                <option value="hcl">HCl (25,0 mL) con NaOH 0,100 M</option>
+                <option value="ac">CH₃COOH (25,0 mL) con NaOH 0,100 M</option>
+                <option value="nh3">NH₃ (25,0 mL) con HCl 0,100 M</option>
+            </select>
+            <label class="block text-xs font-bold text-slate-700" for="v-ind">Indicador</label>
+            <select id="v-ind" class="sel-in" onchange="vRender()"></select>
+            <label class="flex items-center gap-2 text-sm font-bold text-slate-700 cursor-pointer"><input type="checkbox" id="v-reto" onchange="vReset()" checked> Modo reto: concentración desconocida</label>
+            <div class="grid grid-cols-3 gap-2">
+                <button class="btn-add" onclick="vAdd(1)">＋ 1 mL</button>
+                <button class="btn-add" onclick="vAdd(0.1)">＋ 0,1 mL</button>
+                <button class="btn-add" onclick="vAdd(0.05)">＋ 1 gota</button>
+            </div>
+            <div class="flex gap-2"><button class="btn-s flex-1" onclick="vAdd(5)">＋ 5 mL</button><button class="btn-s flex-1" onclick="vReset()">↺ Nueva muestra</button></div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="stat"><span>Volumen añadido</span><b id="v-vol">0,00 mL</b></div>
+                <div class="stat"><span>pH-metro</span><b id="v-ph">—</b></div>
+            </div>
+            <div id="v-reto-box" class="reto-box space-y-2">
+                <p class="text-xs sm:text-sm font-semibold text-slate-800">Añade valorante hasta el <strong>cambio de color</strong> del indicador. Después calcula la concentración de la muestra:</p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono-num font-bold text-sm">c =</span>
+                    <input type="text" id="v-in" class="num-in w-32" placeholder="mol/L" onkeydown="if(event.key==='Enter') vCheck()">
+                    <span class="text-sm font-bold text-slate-600">mol/L</span>
+                    <button class="btn-p" onclick="vCheck()">Comprobar</button>
+                </div>
+                <div id="v-fb" class="hidden"></div>
+            </div>
+        </div>
+        <div class="lg:col-span-8 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div class="md:col-span-2"><div class="canvas-wrapper h-[340px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-bur"></canvas></div></div>
+                    <div class="md:col-span-3">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Curva de valoración</h2>
+                            <label class="flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer"><input type="checkbox" id="v-full" onchange="vRender()"> Curva teórica completa</label>
+                        </div>
+                        <div class="canvas-wrapper h-[310px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-curve"></canvas></div>
+                    </div>
+                </div>
+                <div id="v-msg" class="mt-3 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-semibold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span id="toast-text"></span>
+</div>
+
+<script>
+/* ======================================================================
+   BASE COMÚN DE LAS SIMULACIONES (La Pizarra de Alfonso)
+   Utilidades numéricas, retroalimentación, pestañas, canvas, tema y modo proyector.
+   ====================================================================== */
+const $ = id => document.getElementById(id);
+
+// --- Números en formato español ---
+function fmt(n, d = 2) {
+    if (!isFinite(n)) return '—';
+    const s = (Math.abs(n) < 0.5 * Math.pow(10, -d) ? 0 : n);
+    return (s < 0 ? '−' : '') + Math.abs(s).toFixed(d).replace('.', ',');
+}
+function fmtSigned(n, d = 2) {
+    if (Math.abs(n) < 0.5 * Math.pow(10, -d)) return fmt(0, d);
+    return (n > 0 ? '+' : '−') + Math.abs(n).toFixed(d).replace('.', ',');
+}
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+// Notación científica: 1,23·10⁻³ (sig = cifras significativas)
+function fmtSci(n, sig = 3) {
+    if (!isFinite(n)) return '—';
+    if (n === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(n)));
+    if (e >= -2 && e <= 3) return fmt(n, Math.max(0, sig - 1 - e));
+    let m = n / Math.pow(10, e);
+    let mm = Number(m.toFixed(sig - 1)), ee = e;
+    if (Math.abs(mm) >= 10) { mm /= 10; ee += 1; }
+    return fmt(mm, sig - 1) + '·10' + String(ee).split('').map(c => SUP[c]).join('');
+}
+// Acepta coma o punto, signo −, y notación 1,2e-3 · 1,2·10^-3 · 1,2x10^-3 · 1,2·10-3
+function parseUserNumber(str) {
+    let r = String(str).trim().replace(/\s/g, '').replace(/[−–]/g, '-').replace(/,/g, '.');
+    r = r.replace(/[·x×*]10\^?([+-]?\d+)$/i, 'e$1');
+    if (r === '' || !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(r)) return NaN;
+    return parseFloat(r);
+}
+const near = (a, b, rel = 0.02, abs = 0) => Math.abs(a - b) <= Math.max(abs, Math.abs(b) * rel);
+
+// --- Retroalimentación ---
+function setFeedback(el, kind, text) {
+    const cls = {
+        ok: 'bg-emerald-100 border-emerald-400 text-emerald-950',
+        warn: 'bg-amber-100 border-amber-400 text-amber-950',
+        bad: 'bg-rose-100 border-rose-300 text-rose-950',
+        info: 'bg-slate-100 border-slate-300 text-slate-800'
+    }[kind];
+    el.className = 'mt-2 text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border animate-fade-in ' + cls;
+    el.textContent = text;
+    el.classList.remove('hidden');
+}
+function showToast(msg) {
+    const t = $('toast-notification');
+    $('toast-text').textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+}
+
+// --- Pestañas genéricas: botones [data-tab] y secciones id="view-<tab>" ---
+let activeTab = null;
+function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('[data-tab]').forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.className = 'flex-1 lg:flex-initial px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ' +
+            (on ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:text-white hover:bg-slate-700/60');
+    });
+    document.querySelectorAll('section[id^="view-"]').forEach(s => s.classList.toggle('hidden', s.id !== 'view-' + tab));
+    try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+    requestAnimationFrame(() => window.redrawAll && window.redrawAll());
+}
+
+// --- Canvas ---
+function fitCanvas(id) {
+    const c = $(id);
+    if (!c) return null;
+    const r = c.parentElement.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return null;
+    const dpr = window.devicePixelRatio || 1;
+    const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { c, ctx, w: r.width, h: r.height };
+}
+function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    if (fill) ctx.fill(); if (stroke) ctx.stroke();
+}
+function drawArrow(ctx, x1, y1, x2, y2, head = 7) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(a - Math.PI / 6), y2 - head * Math.sin(a - Math.PI / 6));
+    ctx.lineTo(x2 - head * Math.cos(a + Math.PI / 6), y2 - head * Math.sin(a + Math.PI / 6));
+    ctx.closePath(); ctx.fill();
+}
+function drawPill(ctx, text, cx, cy, bg, fg) {
+    ctx.save();
+    ctx.font = 'bold 11.5px JetBrains Mono';
+    const w = ctx.measureText(text).width + 16;
+    ctx.fillStyle = bg; ctx.strokeStyle = fg; ctx.lineWidth = 1.2;
+    roundRect(ctx, cx - w / 2, cy - 11, w, 22, 6, true, true);
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy + 1);
+    ctx.restore();
+}
+// Ejes con cuadrícula. o = {pad, xMin,xMax,yMin,yMax, xTicks, yTicks, xLabel, yLabel, xFmt, yFmt}
+function drawAxes(ctx, w, h, o) {
+    const p = o.pad, pw = w - p.l - p.r, ph = h - p.t - p.b;
+    const X = v => p.l + (v - o.xMin) / (o.xMax - o.xMin) * pw;
+    const Y = v => p.t + ph - (v - o.yMin) / (o.yMax - o.yMin) * ph;
+    ctx.save();
+    ctx.font = '500 11px JetBrains Mono';
+    ctx.fillStyle = '#475569';
+    ctx.lineWidth = 1;
+    (o.yTicks || []).forEach(v => {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(p.l, Y(v)); ctx.lineTo(p.l + pw, Y(v)); ctx.stroke();
+        ctx.textAlign = 'right'; ctx.fillText((o.yFmt || fmt)(v), p.l - 7, Y(v) + 4);
+    });
+    (o.xTicks || []).forEach(v => {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(X(v), p.t); ctx.lineTo(X(v), p.t + ph); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.fillText((o.xFmt || fmt)(v), X(v), p.t + ph + 17);
+    });
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, p.t + ph); ctx.lineTo(p.l + pw, p.t + ph); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+    if (o.xLabel) ctx.fillText(o.xLabel, p.l + pw / 2, h - 6);
+    if (o.yLabel) { ctx.translate(14, p.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(o.yLabel, 0, 0); }
+    ctx.restore();
+    return { X, Y, pw, ph };
+}
+function niceTicks(min, max, n = 6) {
+    const span = max - min || 1;
+    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+    const out = [];
+    for (let v = Math.ceil(min / step) * step; v <= max + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+    return out;
+}
+
+// --- Modo proyector: interfaz y textos de canvas más grandes ---
+(function () {
+    const D = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+    window.__canvasFontScale = 1;
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', {
+        configurable: true,
+        get() { return D.get.call(this); },
+        set(v) {
+            const k = window.__canvasFontScale;
+            D.set.call(this, k === 1 ? v : String(v).replace(/(\d+(?:\.\d+)?)px/, (m, n) => (n * k).toFixed(1) + 'px'));
+        }
+    });
+})();
+function applyProjector(on) {
+    document.documentElement.classList.toggle('projector', on);
+    window.__canvasFontScale = on ? 1.3 : 1;
+    const b = $('btn-projector');
+    if (b) b.textContent = on ? '📽️ Salir del modo proyector' : '📽️ Modo proyector';
+    try { localStorage.setItem('sim-projector', on ? '1' : '0'); } catch (e) {}
+    requestAnimationFrame(() => window.redrawAll && window.redrawAll());
+}
+function toggleProjector() { applyProjector(!document.documentElement.classList.contains('projector')); }
+function toggleTheme() {
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+}
+window.addEventListener('resize', () => window.redrawAll && window.redrawAll());
+function initCommon(defaultTab) {
+    try { if (localStorage.getItem('sim-projector') === '1') applyProjector(true); } catch (e) {}
+    const h = (location.hash || '').slice(1);
+    switchTab(document.querySelector(`[data-tab="${h}"]`) ? h : defaultTab);
+}
+
+
+const KW = 1e-14;
+/* ----------------------------------------------------------------------
+   MOTOR DE pH: balance de cargas resuelto numéricamente (sin aproximaciones)
+   comp = { Na: cationes de base fuerte, Cl: aniones de ácido fuerte,
+            CA, Ka: ácido débil HA (total HA + A⁻), CB, Kb: base débil B (total B + BH⁺) }
+   [H⁺] + Na + [BH⁺] = [OH⁻] + Cl + [A⁻]
+   ---------------------------------------------------------------------- */
+function solveH(c) {
+    const KaB = c.Kb ? KW / c.Kb : 1;
+    const f = lh => {
+        const h = Math.pow(10, lh);
+        let s = h + (c.Na || 0) - KW / h - (c.Cl || 0);
+        if (c.CA) s -= c.CA * c.Ka / (c.Ka + h);
+        if (c.CB) s += c.CB * h / (h + KaB);
+        return s;
+    };
+    let lo = -15, hi = 1.5;
+    for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; }
+    return Math.pow(10, (lo + hi) / 2);
+}
+const pHof = c => -Math.log10(solveH(c));
+
+const SPECIES = {
+    HCl:      { name: 'HCl (ácido fuerte)', kind: 'af', eq: 'HCl + H₂O → Cl⁻ + H₃O⁺ (total)', comp: c => ({ Cl: c }) },
+    HNO3:     { name: 'HNO₃ (ácido fuerte)', kind: 'af', eq: 'HNO₃ + H₂O → NO₃⁻ + H₃O⁺ (total)', comp: c => ({ Cl: c }) },
+    NaOH:     { name: 'NaOH (base fuerte)', kind: 'bf', eq: 'NaOH → Na⁺ + OH⁻ (total)', comp: c => ({ Na: c }) },
+    CH3COOH:  { name: 'CH₃COOH, ác. acético (Ka = 1,8·10⁻⁵)', kind: 'ad', K: 1.8e-5, HA: 'CH₃COOH', A: 'CH₃COO⁻', eq: 'CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺', comp: c => ({ CA: c, Ka: 1.8e-5 }) },
+    HF:       { name: 'HF, ác. fluorhídrico (Ka = 6,8·10⁻⁴)', kind: 'ad', K: 6.8e-4, HA: 'HF', A: 'F⁻', eq: 'HF + H₂O ⇌ F⁻ + H₃O⁺', comp: c => ({ CA: c, Ka: 6.8e-4 }) },
+    HCN:      { name: 'HCN, ác. cianhídrico (Ka = 4,9·10⁻¹⁰)', kind: 'ad', K: 4.9e-10, HA: 'HCN', A: 'CN⁻', eq: 'HCN + H₂O ⇌ CN⁻ + H₃O⁺', comp: c => ({ CA: c, Ka: 4.9e-10 }) },
+    NH3:      { name: 'NH₃, amoníaco (Kb = 1,8·10⁻⁵)', kind: 'bd', K: 1.8e-5, B: 'NH₃', BH: 'NH₄⁺', eq: 'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻', comp: c => ({ CB: c, Kb: 1.8e-5 }) },
+    CH3NH2:   { name: 'CH₃NH₂, metilamina (Kb = 4,4·10⁻⁴)', kind: 'bd', K: 4.4e-4, B: 'CH₃NH₂', BH: 'CH₃NH₃⁺', eq: 'CH₃NH₂ + H₂O ⇌ CH₃NH₃⁺ + OH⁻', comp: c => ({ CB: c, Kb: 4.4e-4 }) },
+    NaCl:     { name: 'NaCl (sal de ácido y base fuertes)', kind: 'sn', eq: 'Na⁺ y Cl⁻ no se hidrolizan: pH = 7', comp: c => ({ Na: c, Cl: c }) },
+    CH3COONa: { name: 'CH₃COONa (sal: hidrólisis básica)', kind: 'sb', K: 1.8e-5, HA: 'CH₃COOH', A: 'CH₃COO⁻', eq: 'CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻   Kb = Kw/Ka = 5,6·10⁻¹⁰', comp: c => ({ CA: c, Ka: 1.8e-5, Na: c }) },
+    NaCN:     { name: 'NaCN (sal: hidrólisis básica)', kind: 'sb', K: 4.9e-10, HA: 'HCN', A: 'CN⁻', eq: 'CN⁻ + H₂O ⇌ HCN + OH⁻   Kb = Kw/Ka = 2,0·10⁻⁵', comp: c => ({ CA: c, Ka: 4.9e-10, Na: c }) },
+    NH4Cl:    { name: 'NH₄Cl (sal: hidrólisis ácida)', kind: 'sa', K: 1.8e-5, B: 'NH₃', BH: 'NH₄⁺', eq: 'NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺   Ka = Kw/Kb = 5,6·10⁻¹⁰', comp: c => ({ CB: c, Kb: 1.8e-5, Cl: c }) }
+};
+
+// Color del indicador universal según el pH
+function uniColor(pH) {
+    const stops = [[0, [220, 38, 38]], [3, [249, 115, 22]], [5, [250, 204, 21]], [7, [34, 197, 94]], [9, [20, 184, 166]], [11, [37, 99, 235]], [14, [109, 40, 217]]];
+    pH = Math.max(0, Math.min(14, pH));
+    for (let i = 1; i < stops.length; i++) if (pH <= stops[i][0]) {
+        const [p0, c0] = stops[i - 1], [p1, c1] = stops[i], t = (pH - p0) / (p1 - p0);
+        return c0.map((v, k) => Math.round(v + (c1[k] - v) * t));
+    }
+    return stops[stops.length - 1][1];
+}
+
+/* ======================================================================
+   MÓDULO 1: pH E HIDRÓLISIS
+   ====================================================================== */
+const pReto = {};
+function pRender() {
+    const key = $('p-sp').value, S = SPECIES[key], c = Math.pow(10, +$('p-c').value);
+    $('p-c-v').textContent = fmtSci(c, 2) + ' M';
+    $('p-eq').textContent = S.eq;
+    const comp = S.comp(c), h = solveH(comp), pH = -Math.log10(h), oh = KW / h;
+    $('p-h').textContent = fmtSci(h, 3) + ' M';
+    $('p-oh').textContent = fmtSci(oh, 3) + ' M';
+    $('p-poh').textContent = fmt(14 - pH, 2);
+    let alpha = null, msg = '';
+    if (S.kind === 'ad') { alpha = S.K / (S.K + h); msg = `Ácido débil: solo se ioniza el ${fmt(alpha * 100, alpha < 0.01 ? 3 : 1)} %. Al diluir, α aumenta (prueba a bajar la concentración).`; }
+    if (S.kind === 'bd') { const KaB = KW / S.K; alpha = h / (h + KaB); msg = `Base débil: solo reacciona con el agua el ${fmt(alpha * 100, alpha < 0.01 ? 3 : 1)} %.`; }
+    if (S.kind === 'af' || S.kind === 'bf') { alpha = 1; msg = c < 1e-6 ? '¡Ojo! Con concentraciones tan bajas, los H₃O⁺/OH⁻ del agua ya no son despreciables: el pH no es −log c y nunca cruza el 7.' : 'Electrolito fuerte: está totalmente ionizado. pH = −log c' + (S.kind === 'bf' ? ' para el pOH.' : '.'); }
+    if (S.kind === 'sb') { alpha = (KW / h) / c; msg = `El anión ${S.A} es la base conjugada de un ácido débil: se hidroliza y da OH⁻ (disolución básica). Se hidroliza el ${fmt(Math.min(1, alpha) * 100, 3)} %.`; }
+    if (S.kind === 'sa') { alpha = h / c; msg = `El catión NH₄⁺ es el ácido conjugado de una base débil: se hidroliza y da H₃O⁺ (disolución ácida). Se hidroliza el ${fmt(Math.min(1, alpha) * 100, 3)} %.`; }
+    if (S.kind === 'sn') msg = 'Los iones de ácidos y bases fuertes no reaccionan con el agua: disolución neutra.';
+    $('p-al-l').textContent = S.kind.startsWith('s') ? 'Grado de hidrólisis' : 'Grado de ionización α';
+    $('p-al').textContent = alpha === null ? '—' : fmt(Math.min(1, alpha) * 100, alpha < 0.001 ? 4 : 2) + ' %';
+    $('p-msg').textContent = msg;
+    pDrawMeter(pH);
+    pDrawSpecies(S, c, h);
+}
+function pDrawMeter(pH) {
+    const f = fitCanvas('cv-meter'); if (!f) return;
+    const { ctx, w, h } = f;
+    ctx.clearRect(0, 0, w, h);
+    // vaso con el color del indicador universal
+    const col = uniColor(pH);
+    const bw = Math.min(170, w * 0.6), bx = w / 2 - bw / 2, by = 96, bh = h - by - 18;
+    ctx.fillStyle = `rgba(${col.join(',')},.78)`; ctx.fillRect(bx, by + 24, bw, bh - 24);
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(bx - 6, by); ctx.lineTo(bx, by + 6); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by + 6); ctx.lineTo(bx + bw + 6, by); ctx.stroke();
+    // electrodo
+    ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+    roundRect(ctx, w / 2 + bw * 0.12, 60, 12, bh, 6, true, true);
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(w / 2 + bw * 0.12 + 6, 60); ctx.lineTo(w / 2 + bw * 0.12 + 6, 50); ctx.stroke();
+    // pantalla
+    ctx.fillStyle = '#0f172a'; roundRect(ctx, w / 2 - 70, 6, 140, 46, 10, true);
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 26px JetBrains Mono'; ctx.textAlign = 'center';
+    ctx.fillText('pH ' + fmt(pH, 2), w / 2, 38);
+    // escala del indicador universal
+    const sy = h - 12, sx0 = 14, sx1 = w - 14;
+    for (let i = 0; i < 140; i++) { const c = uniColor(i / 10); ctx.fillStyle = `rgb(${c.join(',')})`; ctx.fillRect(sx0 + (sx1 - sx0) * i / 140, sy - 6, (sx1 - sx0) / 140 + 1, 8); }
+    const mx = sx0 + (sx1 - sx0) * Math.max(0, Math.min(14, pH)) / 14;
+    ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.moveTo(mx, sy - 8); ctx.lineTo(mx - 5, sy - 15); ctx.lineTo(mx + 5, sy - 15); ctx.closePath(); ctx.fill();
+    ctx.font = 'bold 12px Inter'; ctx.fillStyle = '#0f172a';
+    ctx.fillText(pH < 6.9 ? 'ÁCIDA' : pH > 7.1 ? 'BÁSICA' : 'NEUTRA', bx + bw * 0.32, by + bh / 2 + 18);
+}
+function pDrawSpecies(S, c, h) {
+    const f = fitCanvas('cv-sp'); if (!f) return;
+    const { ctx, w, h: H } = f;
+    ctx.clearRect(0, 0, w, H);
+    const oh = KW / h, rows = [];
+    if (S.kind === 'ad' || S.kind === 'sb') { const a = S.K / (S.K + h); rows.push([S.HA, c * (1 - a), '#e11d48'], [S.A, c * a, '#2563eb']); }
+    if (S.kind === 'bd' || S.kind === 'sa') { const KaB = KW / S.K, b = h / (h + KaB); rows.push([S.B, c * (1 - b), '#2563eb'], [S.BH, c * b, '#e11d48']); }
+    if (S.kind === 'af') rows.push([S.name.split(' ')[0] + ' sin ionizar', 0, '#e11d48'], [S.name.startsWith('HCl') ? 'Cl⁻' : 'NO₃⁻', c, '#64748b']);
+    if (S.kind === 'bf' || S.kind === 'sn') rows.push(['Na⁺', c, '#64748b']);
+    if (S.kind === 'sn') rows.push(['Cl⁻', c, '#64748b']);
+    if (S.kind === 'sb' || S.kind === 'sa') rows.push([S.kind === 'sb' ? 'Na⁺' : 'Cl⁻', c, '#94a3b8']);
+    rows.push(['H₃O⁺', h, '#dc2626'], ['OH⁻', oh, '#0284c7']);
+    // barras en escala logarítmica
+    const lmin = -14, lmax = 1, pad = { l: 110, r: 70, t: 22, b: 30 }, pw = w - pad.l - pad.r;
+    const bh = Math.min(30, (H - pad.t - pad.b) / rows.length - 8);
+    ctx.font = '500 10px JetBrains Mono'; ctx.fillStyle = '#64748b'; ctx.textAlign = 'center';
+    for (let e = lmin; e <= lmax; e += 2) {
+        const x = pad.l + (e - lmin) / (lmax - lmin) * pw;
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, pad.t - 6); ctx.lineTo(x, H - pad.b); ctx.stroke();
+        ctx.fillText('10' + String(e).split('').map(ch => SUP[ch]).join(''), x, H - pad.b + 16);
+    }
+    ctx.font = 'bold 11px Inter'; ctx.fillStyle = '#0f172a'; ctx.fillText('Concentración (mol/L, escala logarítmica)', pad.l + pw / 2, 12);
+    rows.forEach(([lab, val, col], i) => {
+        const y = pad.t + i * (bh + 8);
+        const lv = val > 0 ? Math.max(lmin, Math.log10(val)) : lmin;
+        const wbar = (lv - lmin) / (lmax - lmin) * pw;
+        ctx.fillStyle = col; roundRect(ctx, pad.l, y, Math.max(2, wbar), bh, 5, true);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'right'; ctx.fillText(lab, pad.l - 8, y + bh / 2 + 4);
+        ctx.font = '600 11px JetBrains Mono'; ctx.textAlign = 'left'; ctx.fillStyle = '#334155';
+        ctx.fillText(val > 0 ? fmtSci(val, 2) : '≈ 0', pad.l + Math.max(2, wbar) + 6, y + bh / 2 + 4);
+    });
+}
+function pRetoNew() {
+    const keys = ['HCl', 'NaOH', 'CH3COOH', 'HF', 'NH3', 'CH3NH2', 'CH3COONa', 'NH4Cl', 'NaCN', 'HCN'];
+    const key = keys[Math.floor(Math.random() * keys.length)], S = SPECIES[key];
+    const c = [0.001, 0.005, 0.010, 0.020, 0.050, 0.10, 0.20, 0.50][Math.floor(Math.random() * 8)];
+    Object.assign(pReto, { key, c, pH: pHof(S.comp(c)) });
+    const kTxt = S.kind === 'ad' ? ` (K<sub>a</sub> = ${fmtSci(S.K, 2)})` : S.kind === 'bd' ? ` (K<sub>b</sub> = ${fmtSci(S.K, 2)})` : S.kind === 'sb' ? ` (K<sub>a</sub> del ${S.HA} = ${fmtSci(S.K, 2)})` : S.kind === 'sa' ? ` (K<sub>b</sub> del NH₃ = ${fmtSci(S.K, 2)})` : '';
+    $('p-reto-text').innerHTML = `Calcula el pH de una disolución <strong>${fmt(c, 3)} M</strong> de <strong>${S.name.split(' (')[0].split(',')[0]}</strong>${kTxt}.`;
+    $('p-reto-in').value = ''; $('p-reto-fb').classList.add('hidden'); $('p-reto-sol').classList.add('hidden');
+}
+function pRetoCheck() {
+    const v = parseUserNumber($('p-reto-in').value), fb = $('p-reto-fb'), r = pReto, S = SPECIES[r.key];
+    if (isNaN(v)) { setFeedback(fb, 'bad', '⚠️ Escribe el pH.'); return; }
+    const ok = Math.abs(v - r.pH) <= 0.03;
+    const asStrong = S.kind === 'ad' || S.kind === 'sa' ? -Math.log10(r.c) : S.kind === 'bd' || S.kind === 'sb' ? 14 + Math.log10(r.c) : null;
+    if (ok) setFeedback(fb, 'ok', `✅ ¡Correcto! pH = ${fmt(r.pH, 2)}.`);
+    else if (Math.abs(v - (14 - r.pH)) <= 0.03) setFeedback(fb, 'warn', '🔍 Has dado el pOH. pH = 14 − pOH.');
+    else if (asStrong !== null && Math.abs(v - asStrong) <= 0.03) setFeedback(fb, 'warn', S.kind.startsWith('s') ? '🔍 Has tratado el ion como si fuera un ácido/base fuerte. Su hidrólisis es parcial: usa K = Kw/K del conjugado.' : '🔍 Lo has calculado como si fuera fuerte. Es débil: plantea el equilibrio con su constante.');
+    else if (S.kind.startsWith('s') && Math.abs(v - 7) < 0.05) setFeedback(fb, 'warn', '🔍 Esta sal no es neutra: uno de sus iones procede de un ácido o una base débil y se hidroliza.');
+    else setFeedback(fb, 'bad', '❌ No es correcto. Mira «Ver resolución» si te atascas.');
+}
+function pRetoSol() {
+    const r = pReto, S = SPECIES[r.key], c = r.c, el = $('p-reto-sol');
+    let s = '';
+    if (S.kind === 'af') s = `Ácido fuerte: [H₃O⁺] = c = ${fmtSci(c, 2)} M → pH = −log ${fmtSci(c, 2)} = ${fmt(r.pH, 2)}`;
+    else if (S.kind === 'bf') s = `Base fuerte: [OH⁻] = ${fmtSci(c, 2)} M → pOH = ${fmt(-Math.log10(c), 2)} → pH = 14 − pOH = ${fmt(r.pH, 2)}`;
+    else {
+        const acidSide = S.kind === 'ad' || S.kind === 'sa';
+        const K = S.kind === 'ad' ? S.K : S.kind === 'bd' ? S.K : KW / S.K;
+        const x = (-K + Math.sqrt(K * K + 4 * K * c)) / 2;
+        const lab = acidSide ? 'H₃O⁺' : 'OH⁻';
+        s = `${S.eq}<br>${S.kind.startsWith('s') ? (acidSide ? 'Ka' : 'Kb') + ' = Kw / ' + (acidSide ? 'Kb' : 'Ka') + ' = ' + fmtSci(K, 2) + '<br>' : ''}` +
+            `${fmtSci(K, 2)} = x² / (${fmt(c, 3)} − x) → x = [${lab}] = ${fmtSci(x, 3)} M` + (x / c < 0.05 ? ` (aprox. x ≈ √(K·c) = ${fmtSci(Math.sqrt(K * c), 3)})` : '') +
+            `<br>${acidSide ? 'pH = −log x' : 'pOH = −log x → pH = 14 − pOH'} = ${fmt(r.pH, 2)}`;
+    }
+    el.innerHTML = s; el.classList.remove('hidden');
+}
+
+/* ======================================================================
+   MÓDULO 2: DISOLUCIONES REGULADORAS
+   ====================================================================== */
+const PAIRS = {
+    ac: { acid: 'CH₃COOH', base: 'CH₃COONa', Ka: 1.8e-5, comp: (a, b, hcl, naoh) => ({ CA: a + b, Ka: 1.8e-5, Na: b + naoh, Cl: hcl }) },
+    nh: { acid: 'NH₄Cl', base: 'NH₃', Ka: 5.6e-10, comp: (a, b, hcl, naoh) => ({ CB: a + b, Kb: 1.8e-5, Cl: a + hcl, Na: naoh }) }
+};
+const buf = { hcl: 0, naoh: 0, pts: [] };
+function bReset() {
+    const P = PAIRS[$('b-pair').value], a = +$('b-a').value, b = +$('b-b').value;
+    $('b-a-l').textContent = `${P.acid} (ácido)`; $('b-b-l').textContent = `${P.base} (base conjugada)`;
+    $('b-a-v').textContent = fmt(a, 2) + ' mol'; $('b-b-v').textContent = fmt(b, 2) + ' mol';
+    buf.hcl = 0; buf.naoh = 0; buf.pts = [];
+    bPoint('inicio');
+    bRender();
+}
+function bPoint(label) {
+    const P = PAIRS[$('b-pair').value], a = +$('b-a').value, b = +$('b-b').value;
+    const pB = pHof(P.comp(a, b, buf.hcl, buf.naoh)), pW = pHof({ Cl: buf.hcl, Na: buf.naoh });
+    buf.pts.push({ label, pB, pW, net: buf.naoh - buf.hcl });
+}
+function bAdd(what, n) {
+    if (buf.pts.length > 14) { showToast('Vuelve a empezar para seguir añadiendo.'); return; }
+    if (what === 'HCl') buf.hcl += n; else buf.naoh += n;
+    bPoint(`+${fmt(n, 2)} ${what}`);
+    bRender();
+}
+function bRender() {
+    const P = PAIRS[$('b-pair').value], a = +$('b-a').value, b = +$('b-b').value;
+    const last = buf.pts[buf.pts.length - 1], first = buf.pts[0];
+    const pKa = -Math.log10(P.Ka);
+    // cantidades tras neutralizar lo añadido (estequiometría)
+    const aEff = a + buf.hcl - buf.naoh, bEff = b - buf.hcl + buf.naoh;
+    let hh;
+    if (a > 0 && b > 0 && aEff > 0 && bEff > 0)
+        hh = `Henderson–Hasselbalch:<br>pH = pKa + log (n<sub>base</sub>/n<sub>ácido</sub>) = ${fmt(pKa, 2)} + log (${fmt(bEff, 3)}/${fmt(aEff, 3)}) = <strong>${fmt(pKa + Math.log10(bEff / aEff), 2)}</strong><br><span class="text-xs">pH exacto: ${fmt(last.pB, 2)}</span>`;
+    else hh = `Ya no hay par conjugado en cantidades apreciables (n<sub>ácido</sub> = ${fmt(Math.max(0, aEff), 3)}, n<sub>base</sub> = ${fmt(Math.max(0, bEff), 3)}): la disolución ha perdido su capacidad reguladora. pH = ${fmt(last.pB, 2)}`;
+    $('b-hh').innerHTML = hh;
+    const dB = last.pB - first.pB, dW = last.pW - first.pW;
+    $('b-msg').innerHTML = buf.pts.length < 2 ? `pH de la reguladora: <strong>${fmt(first.pB, 2)}</strong> · pH del agua: <strong>7,00</strong>. Añade ácido o base a los dos vasos.` :
+        `Desde el inicio, el pH de la reguladora ha cambiado <strong>${fmtSigned(dB, 2)}</strong> y el del agua <strong>${fmtSigned(dW, 2)}</strong>. ` +
+        (Math.abs(dB) < 0.5 ? 'La reguladora neutraliza lo añadido: el H₃O⁺ reacciona con la base conjugada y el OH⁻ con el ácido.' : 'El cambio ya es grande: se ha superado la capacidad reguladora (se ha gastado casi todo el ácido o la base del par).');
+    // gráfica
+    const f = fitCanvas('cv-b'); if (!f) return;
+    const { ctx, w, h } = f;
+    ctx.clearRect(0, 0, w, h);
+    const n = Math.max(6, buf.pts.length);
+    const ax = drawAxes(ctx, w, h, { pad: { l: 40, r: 16, t: 16, b: 50 }, xMin: -0.5, xMax: n - 0.5, yMin: 0, yMax: 14, xTicks: [], yTicks: [0, 2, 4, 6, 7, 8, 10, 12, 14], yLabel: 'pH', yFmt: v => fmt(v, 0) });
+    const line = (key, color, label) => {
+        ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.beginPath();
+        buf.pts.forEach((p, i) => i ? ctx.lineTo(ax.X(i), ax.Y(p[key])) : ctx.moveTo(ax.X(i), ax.Y(p[key]))); ctx.stroke();
+        buf.pts.forEach((p, i) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(ax.X(i), ax.Y(p[key]), 5, 0, 6.283); ctx.fill(); });
+        const lp = buf.pts[buf.pts.length - 1];
+        ctx.font = 'bold 12px Inter'; ctx.textAlign = 'left'; ctx.fillStyle = color;
+        ctx.fillText(label, Math.min(ax.X(buf.pts.length - 1) + 10, w - 110), ax.Y(lp[key]) + (key === 'pB' ? -8 : 16));
+    };
+    line('pW', '#94a3b8', 'Agua pura'); line('pB', '#0d9488', 'Reguladora');
+    ctx.font = '600 10px Inter'; ctx.fillStyle = '#475569'; ctx.textAlign = 'center';
+    buf.pts.forEach((p, i) => { ctx.save(); ctx.translate(ax.X(i), h - 44); ctx.rotate(-0.5); ctx.fillText(p.label, 0, 10); ctx.restore(); });
+}
+const bReto = {};
+function bRetoNew() {
+    const key = Math.random() < 0.5 ? 'ac' : 'nh', P = PAIRS[key];
+    const a = [0.10, 0.15, 0.20, 0.25, 0.30][Math.floor(Math.random() * 5)], b = [0.10, 0.15, 0.20, 0.25, 0.30][Math.floor(Math.random() * 5)];
+    const add = Math.random() < 0.5 ? 'HCl' : 'NaOH', n = [0.01, 0.02, 0.05][Math.floor(Math.random() * 3)];
+    const p1 = pHof(P.comp(a, b, 0, 0)), p2 = pHof(P.comp(a, b, add === 'HCl' ? n : 0, add === 'NaOH' ? n : 0));
+    Object.assign(bReto, { key, a, b, add, n, p1, p2 });
+    $('b-reto-text').innerHTML = `Se prepara 1,0 L de disolución con <strong>${fmt(a, 2)} mol de ${P.acid}</strong> y <strong>${fmt(b, 2)} mol de ${P.base}</strong> (pK<sub>a</sub> = ${fmt(-Math.log10(P.Ka), 2)}). a) Calcula su pH. b) Calcula el pH tras añadir <strong>${fmt(n, 2)} mol de ${add}</strong> sin variación de volumen.`;
+    ['b-in1', 'b-in2'].forEach(id => $(id).value = ''); ['b-fb1', 'b-fb2'].forEach(id => $(id).classList.add('hidden'));
+}
+function bRetoCheck() {
+    const r = bReto, v1 = parseUserNumber($('b-in1').value), v2 = parseUserNumber($('b-in2').value);
+    if (isNaN(v1)) setFeedback($('b-fb1'), 'warn', '✏️ Falta el apartado a).');
+    else if (Math.abs(v1 - r.p1) <= 0.03) setFeedback($('b-fb1'), 'ok', `✅ a) pH = ${fmt(r.p1, 2)}.`);
+    else if (Math.abs(v1 - (2 * (-Math.log10(PAIRS[r.key].Ka)) - r.p1)) <= 0.03) setFeedback($('b-fb1'), 'warn', '🔍 a) Has invertido el cociente: pH = pKa + log (base/ácido).');
+    else setFeedback($('b-fb1'), 'bad', '❌ a) Usa pH = pKa + log (n_base / n_ácido).');
+    if (isNaN(v2)) setFeedback($('b-fb2'), 'warn', '✏️ Falta el apartado b).');
+    else if (Math.abs(v2 - r.p2) <= 0.03) setFeedback($('b-fb2'), 'ok', `✅ b) pH = ${fmt(r.p2, 2)}: solo cambia ${fmt(Math.abs(r.p2 - r.p1), 2)} unidades.`);
+    else if (Math.abs(v2 - pHof({ Cl: r.add === 'HCl' ? r.n : 0, Na: r.add === 'NaOH' ? r.n : 0 })) <= 0.03) setFeedback($('b-fb2'), 'warn', '🔍 b) Ese sería el pH en agua pura. En la reguladora, el ' + (r.add === 'HCl' ? 'HCl reacciona con la base conjugada' : 'NaOH reacciona con el ácido') + ': recalcula los moles y aplica Henderson–Hasselbalch.');
+    else {
+        const P = PAIRS[r.key], pKa = -Math.log10(P.Ka);
+        const wrongSign = r.add === 'HCl' ? pKa + Math.log10((r.b + r.n) / (r.a - r.n)) : pKa + Math.log10((r.b - r.n) / (r.a + r.n));
+        if (Math.abs(v2 - wrongSign) <= 0.03) setFeedback($('b-fb2'), 'warn', '🔍 b) Al revés: el ácido añadido CONSUME base conjugada y FORMA ácido (y la base añadida, al contrario).');
+        else setFeedback($('b-fb2'), 'bad', `❌ b) Tras la reacción: n_ácido = ${r.add === 'HCl' ? 'a + n' : 'a − n'} y n_base = ${r.add === 'HCl' ? 'b − n' : 'b + n'}.`);
+    }
+}
+
+/* ======================================================================
+   MÓDULO 3: VALORACIÓN
+   ====================================================================== */
+const INDICATORS = {
+    fenol: { name: 'Fenolftaleína (8,2–10,0)', lo: 8.2, hi: 10.0, ca: [255, 255, 255, 0], cb: [219, 39, 119, 0.85] },
+    azul: { name: 'Azul de bromotimol (6,0–7,6)', lo: 6.0, hi: 7.6, ca: [250, 204, 21, 0.8], cb: [37, 99, 235, 0.8] },
+    rojo: { name: 'Rojo de metilo (4,4–6,2)', lo: 4.4, hi: 6.2, ca: [225, 29, 72, 0.8], cb: [250, 204, 21, 0.8] },
+    naranja: { name: 'Naranja de metilo (3,1–4,4)', lo: 3.1, hi: 4.4, ca: [220, 38, 38, 0.8], cb: [245, 158, 11, 0.8] }
+};
+const VCASES = {
+    hcl: { an: 'HCl', tit: 'NaOH', ct: 0.100, comp: (na, nt, Vt) => ({ Cl: na / Vt, Na: nt / Vt }), best: ['fenol', 'azul', 'rojo'] },
+    ac: { an: 'CH₃COOH', tit: 'NaOH', ct: 0.100, comp: (na, nt, Vt) => ({ CA: na / Vt, Ka: 1.8e-5, Na: nt / Vt }), best: ['fenol'] },
+    nh3: { an: 'NH₃', tit: 'HCl', ct: 0.100, comp: (na, nt, Vt) => ({ CB: na / Vt, Kb: 1.8e-5, Cl: nt / Vt }), best: ['rojo', 'naranja'] }
+};
+const val = { V: 0, ca: 0.1, drops: [], pts: [] };
+const VA = 25.0;
+function vPH(V) { const C = VCASES[$('v-case').value], Vt = VA + V; return pHof(C.comp(val.ca * VA / 1000, C.ct * V / 1000, Vt / 1000)); }
+function vReset() {
+    const reto = $('v-reto').checked;
+    val.ca = reto ? Math.round((0.06 + Math.random() * 0.09) * 1000) / 1000 : 0.100;
+    val.V = 0; val.pts = [{ V: 0, pH: vPH(0) }]; val.drops = []; val.revealed = false;
+    $('v-reto-box').classList.toggle('hidden', !reto);
+    $('v-in').value = ''; $('v-fb').classList.add('hidden');
+    vRender();
+}
+function vAdd(dv) {
+    if (val.V + dv > 50.001) { showToast('La bureta es de 50 mL.'); return; }
+    val.V = Math.round((val.V + dv) * 100) / 100;
+    val.pts.push({ V: val.V, pH: vPH(val.V) });
+    val.drops.push({ y: 0, t: 0 });
+    vRender();
+}
+function indColor(ind, pH) {
+    const I = INDICATORS[ind], t = Math.max(0, Math.min(1, (pH - I.lo) / (I.hi - I.lo)));
+    return I.ca.map((v, k) => v + (I.cb[k] - v) * t);
+}
+function vRender() {
+    const C = VCASES[$('v-case').value], reto = $('v-reto').checked && !val.revealed, ind = $('v-ind').value;
+    const pH = vPH(val.V);
+    $('v-vol').textContent = fmt(val.V, 2) + ' mL';
+    $('v-ph').textContent = reto ? 'oculto' : fmt(pH, 2);
+    const Veq = val.ca * VA / C.ct;
+    const I = INDICATORS[ind];
+    // punto final del indicador elegido (cuando el pH cruza la mitad del viraje)
+    const mid = (I.lo + I.hi) / 2;
+    $('v-msg').innerHTML = reto
+        ? `Muestra: 25,0 mL de ${C.an} de concentración desconocida + indicador. Valorante: ${C.tit} ${fmt(C.ct, 3)} M. Observa el color del matraz.`
+        : `Punto de equivalencia: V<sub>eq</sub> = ${fmt(Veq, 2)} mL, pH = ${fmt(vPH(Veq), 2)} ${C.an === 'HCl' ? '(neutro: sal de ácido y base fuertes)' : C.an === 'NH₃' ? '(ácido: hidrólisis del NH₄⁺)' : '(básico: hidrólisis del CH₃COO⁻)'}. ` +
+          `El ${I.name.split(' (')[0].toLowerCase()} vira entre pH ${fmt(I.lo, 1)} y ${fmt(I.hi, 1)}: ${C.best.includes(ind) ? '✅ adecuado para esta valoración.' : '⚠️ no es adecuado: vira lejos del punto de equivalencia.'}`;
+    vDrawBurette(C, ind, pH, reto);
+    vDrawCurve(C, ind, reto, Veq);
+}
+function vDrawBurette(C, ind, pH, reto) {
+    const f = fitCanvas('cv-bur'); if (!f) return;
+    const { ctx, w, h } = f;
+    ctx.clearRect(0, 0, w, h);
+    const bx = w / 2 - 9, btop = 14, bbot = h * 0.52, bwid = 18;
+    // soporte
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(w / 2 + 50, 8, 6, h - 20); ctx.fillRect(w / 2 - 40, h - 14, 140, 6);
+    ctx.fillRect(w / 2 + 10, btop + 40, 46, 5);
+    // bureta
+    ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+    ctx.fillRect(bx, btop, bwid, bbot - btop); ctx.strokeRect(bx, btop, bwid, bbot - btop);
+    const frac = val.V / 50, liqTop = btop + 4 + frac * (bbot - btop - 8);
+    ctx.fillStyle = 'rgba(186,230,253,.9)'; ctx.fillRect(bx + 2, liqTop, bwid - 4, bbot - liqTop - 2);
+    ctx.fillStyle = '#334155'; ctx.font = '600 9px JetBrains Mono'; ctx.textAlign = 'right';
+    for (let m = 0; m <= 50; m += 10) { const y = btop + 4 + m / 50 * (bbot - btop - 8); ctx.fillRect(bx, y, 6, 1.2); ctx.fillText(m, bx - 3, y + 3); }
+    // llave y punta
+    ctx.fillStyle = '#475569'; ctx.fillRect(bx - 8, bbot + 2, bwid + 16, 6);
+    ctx.beginPath(); ctx.moveTo(bx + 5, bbot + 8); ctx.lineTo(bx + bwid - 5, bbot + 8); ctx.lineTo(bx + bwid / 2 + 1, bbot + 26); ctx.lineTo(bx + bwid / 2 - 1, bbot + 26); ctx.closePath(); ctx.fill();
+    // gotas cayendo
+    val.drops = val.drops.filter(d => d.y < 1);
+    ctx.fillStyle = 'rgba(56,189,248,.9)';
+    val.drops.forEach(d => { const y = bbot + 30 + d.y * (h * 0.2); ctx.beginPath(); ctx.arc(w / 2, y, 3, 0, 6.283); ctx.fill(); });
+    // matraz Erlenmeyer
+    const fy = h * 0.66, fh = h - 20 - fy, fw = Math.min(150, w * 0.55);
+    const col = indColor(ind, pH);
+    ctx.beginPath();
+    ctx.moveTo(w / 2 - 14, fy); ctx.lineTo(w / 2 - 14, fy + 18); ctx.lineTo(w / 2 - fw / 2, fy + fh); ctx.lineTo(w / 2 + fw / 2, fy + fh); ctx.lineTo(w / 2 + 14, fy + 18); ctx.lineTo(w / 2 + 14, fy); ctx.closePath();
+    ctx.save(); ctx.clip();
+    const lev = fy + fh * (0.42 - Math.min(0.15, val.V / 50 * 0.15));
+    ctx.fillStyle = 'rgba(241,245,249,.9)'; ctx.fillRect(0, lev, w, h);
+    ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${col[3]})`; ctx.fillRect(0, lev, w, h);
+    ctx.restore();
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'left';
+    ctx.fillText(`${C.tit} ${fmt(C.ct, 3)} M`, 8, 18);
+    ctx.fillText(`25,0 mL ${C.an}${reto ? ' (c = ?)' : ' ' + fmt(val.ca, 3) + ' M'}`, 8, h - 24 - fh);
+}
+function vDrawCurve(C, ind, reto, Veq) {
+    const f = fitCanvas('cv-curve'); if (!f) return;
+    const { ctx, w, h } = f;
+    ctx.clearRect(0, 0, w, h);
+    const ax = drawAxes(ctx, w, h, { pad: { l: 40, r: 14, t: 14, b: 38 }, xMin: 0, xMax: 50, yMin: 0, yMax: 14, xTicks: [0, 10, 20, 30, 40, 50], yTicks: [0, 2, 4, 6, 7, 8, 10, 12, 14], xLabel: `V de ${C.tit} añadido (mL)`, yLabel: 'pH', xFmt: v => fmt(v, 0), yFmt: v => fmt(v, 0) });
+    const I = INDICATORS[ind];
+    // banda de viraje del indicador
+    const g = ctx.createLinearGradient(0, ax.Y(I.hi), 0, ax.Y(I.lo));
+    g.addColorStop(0, `rgba(${I.cb[0]},${I.cb[1]},${I.cb[2]},.25)`); g.addColorStop(1, `rgba(${I.ca[0]},${I.ca[1]},${I.ca[2]},${I.ca[3] ? 0.25 : 0.08})`);
+    ctx.fillStyle = g; ctx.fillRect(ax.X(0), ax.Y(I.hi), ax.pw, ax.Y(I.lo) - ax.Y(I.hi));
+    ctx.fillStyle = '#475569'; ctx.font = '600 10px Inter'; ctx.textAlign = 'right';
+    ctx.fillText('viraje: ' + I.name.split(' (')[0], ax.X(50) - 4, ax.Y(I.hi) - 4);
+    const showFull = $('v-full').checked && !reto;
+    if (showFull) {
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let i = 0; i <= 400; i++) { const V = 50 * i / 400; const p = vPH(V); i ? ctx.lineTo(ax.X(V), ax.Y(p)) : ctx.moveTo(ax.X(V), ax.Y(p)); }
+        ctx.stroke();
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(ax.X(Veq), ax.Y(0)); ctx.lineTo(ax.X(Veq), ax.Y(14)); ctx.stroke(); ctx.restore();
+        drawPill(ctx, `P. eq.: ${fmt(Veq, 2)} mL · pH ${fmt(vPH(Veq), 2)}`, Math.min(ax.X(Veq) + 80, w - 90), ax.Y(vPH(Veq)), '#f5f3ff', '#5b21b6');
+        if (C.an !== 'HCl') {
+            const half = Veq / 2, pk = vPH(half);
+            ctx.fillStyle = '#0d9488'; ctx.beginPath(); ctx.arc(ax.X(half), ax.Y(pk), 5, 0, 6.283); ctx.fill();
+            drawPill(ctx, `½ eq.: pH = pKa = ${fmt(pk, 2)}`, ax.X(half) + 70, ax.Y(pk) + (C.an === 'NH₃' ? -18 : 18), '#f0fdfa', '#0f766e');
+        }
+    }
+    if (reto) {
+        ctx.fillStyle = '#64748b'; ctx.font = '600 13px Inter'; ctx.textAlign = 'center';
+        ctx.fillText('Modo reto: sin pH-metro. Guíate por el indicador.', ax.X(25), ax.Y(7));
+        return;
+    }
+    ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 3; ctx.beginPath();
+    val.pts.forEach((p, i) => i ? ctx.lineTo(ax.X(p.V), ax.Y(p.pH)) : ctx.moveTo(ax.X(p.V), ax.Y(p.pH))); ctx.stroke();
+    val.pts.forEach(p => { ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(ax.X(p.V), ax.Y(p.pH), 3, 0, 6.283); ctx.fill(); });
+}
+function vCheck() {
+    const C = VCASES[$('v-case').value], v = parseUserNumber($('v-in').value), fb = $('v-fb'), ind = $('v-ind').value;
+    if (isNaN(v)) { setFeedback(fb, 'bad', '⚠️ Escribe la concentración en mol/L.'); return; }
+    if (val.V === 0) { setFeedback(fb, 'warn', '🧪 Primero valora: añade valorante hasta que el indicador cambie de color.'); return; }
+    const Veq = val.ca * VA / C.ct, cFromV = C.ct * val.V / VA;
+    const I = INDICATORS[ind], pH = vPH(val.V);
+    const turned = pH >= (I.lo + I.hi) / 2 === (C.tit === 'NaOH');
+    let msg = '', kind = 'ok';
+    if (near(v, val.ca, 0.02)) msg = `✅ ¡Excelente! c = ${fmt(val.ca, 3)} M (V_eq = ${fmt(Veq, 2)} mL).`;
+    else if (near(v, cFromV, 0.01)) {
+        kind = 'warn';
+        msg = `🔍 Tu cálculo con ${fmt(val.V, 2)} mL es correcto (c = ${fmt(cFromV, 3)} M), pero el volumen no es el de equivalencia (${fmt(Veq, 2)} mL). ` +
+            (!turned ? 'Te has parado antes del viraje.' : val.V - Veq > 0.3 ? 'Te has pasado: añade gota a gota cerca del punto final.' : '') +
+            (!C.best.includes(ind) ? ' Además, este indicador no vira cerca del punto de equivalencia de esta valoración.' : '');
+    } else if (near(v, C.ct * VA / val.V, 0.02)) { kind = 'warn'; msg = '🔍 Has invertido los volúmenes: c_muestra = c_valorante·V_valorante / V_muestra.'; }
+    else { kind = 'bad'; msg = '❌ No. En el punto de equivalencia, moles de ácido = moles de base (reacción 1:1): c·25,0 mL = 0,100 M · V_gastado.'; }
+    setFeedback(fb, kind, msg);
+    if (kind !== 'bad') { val.revealed = true; vRender(); }
+}
+
+/* ======================================================================
+   ARRANQUE
+   ====================================================================== */
+window.redrawAll = function () {
+    if (activeTab === 'ph') pRender();
+    if (activeTab === 'buffer') bRender();
+    if (activeTab === 'valoracion') vRender();
+};
+let lastTs = null;
+function loop(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0; lastTs = ts;
+    if (activeTab === 'valoracion' && val.drops.length) {
+        val.drops.forEach(d => d.y += dt * 3);
+        vDrawBurette(VCASES[$('v-case').value], $('v-ind').value, vPH(val.V), $('v-reto').checked && !val.revealed);
+    }
+    requestAnimationFrame(loop);
+}
+window.addEventListener('load', () => {
+    $('p-sp').innerHTML = Object.entries(SPECIES).map(([k, S]) => `<option value="${k}">${S.name}</option>`).join('');
+    $('p-sp').value = 'CH3COOH';
+    $('v-ind').innerHTML = Object.entries(INDICATORS).map(([k, I]) => `<option value="${k}">${I.name}</option>`).join('');
+    pRender(); bReset(); vReset(); pRetoNew(); bRetoNew();
+    initCommon('ph');
+    requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
