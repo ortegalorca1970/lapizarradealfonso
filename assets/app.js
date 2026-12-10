@@ -1262,7 +1262,7 @@ function menus(cur){
         <a class="all" href="${cu(c)}">${esc(c.full)}<span>Ver curso →</span></a>
         ${c.topics.map((t,i)=>`<a href="${tu(c,i)}"><b>${i+1}</b><span>${esc(t.t)}</span></a>`).join('')}
       </div></div></div>`).join('');
-  document.getElementById('mob').innerHTML = `<a class="mprac" href="practica/">✎ Practica con ejercicios →</a>` + COURSES.map(c => `
+  document.getElementById('mob').innerHTML = `<a class="mprac" href="practica/">✎ Practica con ejercicios →</a><a class="mprac" href="simulaciones/">⚗️ Laboratorio virtual de Química →</a>` + COURSES.map(c => `
     <details style="${sty(c.id)}"><summary><span class="dot"></span>${esc(c.name)}</summary>
       <a href="${cu(c)}">Ver todo el curso →</a>
       ${c.topics.map((t,i)=>`<a href="${tu(c,i)}">${i+1}. ${esc(t.t)}</a>`).join('')}</details>`).join('');
