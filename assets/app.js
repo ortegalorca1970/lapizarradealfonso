@@ -98,13 +98,13 @@ const COURSES = [
    {s:'tema-1-teoria-atomico-molecular', d:'Leyes ponderales, teoría atómica de Dalton, el mol y la masa molar.', t:'Teoría atómico-molecular', pl:['tam'], k:'leyes ponderales proporciones definidas mol'},
    {s:'tema-2-composicion-centesimal-formulas', d:'Cálculo de la composición centesimal y determinación de fórmulas empíricas y moleculares.', t:'Composición centesimal y fórmulas', pl:['cc','fem'], k:'fórmula empírica molecular'},
    {s:'tema-3-gases', d:'Ecuación de los gases ideales, presiones parciales de Dalton y problemas resueltos.', t:'Gases', pl:['gases','leyg'], k:'gases ideales PV=nRT Dalton presiones parciales'},
-   {s:'tema-4-disoluciones', d:'Formas de expresar la concentración (molaridad, molalidad, fracción molar, % en masa) y preparación de disoluciones.', t:'Disoluciones', pl:['dis'], k:'molaridad riqueza densidad dilución'},
-   {s:'tema-5-estequiometria', d:'Cálculos estequiométricos con reactivo limitante, pureza, rendimiento y disoluciones.', t:'Estequiometría', pl:['esteq'], k:'reactivo limitante rendimiento moles'},
+   {s:'tema-4-disoluciones', d:'Formas de expresar la concentración (molaridad, molalidad, fracción molar, % en masa) y preparación de disoluciones.', t:'Disoluciones', pl:['dis'], k:'molaridad riqueza densidad dilución', sim:[['disoluciones','Disoluciones']]},
+   {s:'tema-5-estequiometria', d:'Cálculos estequiométricos con reactivo limitante, pureza, rendimiento y disoluciones.', t:'Estequiometría', pl:['esteq'], k:'reactivo limitante rendimiento moles', sim:[['estequiometria','Estequiometría']]},
    {s:'tema-6-estructura-atomica', d:'Modelos atómicos, números cuánticos y configuraciones electrónicas.', t:'Estructura atómica', pl:['estr'], k:'configuración electrónica'},
    {s:'tema-7-cinematica-dos-dimensiones', d:'Movimiento en el plano: tiro parabólico, movimiento circular y composición de movimientos.', t:'Cinemática en dos dimensiones', pl:['tiro'], k:'tiro parabólico horizontal vectores'},
    {s:'tema-8-dinamica', d:'Leyes de Newton, rozamiento, planos inclinados, poleas y dinámica del movimiento circular.', t:'Dinámica', pl:['newton'], k:'leyes de Newton rozamiento'},
    {s:'tema-9-trabajo-energia', d:'Trabajo, energía cinética y potencial, conservación de la energía y potencia.', t:'Trabajo y energía', pl:['trab'], k:'energía mecánica conservación'},
-   {s:'tema-10-termoquimica', d:'Primer principio de la termodinámica, entalpía de reacción y ley de Hess.', t:'Termoquímica', pl:['termo'], k:'entalpía Hess calor de reacción energía de enlace espontaneidad'},
+   {s:'tema-10-termoquimica', d:'Primer principio de la termodinámica, entalpía de reacción y ley de Hess.', t:'Termoquímica', pl:['termo'], k:'entalpía Hess calor de reacción energía de enlace espontaneidad', sim:[['termoquimica','Termoquímica']]},
    {s:'tema-11-formulacion-inorganica-organica', d:'Formulación y nomenclatura inorgánica y orgánica según la IUPAC.', t:'Formulación: inorgánica y orgánica', pl:['org'], k:'formulación nomenclatura inorgánica óxidos hidruros sales ácidos orgánica hidrocarburos grupos funcionales isomería química del carbono'},
    {s:'tema-12-examenes-recuperacion', d:'Exámenes de recuperación y de pendientes de Física y Química de 1º Bachillerato.', t:'Exámenes de recuperación y pendientes', pl:[], k:'recuperación pendientes extraordinario global repaso'}
   ]},
@@ -112,11 +112,11 @@ const COURSES = [
   topics:[
    {s:'tema-1-estructura-atomica-sistema-periodico', d:'Modelo cuántico del átomo, números cuánticos, configuraciones electrónicas y propiedades periódicas, con preguntas tipo PAU.', t:'Estructura atómica y sistema periódico', pl:['estr','tabla'], k:'números cuánticos configuración electrónica propiedades periódicas'},
    {s:'tema-2-enlace-quimico', d:'Estructuras de Lewis, geometría molecular (RPECV), hibridación, polaridad y fuerzas intermoleculares.', t:'Enlace químico y fuerzas intermoleculares', pl:['enlace'], k:'Lewis TRPECV geometría polaridad Born-Haber'},
-   {s:'tema-3-termoquimica', d:'Entalpía, ley de Hess, entropía y energía libre de Gibbs: cuándo una reacción es espontánea.', t:'Termoquímica', pl:['termo'], k:'entalpía Hess entropía Gibbs espontaneidad'},
-   {s:'tema-4-cinetica-quimica', d:'Velocidad de reacción, ecuación de velocidad, orden de reacción, energía de activación y catalizadores.', t:'Cinética química', pl:['cin'], k:'velocidad de reacción orden energía de activación catalizador'},
-   {s:'tema-5-equilibrio-quimico-solubilidad', d:'Constantes Kc y Kp, principio de Le Châtelier, producto de solubilidad y precipitación.', t:'Equilibrio químico y solubilidad', pl:['equi'], k:'Kc Kp Le Chatelier Ks precipitación'},
-   {s:'tema-6-acido-base', d:'Teorías de Arrhenius y Brønsted-Lowry, pH, fuerza de ácidos y bases, hidrólisis, disoluciones reguladoras y valoraciones.', t:'Reacciones ácido-base', pl:['acb','acbEn'], k:'pH Ka Kb hidrólisis valoraciones tampón'},
-   {s:'tema-7-redox', d:'Número de oxidación, ajuste por el método del ion-electrón, pilas, potenciales estándar y electrólisis.', t:'Reacciones redox', pl:['redox'], k:'ion-electrón pilas electrólisis Faraday'},
+   {s:'tema-3-termoquimica', d:'Entalpía, ley de Hess, entropía y energía libre de Gibbs: cuándo una reacción es espontánea.', t:'Termoquímica', pl:['termo'], k:'entalpía Hess entropía Gibbs espontaneidad', sim:[['termoquimica','Termoquímica']]},
+   {s:'tema-4-cinetica-quimica', d:'Velocidad de reacción, ecuación de velocidad, orden de reacción, energía de activación y catalizadores.', t:'Cinética química', pl:['cin'], k:'velocidad de reacción orden energía de activación catalizador', sim:[['cinetica','Cinética química']]},
+   {s:'tema-5-equilibrio-quimico-solubilidad', d:'Constantes Kc y Kp, principio de Le Châtelier, producto de solubilidad y precipitación.', t:'Equilibrio químico y solubilidad', pl:['equi'], k:'Kc Kp Le Chatelier Ks precipitación', sim:[['equilibrio','Equilibrio químico'],['solubilidad','Equilibrios de solubilidad']]},
+   {s:'tema-6-acido-base', d:'Teorías de Arrhenius y Brønsted-Lowry, pH, fuerza de ácidos y bases, hidrólisis, disoluciones reguladoras y valoraciones.', t:'Reacciones ácido-base', pl:['acb','acbEn'], k:'pH Ka Kb hidrólisis valoraciones tampón', sim:[['acidobase','Ácidos y bases']]},
+   {s:'tema-7-redox', d:'Número de oxidación, ajuste por el método del ion-electrón, pilas, potenciales estándar y electrólisis.', t:'Reacciones redox', pl:['redox'], k:'ion-electrón pilas electrólisis Faraday', sim:[['redox','Reacciones redox']]},
    {s:'tema-8-quimica-organica', d:'Formulación orgánica, isomería y tipos de reacciones orgánicas.', t:'Química orgánica', pl:['org'], k:'formulación isomería reacciones polímeros'},
    {s:'tema-9-examenes-globales-finales', d:'Exámenes globales, finales y de recuperación de Química de 2º Bachillerato.', t:'Exámenes globales, finales y recuperaciones', pl:[], k:'global final recuperación extraordinario repaso PAU'}
   ]},
@@ -1404,7 +1404,8 @@ function course(c, ti){
     body = `<div class="thead"><h1>${ti+1}. ${esc(t.t)}</h1>
         ${t.d?`<p class="tintro">${esc(t.d)}</p>`:''}
         <div class="meta"><span class="code">${code(c,ti)}</span><span><b>${vn(t.pl)}</b> vídeos</span><span><b>${M.length}</b> PDF</span></div>
-        ${t.revisar?'<div class="warn">Asignación provisional de vídeos: pendiente de revisar.</div>':''}</div>
+        ${t.revisar?'<div class="warn">Asignación provisional de vídeos: pendiente de revisar.</div>':''}
+        ${t.sim?`<div class="simbox"><span class="ic" aria-hidden="true">⚗️</span><div><b>Laboratorio virtual</b><p>Simulación interactiva con retos autocorregibles.</p></div><div class="btns">${t.sim.map(([f,l])=>`<a class="btn" href="simulaciones/${f}.html">${esc(l)} →</a>`).join('')}</div></div>`:''}</div>
       <div class="tabs" role="tablist">${TABS.map(([key,n])=>{const q = key==='videos'?(t.pl.length?vn(t.pl):0):M.filter(m=>m.tipo===key).length;
         return `<button class="tab ${tab===key?'on':''}" data-tab="${key}" role="tab" aria-selected="${tab===key}">${n}<span>${q}</span></button>`}).join('')}</div>
       ${inner}

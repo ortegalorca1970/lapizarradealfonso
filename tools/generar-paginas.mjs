@@ -78,6 +78,7 @@ for (const c of COURSES) {
     const vids = vcount(t.pl);
     const parts = [];
     if (t.pl.length) parts.push(`<h2>Vídeos</h2><ul>${t.pl.map((k) => `<li><a href="https://www.youtube.com/playlist?list=${esc(L[k][0])}" target="_blank" rel="noopener">${esc(L[k][3])}</a>${L[k][2] ? ` (${L[k][2]} vídeos)` : ''}</li>`).join('')}</ul>`);
+    if (t.sim) parts.push(`<h2>Laboratorio virtual</h2><ul>${t.sim.map(([f, l]) => `<li><a href="/simulaciones/${f}.html">Simulación interactiva: ${esc(l)}</a></li>`).join('')}</ul>`);
     for (const [key, name] of TABS.slice(1)) {
       const list = M.filter((m) => m.tipo === key);
       if (list.length) parts.push(`<h2>${esc(name)}</h2><ul>${list.map((m) => `<li><a href="/${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> · PDF, ${m.pages} ${m.pages === 1 ? 'página' : 'páginas'}</li>`).join('')}</ul>`);
@@ -120,6 +121,13 @@ writeFileSync(join(ROOT, '404.html'), page({ path: '/404.html', title: 'Página 
 /* ---- prácticas de /lab/ ---- */
 const labDir = join(ROOT, 'lab');
 if (existsSync(labDir)) for (const d of readdirSync(labDir).sort()) if (existsSync(join(labDir, d, 'index.html'))) urls.push({ loc: `/lab/${d}/`, pr: '0.6' });
+
+/* ---- simulaciones de /simulaciones/ ---- */
+const simDir = join(ROOT, 'simulaciones');
+if (existsSync(simDir)) {
+  urls.push({ loc: '/simulaciones/', pr: '0.8' });
+  for (const f of readdirSync(simDir).sort()) if (f.endsWith('.html') && f !== 'index.html') urls.push({ loc: `/simulaciones/${f}`, pr: '0.7' });
+}
 
 /* ---- sitemap y robots ---- */
 const today = new Date().toISOString().slice(0, 10);
