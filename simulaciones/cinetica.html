@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Laboratorio Virtual de Cinética Química</title>
-    <meta name="claude:search" content="Laboratorio virtual interactivo de cinética química para 2º de Bachillerato. Simula choques moleculares con energía de activación y orientación, determina la ley de velocidad por el método de las velocidades iniciales y explora la distribución de Maxwell-Boltzmann y la ecuación de Arrhenius. Retos autocorregibles y modo proyector, tema claro y oscuro.">
+    <meta name="claude:search" content="Laboratorio virtual interactivo de cinética química para 2º de Bachillerato. Simula choques moleculares con energía de activación y orientación, determina la ley de velocidad por el método de las velocidades iniciales, explora Maxwell-Boltzmann y Arrhenius, compara la reacción de magnesio con ácido clorhídrico según superficie, concentración y temperatura, y estudia mecanismos con su etapa lenta. Modo proyector, tema claro y oscuro.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
 
@@ -167,9 +167,17 @@ table.data{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',mono
 table.data th{font-family:Inter,sans-serif;font-size:.7rem;text-transform:uppercase;color:var(--mute);text-align:right;padding:.35rem .5rem;border-bottom:2px solid var(--line)}
 table.data td{text-align:right;padding:.35rem .5rem;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
 table.data th:first-child,table.data td:first-child{text-align:center}
+.pbtn{padding:.5rem .4rem;border-radius:.75rem;font-weight:800;font-size:.82rem;border:2px solid var(--line);background:var(--card2);color:var(--ink)}
+.pbtn.sel{border-color:#0284c7;background:#e0f2fe;color:#0c4a6e}
+.sel-in{width:100%;border-radius:.75rem;border:2px solid var(--line);background:var(--card2);padding:.55rem .8rem;font-size:.9rem;font-weight:600;color:var(--ink)}
+.mstep{border:2px solid var(--line);border-radius:.8rem;padding:.5rem .7rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--ink);background:var(--card2)}
+.mstep.slow{border-color:#f43f5e;background:#fff1f2}
+.mstep .tag{font-family:Inter,sans-serif;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.chip-i{background:#fef3c7;color:#78350f;border-radius:.35rem;padding:0 .2rem}
+.chip-c{background:#d1fae5;color:#064e3b;border-radius:.35rem;padding:0 .2rem}
 .try li{margin:.15rem 0}
     </style>
-    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.fixed{position:fixed}.relative{position:relative}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-\[190px\]{height:190px}.h-\[230px\]{height:230px}.h-\[250px\]{height:250px}.h-\[300px\]{height:300px}.h-\[330px\]{height:330px}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-2\.5{width:.625rem}.w-28{width:7rem}.w-3{width:.75rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-800\/90{background-color:rgba(30,41,59,.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.pt-1{padding-top:.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]:after{content:var(--tw-content);left:2px}.after\:top-\[2px\]:after{content:var(--tw-content);top:2px}.after\:h-5:after{content:var(--tw-content);height:1.25rem}.after\:w-5:after{content:var(--tw-content);width:1.25rem}.after\:rounded-full:after{content:var(--tw-content);border-radius:9999px}.after\:bg-white:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.hover\:bg-slate-700\/60:hover{background-color:rgba(51,65,85,.6)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.peer:checked~.peer-checked\:bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:after\:translate-x-full:after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:h-\[330px\]{height:330px}.sm\:h-\[360px\]{height:360px}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:w-auto{width:auto}.lg\:flex-initial{flex:0 1 auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.fixed{position:fixed}.relative{position:relative}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem}.mb-1,.my-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-\[190px\]{height:190px}.h-\[230px\]{height:230px}.h-\[250px\]{height:250px}.h-\[260px\]{height:260px}.h-\[290px\]{height:290px}.h-\[300px\]{height:300px}.h-\[330px\]{height:330px}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-2\.5{width:.625rem}.w-28{width:7rem}.w-3{width:.75rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t-2{border-top-width:2px}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-800\/90{background-color:rgba(30,41,59,.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.pt-1{padding-top:.25rem}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]:after{content:var(--tw-content);left:2px}.after\:top-\[2px\]:after{content:var(--tw-content);top:2px}.after\:h-5:after{content:var(--tw-content);height:1.25rem}.after\:w-5:after{content:var(--tw-content);width:1.25rem}.after\:rounded-full:after{content:var(--tw-content);border-radius:9999px}.after\:bg-white:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.hover\:bg-slate-700\/60:hover{background-color:rgba(51,65,85,.6)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.peer:checked~.peer-checked\:bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:after\:translate-x-full:after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:h-\[330px\]{height:330px}.sm\:h-\[360px\]{height:360px}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:w-auto{width:auto}.lg\:flex-initial{flex:0 1 auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -181,7 +189,7 @@ table.data th:first-child,table.data td:first-child{text-align:center}
             </div>
             <div>
                 <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Laboratorio Virtual de Cinética Química</h1>
-                <p class="text-xs sm:text-sm text-slate-300">Teoría de colisiones, ley de velocidad y ecuación de Arrhenius</p>
+                <p class="text-xs sm:text-sm text-slate-300">Colisiones, ley de velocidad, Arrhenius, factores y mecanismos</p>
                 <div class="flex flex-wrap gap-2 mt-2">
                     <a href="./" class="top-btn">← Simulaciones</a>
                     <button id="btn-projector" class="top-btn" onclick="toggleProjector()">📽️ Modo proyector</button>
@@ -189,10 +197,12 @@ table.data th:first-child,table.data td:first-child{text-align:center}
                 </div>
             </div>
         </div>
-        <nav class="flex flex-wrap sm:flex-nowrap bg-slate-800 p-1.5 rounded-xl border border-slate-700 w-full lg:w-auto gap-1" role="tablist">
+        <nav class="flex flex-wrap bg-slate-800 p-1.5 rounded-xl border border-slate-700 w-full lg:w-auto gap-1" role="tablist">
             <button data-tab="colisiones" role="tab" onclick="switchTab('colisiones')">1. Choques moleculares</button>
             <button data-tab="velocidades" role="tab" onclick="switchTab('velocidades')">2. Ley de velocidad</button>
             <button data-tab="arrhenius" role="tab" onclick="switchTab('arrhenius')">3. Temperatura y Arrhenius</button>
+            <button data-tab="magnesio" role="tab" onclick="switchTab('magnesio')">4. Mg + HCl</button>
+            <button data-tab="mecanismos" role="tab" onclick="switchTab('mecanismos')">5. Mecanismos</button>
         </nav>
     </div>
 </header>
@@ -326,30 +336,9 @@ table.data th:first-child,table.data td:first-child{text-align:center}
         </div>
 
         <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🎯 Reto: escribe la ley de velocidad</h3>
-            <div class="grid grid-cols-2 gap-3">
-                <label class="text-xs font-bold text-slate-700">Orden respecto de <span id="lab-a2">A</span> (m)
-                    <select id="ans-m" class="mt-1 w-full rounded-xl border-2 border-amber-400 bg-white px-3 py-2 text-sm font-bold"><option value="">?</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
-                <label class="text-xs font-bold text-slate-700">Orden respecto de <span id="lab-b2">B</span> (n)
-                    <select id="ans-n" class="mt-1 w-full rounded-xl border-2 border-amber-400 bg-white px-3 py-2 text-sm font-bold"><option value="">?</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
-            </div>
-            <label class="block text-xs font-bold text-slate-700">Constante de velocidad k
-                <input type="text" id="ans-k" placeholder="Ej: 2,5e-3  o  2,5·10^-3" class="mt-1 w-full rounded-xl border-2 border-amber-400 bg-white px-3 py-2 text-sm font-mono-num font-bold text-slate-900"></label>
-            <label class="block text-xs font-bold text-slate-700">Unidades de k
-                <select id="ans-u" class="mt-1 w-full rounded-xl border-2 border-amber-400 bg-white px-3 py-2 text-sm font-bold">
-                    <option value="">?</option>
-                    <option value="0">mol·L⁻¹·s⁻¹</option>
-                    <option value="1">s⁻¹</option>
-                    <option value="2">L·mol⁻¹·s⁻¹</option>
-                    <option value="3">L²·mol⁻²·s⁻¹</option>
-                    <option value="4">L³·mol⁻³·s⁻¹</option>
-                </select></label>
-            <div class="flex flex-wrap gap-2">
-                <button onclick="velCheck()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-sm">Comprobar</button>
-                <button onclick="velHint()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold px-3 py-2 rounded-xl text-sm">💡 Pista</button>
-                <button onclick="velSolution()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl text-sm">Ver solución</button>
-            </div>
-            <div id="vel-fb" class="hidden"></div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Análisis de tus experimentos</h3>
+            <p class="text-xs text-slate-600">Se actualiza con cada medida. Para sacar un orden hacen falta dos experimentos en los que solo cambie esa concentración.</p>
+            <div id="vel-an" class="space-y-2 text-sm"></div>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 leading-relaxed">
                 <strong class="text-slate-800">Recuerda:</strong> el orden de reacción se determina experimentalmente; no tiene por qué coincidir con los coeficientes estequiométricos (solo coincide en las reacciones elementales). Orden total = m + n.
             </div>
@@ -413,6 +402,103 @@ table.data th:first-child,table.data td:first-child{text-align:center}
                         <button onclick="arrNew()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl text-sm">🎲 Otro</button>
                     </div>
                     <div id="arr-fb" class="hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 4: Mg + HCl (SUPERFICIE DE CONTACTO Y CONCENTRACIÓN)            -->
+<!-- ===================================================================== -->
+<section id="view-magnesio" class="hidden space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+            <div class="text-sm font-mono-num bg-slate-100 text-slate-800 px-3 py-2 rounded-lg border border-slate-200">Mg(s) + 2 HCl(aq) → MgCl₂(aq) + H₂(g)</div>
+            <div>
+                <span class="block text-xs font-bold text-slate-700 mb-1.5">Forma del magnesio (0,050 g)</span>
+                <div class="grid grid-cols-3 gap-2" id="mg-forms">
+                    <button class="pbtn" data-f="cinta" onclick="mgForm('cinta')">Cinta</button>
+                    <button class="pbtn" data-f="virutas" onclick="mgForm('virutas')">Virutas</button>
+                    <button class="pbtn" data-f="polvo" onclick="mgForm('polvo')">Polvo</button>
+                </div>
+            </div>
+            <div>
+                <span class="block text-xs font-bold text-slate-700 mb-1.5">Concentración de HCl (50 mL)</span>
+                <div class="grid grid-cols-4 gap-2" id="mg-concs">
+                    <button class="pbtn" data-c="0.5" onclick="mgConc(0.5)">0,5 M</button>
+                    <button class="pbtn" data-c="1" onclick="mgConc(1)">1 M</button>
+                    <button class="pbtn" data-c="1.5" onclick="mgConc(1.5)">1,5 M</button>
+                    <button class="pbtn" data-c="2" onclick="mgConc(2)">2 M</button>
+                </div>
+            </div>
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <div class="flex justify-between items-center mb-1"><label for="mg-t" class="text-xs sm:text-sm font-bold text-slate-700">Temperatura del ácido</label><span id="mg-t-v" class="text-sm font-bold font-mono-num text-blue-700">20 °C</span></div>
+                <input type="range" id="mg-t" min="10" max="50" step="5" value="20" class="w-full" oninput="mgParams()">
+            </div>
+            <div class="flex gap-2">
+                <button id="mg-run" onclick="mgStart()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm">▶ Echar el Mg</button>
+                <button onclick="mgSpeed()" id="mg-speed" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-3 rounded-xl text-sm" title="Velocidad de la animación">×1</button>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="mgClear()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2 rounded-xl text-sm">Borrar gráfica</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="stat"><span>Tiempo</span><b id="mg-time">0,0 s</b></div>
+                <div class="stat"><span>V de H₂</span><b id="mg-vol">0,0 mL</b></div>
+                <div class="stat"><span>v inicial</span><b id="mg-v0">—</b></div>
+                <div class="stat"><span>t para 90 %</span><b id="mg-t90">—</b></div>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-snug">Modelo: v = k·S·[H⁺], con S = superficie del Mg (cinta < virutas < polvo) y k según Arrhenius (Eₐ ≈ 40 kJ/mol). H₂ a 20 °C y 1 atm (24,0 L/mol): como máximo 49 mL. Valores ilustrativos, del orden de los de la práctica.</p>
+        </div>
+        <div class="lg:col-span-8 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="canvas-wrapper h-[290px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-mg"></canvas></div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <h3 class="text-base font-extrabold text-slate-900">Volumen de H₂ recogido frente al tiempo</h3>
+                <p class="text-[11px] text-slate-500 mb-2">Cada ensayo queda dibujado para compararlo con los siguientes. La pendiente al principio es la velocidad inicial.</p>
+                <div class="canvas-wrapper h-[260px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-mg-g"></canvas></div>
+                <div id="mg-msg" class="mt-3 text-sm text-slate-700 bg-sky-50 border border-sky-200 rounded-xl p-3 leading-relaxed">Elige la forma del magnesio y la concentración del ácido y pulsa «Echar el Mg».</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 5: MECANISMOS DE REACCIÓN Y ETAPA LENTA                         -->
+<!-- ===================================================================== -->
+<section id="view-mecanismos" class="hidden space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+            <label class="block text-sm font-bold text-slate-700 uppercase tracking-wider" for="me-rx">Reacción</label>
+            <select id="me-rx" class="sel-in" onchange="meLoad()"></select>
+            <div id="me-glob" class="text-sm font-mono-num bg-slate-100 text-slate-800 px-3 py-2 rounded-lg border border-slate-200"></div>
+            <div>
+                <span class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Etapas elementales</span>
+                <div id="me-steps" class="space-y-2"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">intermedio</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">catalizador</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-900 border border-rose-300">etapa lenta</span>
+            </div>
+            <button onclick="meAnimate()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl">▶ Recorrer el mecanismo</button>
+        </div>
+        <div class="lg:col-span-8 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Perfil de energía del mecanismo</h2>
+                <p class="text-xs text-slate-500 mb-2">Cada joroba es un estado de transición de una etapa elemental; los valles intermedios son los intermedios de reacción. La etapa lenta (la que determina la velocidad) es la que tiene el estado de transición más alto. Energías ilustrativas.</p>
+                <div class="canvas-wrapper h-[330px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-me"></canvas></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-2">
+                    <h3 class="text-base font-extrabold text-slate-900">Ley de velocidad</h3>
+                    <div id="me-law" class="text-sm leading-relaxed text-slate-800"></div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-2">
+                    <h3 class="text-base font-extrabold text-slate-900">Suma de las etapas</h3>
+                    <div id="me-sum" class="text-sm font-mono-num leading-relaxed text-slate-800"></div>
                 </div>
             </div>
         </div>
@@ -809,10 +895,7 @@ function velLoad(random) {
     $('vel-note').textContent = r.note;
     ['lab-a', 'th-a'].forEach(id => $(id).textContent = `[${r.a}]₀` + (id === 'th-a' ? ' (mol/L)' : ''));
     ['lab-b', 'th-b'].forEach(id => $(id).textContent = `[${r.b}]₀` + (id === 'th-b' ? ' (mol/L)' : ''));
-    $('lab-a2').textContent = r.a; $('lab-b2').textContent = r.b;
-    ['ans-m', 'ans-n', 'ans-u'].forEach(id => $(id).value = ''); $('ans-k').value = '';
-    $('vel-fb').classList.add('hidden');
-    vel.rows = []; vel.solved = false;
+    vel.rows = [];
     velRender();
 }
 function velMeasure() {
@@ -829,6 +912,7 @@ function velRender() {
     $('vel-table').innerHTML = vel.rows.map((r, i) => `<tr><td>${i + 1}</td><td>${fmt(r.a, 3)}</td><td>${fmt(r.b, 3)}</td><td>${fmtSci(r.v, 3)}</td></tr>`).join('');
     $('vel-empty').classList.toggle('hidden', vel.rows.length > 0);
     velGraph();
+    velAnalysis();
 }
 function velGraph() {
     const f = fitCanvas('cv-vel'); if (!f) return;
@@ -869,49 +953,39 @@ function velGraph() {
         ctx.fillText('Exp. ' + (i + 1), Math.min(ax.X(last.t) - 44, w - 60), ax.Y(last.P) - 6);
     });
 }
-function velOrderFromRows(which) {
-    // busca dos experimentos en los que solo cambie una concentración
+function supNum(n) { return String(n).split('').map(c => SUP[c]).join(''); }
+// Compara pares de experimentos en los que solo cambia una concentración
+function velPair(which) {
     const R2 = vel.rows;
     for (let i = 0; i < R2.length; i++) for (let j = i + 1; j < R2.length; j++) {
         const x = R2[i], y = R2[j];
-        if (which === 'a' && x.b === y.b && x.a !== y.a) return true;
-        if (which === 'b' && x.a === y.a && x.b !== y.b) return true;
+        if (which === 'a' && x.b === y.b && x.a !== y.a) return [i, j];
+        if (which === 'b' && x.a === y.a && x.b !== y.b) return [i, j];
     }
-    return false;
+    return null;
 }
-function velCheck() {
-    const fb = $('vel-fb'), r = vel.rx;
-    if (vel.rows.length < 2) { setFeedback(fb, 'warn', '🧪 Primero haz al menos tres experimentos: uno de referencia, otro cambiando solo [' + r.a + '] y otro cambiando solo [' + r.b + '].'); return; }
-    const m = $('ans-m').value, n = $('ans-n').value, u = $('ans-u').value, k = parseUserNumber($('ans-k').value);
-    if (m === '' || n === '' || u === '' || isNaN(k)) { setFeedback(fb, 'warn', '✏️ Completa los dos órdenes, el valor de k y sus unidades.'); return; }
-    const msgs = []; let ok = true;
-    if (+m !== r.m) { ok = false; msgs.push(`El orden respecto de ${r.a} no es ${m}.` + (velOrderFromRows('a') ? ' Compara dos experimentos en los que solo cambie [' + r.a + ']: si la concentración se multiplica por x, v se multiplica por xᵐ.' : ' Te falta un par de experimentos en los que solo cambie [' + r.a + '].')); }
-    if (+n !== r.n) { ok = false; msgs.push(`El orden respecto de ${r.b} no es ${n}.` + (velOrderFromRows('b') ? ' Si v no cambia al cambiar [' + r.b + '], el orden es 0.' : ' Te falta un par de experimentos en los que solo cambie [' + r.b + '].')); }
-    const tol = $('vel-noise').checked ? 0.08 : 0.03;
-    if (+m === r.m && +n === r.n) {
-        if (!near(k, r.k, tol)) {
-            ok = false;
-            if (near(k, 1 / r.k, tol)) msgs.push('Has calculado 1/k: despeja k = v₀ / ([A]ᵐ·[B]ⁿ).');
-            else msgs.push('El valor de k no es correcto: sustituye los datos de un experimento en k = v₀ / ([' + r.a + ']ᵐ·[' + r.b + ']ⁿ)' + ($('vel-noise').checked ? ' (con error experimental, mejor haz la media de varios).' : '.'));
-        }
-        if (+u !== r.m + r.n) { ok = false; msgs.push(`Las unidades no corresponden a un orden total ${r.m + r.n}: [k] = (mol/L)¹⁻ᵒʳᵈᵉⁿ·s⁻¹.`); }
+function velAnalysis() {
+    const r = vel.rx, el = $('vel-an');
+    if (!el) return;
+    if (!vel.rows.length) { el.innerHTML = '<p class="text-slate-500">Haz el primer experimento para empezar.</p>'; return; }
+    const parts = [], ord = {};
+    [['a', r.a], ['b', r.b]].forEach(([w, name]) => {
+        const p = velPair(w);
+        if (!p) { parts.push(`<div class="stat"><span>Orden respecto de ${name}</span><b class="text-slate-400">Falta un par de experimentos</b><span style="text-transform:none;font-weight:600">Mantén fija la otra concentración y cambia solo [${name}].</span></div>`); return; }
+        const [i, j] = p, x = vel.rows[i], y = vel.rows[j];
+        const cr = (w === 'a' ? y.a / x.a : y.b / x.b), vr = y.v / x.v;
+        const exact = Math.log(vr) / Math.log(cr), n = Math.round(exact);
+        ord[w] = n;
+        parts.push(`<div class="stat"><span>Orden respecto de ${name} (exp. ${i + 1} y ${j + 1})</span><b>${w === 'a' ? 'm' : 'n'} = ${n}</b><span style="text-transform:none;font-weight:600;font-family:'JetBrains Mono',monospace">[${name}] × ${fmt(cr, 2)} → v × ${fmt(vr, 2)} ; ${fmt(cr, 2)}^${w === 'a' ? 'm' : 'n'} = ${fmt(vr, 2)} → ${w === 'a' ? 'm' : 'n'} = ${fmt(exact, 2)}</span></div>`);
+    });
+    if ('a' in ord && 'b' in ord) {
+        const ks = vel.rows.map(e => e.v / (Math.pow(e.a, ord.a) * Math.pow(e.b, ord.b)));
+        const k = ks.reduce((s2, v) => s2 + v, 0) / ks.length, tot = ord.a + ord.b;
+        const units = ['mol·L⁻¹·s⁻¹', 's⁻¹', 'L·mol⁻¹·s⁻¹', 'L²·mol⁻²·s⁻¹', 'L³·mol⁻³·s⁻¹'][tot] || '';
+        const term = (nm, o) => o === 0 ? '' : `·[${nm}]${o === 1 ? '' : supNum(o)}`;
+        parts.push(`<div class="rounded-xl p-3 border-2 border-emerald-300 bg-emerald-50 text-emerald-950"><span class="text-xs font-extrabold uppercase">Ley de velocidad</span><div class="font-mono-num font-bold text-base mt-1">v = ${fmtSci(k, 3)}${term(r.a, ord.a)}${term(r.b, ord.b)}</div><div class="text-xs mt-1">Orden total ${tot} · k en ${units} · k es la media de ${ks.length} experimento${ks.length > 1 ? 's' : ''}${$('vel-noise').checked ? ' (con error experimental)' : ''}.</div></div>`);
     }
-    if (ok) {
-        vel.solved = true;
-        setFeedback(fb, 'ok', `✅ ¡Perfecto! v = ${fmtSci(r.k, 2)}·[${r.a}]${r.m === 1 ? '' : supNum(r.m)}·[${r.b}]${r.n === 1 ? '' : supNum(r.n)} — orden total ${r.m + r.n}.`.replace(/·\[[^\]]+\]⁰/g, ''));
-    } else setFeedback(fb, msgs.length > 1 ? 'bad' : 'warn', (msgs.length > 1 ? '❌ ' : '🔍 ') + msgs.join(' '));
-}
-function supNum(n) { return String(n).split('').map(c => SUP[c]).join(''); }
-function velHint() {
-    const r = vel.rx, fb = $('vel-fb');
-    if (!velOrderFromRows('a')) setFeedback(fb, 'info', `💡 Haz dos experimentos con la misma [${r.b}]₀ y distinta [${r.a}]₀ (por ejemplo, el doble). Luego: v₂/v₁ = ([${r.a}]₂/[${r.a}]₁)ᵐ → m = log(v₂/v₁) / log([${r.a}]₂/[${r.a}]₁).`);
-    else if (!velOrderFromRows('b')) setFeedback(fb, 'info', `💡 Ya puedes sacar el orden respecto de ${r.a}. Ahora mantén fija [${r.a}]₀ y cambia [${r.b}]₀.`);
-    else setFeedback(fb, 'info', '💡 Con los dos órdenes, sustituye cualquier experimento en v₀ = k·[A]ᵐ·[B]ⁿ y despeja k. Unidades: (mol/L)¹⁻ᵒʳᵈᵉⁿ ᵗᵒᵗᵃˡ·s⁻¹.');
-}
-function velSolution() {
-    const r = vel.rx;
-    const units = ['mol·L⁻¹·s⁻¹', 's⁻¹', 'L·mol⁻¹·s⁻¹', 'L²·mol⁻²·s⁻¹', 'L³·mol⁻³·s⁻¹'][r.m + r.n];
-    setFeedback($('vel-fb'), 'info', `📘 Solución: m = ${r.m}, n = ${r.n} (orden total ${r.m + r.n}); k = ${fmtSci(r.k, 2)} ${units}.`);
+    el.innerHTML = parts.join('');
 }
 function velFillSelects() {
     const opts = CONCS.map(c => `<option value="${c}">${fmt(c, 3)}</option>`).join('');
@@ -1059,12 +1133,293 @@ function arrCheck() {
 }
 
 /* ======================================================================
+   MÓDULO 4: Mg + HCl (superficie de contacto, concentración y temperatura)
+   Modelo: df/dt = −K'·f^(2/3) (la superficie del Mg disminuye al gastarse)
+   K' = k₀·S·[HCl]·e^(−Eₐ/R·(1/T − 1/293)); [HCl] casi constante (gran exceso)
+   ====================================================================== */
+const MG = { M: 24.3, m: 0.050, Vm: 24000, k0: 0.025, Ea: 40000, S: { cinta: 1, virutas: 3.5, polvo: 12 } };
+const mg = { form: 'cinta', c: 1, f: 1, t: 0, running: false, speed: 1, runs: [], cur: null, bub: [] };
+const MGCOL = ['#e11d48', '#2563eb', '#059669', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#65a30d'];
+function mgK() {
+    const T = +$('mg-t').value + 273;
+    // la [H⁺] disminuye un poco al reaccionar: 2 mol de HCl por mol de Mg en 50 mL
+    return MG.k0 * MG.S[mg.form] * Math.exp(-MG.Ea / 8.314 * (1 / T - 1 / 293));
+}
+function mgForm(f) { if (mg.running) return; mg.form = f; mgSel(); mgReady(); }
+function mgConc(c) { if (mg.running) return; mg.c = c; mgSel(); mgReady(); }
+function mgParams() { $('mg-t-v').textContent = $('mg-t').value + ' °C'; if (!mg.running) mgReady(); }
+function mgSpeed() { mg.speed = mg.speed === 1 ? 5 : mg.speed === 5 ? 20 : 1; $('mg-speed').textContent = '×' + mg.speed; }
+function mgSel() {
+    document.querySelectorAll('#mg-forms .pbtn').forEach(b => b.classList.toggle('sel', b.dataset.f === mg.form));
+    document.querySelectorAll('#mg-concs .pbtn').forEach(b => b.classList.toggle('sel', +b.dataset.c === mg.c));
+}
+function mgReady() { mg.f = 1; mg.t = 0; mg.cur = null; mgStats(); mgDraw(); }
+function mgClear() { if (mg.running) return; mg.runs = []; mgGraph(); $('mg-msg').textContent = 'Gráfica borrada.'; }
+function mgStart() {
+    if (mg.running) return;
+    if (mg.runs.length >= MGCOL.length) mg.runs.shift();
+    mg.f = 1; mg.t = 0; mg.running = true;
+    const n0 = MG.m / MG.M, cH = mg.c;
+    mg.cur = { form: mg.form, c: cH, T: +$('mg-t').value, pts: [{ t: 0, V: 0 }], col: MGCOL[mg.runs.length % MGCOL.length], K: mgK(), n0 };
+    mg.runs.push(mg.cur);
+    $('mg-run').textContent = 'Reaccionando…'; $('mg-run').classList.add('opacity-60');
+}
+function mgStep(dt) {
+    const r = mg.cur;
+    const n0 = r.n0, nH0 = r.c * 0.050;
+    const cH = (nH0 - 2 * n0 * (1 - mg.f)) / 0.050;
+    const Kp = r.K * cH;
+    mg.f = Math.max(0, mg.f - Kp * Math.pow(mg.f, 2 / 3) * dt);
+    mg.t += dt;
+    const V = (1 - mg.f) * n0 * MG.Vm;
+    const last = r.pts[r.pts.length - 1];
+    if (mg.t - last.t >= Math.max(0.05, mg.t / 300)) r.pts.push({ t: mg.t, V });
+    r.rate = Kp * Math.pow(mg.f, 2 / 3);
+    if (mg.f <= 0.0005 || mg.t > 900) {
+        mg.running = false; r.done = true; r.pts.push({ t: mg.t, V: (1 - mg.f) * n0 * MG.Vm });
+        $('mg-run').textContent = '▶ Echar el Mg'; $('mg-run').classList.remove('opacity-60');
+        mgSummary();
+    }
+}
+function mgV0(r) { return r.K * r.c * r.n0 * MG.Vm; }                  // mL/s en t = 0
+function mgT90(r) { return 3 * (1 - Math.cbrt(0.1)) / (r.K * r.c); }   // aprox. con [HCl] constante
+function mgStats() {
+    const r = mg.cur;
+    $('mg-time').textContent = fmt(mg.t, 1) + ' s';
+    $('mg-vol').textContent = fmt(r ? (1 - mg.f) * r.n0 * MG.Vm : 0, 1) + ' mL';
+    $('mg-v0').textContent = r ? fmt(mgV0(r), 2) + ' mL/s' : '—';
+    $('mg-t90').textContent = r ? (r.done ? fmt(r.pts.find(p => p.V >= 0.9 * r.n0 * MG.Vm)?.t ?? mgT90(r), 0) + ' s' : '…') : '—';
+}
+const formName = { cinta: 'cinta', virutas: 'virutas', polvo: 'polvo' };
+function mgSummary() {
+    const done = mg.runs.filter(r => r.done);
+    if (done.length < 2) { $('mg-msg').innerHTML = `Primer ensayo: ${formName[done[0].form]} de Mg con HCl ${fmt(done[0].c, 1)} M a ${done[0].T} °C. Cambia <strong>una sola variable</strong> y repite para comparar.`; return; }
+    const a = done[done.length - 2], b = done[done.length - 1];
+    const diffs = [];
+    if (a.form !== b.form) diffs.push(`la superficie (${formName[a.form]} → ${formName[b.form]})`);
+    if (a.c !== b.c) diffs.push(`la concentración (${fmt(a.c, 1)} → ${fmt(b.c, 1)} M)`);
+    if (a.T !== b.T) diffs.push(`la temperatura (${a.T} → ${b.T} °C)`);
+    const ratio = mgV0(b) / mgV0(a);
+    let msg = diffs.length === 0 ? 'Los dos últimos ensayos tienen las mismas condiciones: salen iguales.' :
+        `Entre los dos últimos ensayos has cambiado ${diffs.join(' y ')}. La velocidad inicial se ha multiplicado por <strong>${fmt(ratio, 2)}</strong>. `;
+    if (diffs.length === 1 && a.c !== b.c) msg += 'Más concentración → más choques por segundo entre los H⁺ y la superficie del Mg.';
+    if (diffs.length === 1 && a.form !== b.form) msg += 'Al dividir el sólido aumenta la superficie expuesta al ácido: hay más choques a la vez.';
+    if (diffs.length === 1 && a.T !== b.T) msg += 'Al calentar, más choques superan la energía de activación.';
+    if (diffs.length > 1) msg += ' Al cambiar varias cosas a la vez no puedes saber cuál ha influido: cambia solo una.';
+    msg += ' Fíjate en que el volumen final es el mismo: lo fija la masa de Mg (reactivo limitante).';
+    $('mg-msg').innerHTML = msg;
+}
+const mgPieces = Array.from({ length: 140 }, () => [Math.random(), Math.random(), Math.random() * 6.283]);
+function mgDraw() {
+    const f = fitCanvas('cv-mg'); if (!f) return;
+    const { ctx, w, h } = f, r = mg.cur;
+    ctx.clearRect(0, 0, w, h);
+    const base = h - 18, fx = w * 0.24, fw = Math.min(170, w * 0.3), fh = h * 0.58, neck = 26;
+    const top = base - fh;
+    // matraz
+    const flask = () => { ctx.beginPath(); ctx.moveTo(fx - neck / 2, top); ctx.lineTo(fx - neck / 2, top + 40); ctx.lineTo(fx - fw / 2, base); ctx.lineTo(fx + fw / 2, base); ctx.lineTo(fx + neck / 2, top + 40); ctx.lineTo(fx + neck / 2, top); };
+    flask(); ctx.fillStyle = 'rgba(241,245,249,.6)'; ctx.fill();
+    ctx.save(); flask(); ctx.closePath(); ctx.clip();
+    const lev = base - fh * 0.45;
+    const T = +$('mg-t').value;
+    ctx.fillStyle = `rgba(${186 + Math.round((T - 10) * 1.5)},${230 - Math.round((T - 10) * 1.2)},253,.75)`; ctx.fillRect(0, lev, w, h);
+    // magnesio
+    const fr = r ? mg.f : 1, form = r ? r.form : mg.form;
+    ctx.fillStyle = '#9ca3af'; ctx.strokeStyle = '#4b5563'; ctx.lineWidth = 1;
+    if (form === 'cinta') { const L = 70 * Math.max(0.05, fr); ctx.fillRect(fx - L / 2, base - 10, L, 5); ctx.strokeRect(fx - L / 2, base - 10, L, 5); }
+    else {
+        const n = form === 'virutas' ? 10 : 120, sz = (form === 'virutas' ? 7 : 2.2) * Math.cbrt(Math.max(0.001, fr));
+        for (let i = 0; i < n; i++) {
+            const [a, b, ph] = mgPieces[i];
+            const x = fx - fw * 0.38 + a * fw * 0.76, y = base - 6 - b * (form === 'polvo' ? 22 : 10);
+            if (form === 'virutas') { ctx.beginPath(); ctx.arc(x, y, sz, ph, ph + 4.5); ctx.lineWidth = 2.2; ctx.strokeStyle = '#9ca3af'; ctx.stroke(); }
+            else { ctx.beginPath(); ctx.arc(x, y, sz, 0, 6.283); ctx.fill(); }
+        }
+    }
+    // burbujas
+    if (mg.running && r) {
+        const rateN = r.rate / (MG.k0 * MG.S.cinta * 1) * 3;   // escala visual
+        const nb = Math.min(6, rateN * 1.2);
+        for (let i = 0; i < nb; i++) if (Math.random() < Math.min(1, nb)) mg.bub.push({ x: fx - fw * 0.35 + Math.random() * fw * 0.7, y: base - 8, r: 1.5 + Math.random() * 2.5 });
+    }
+    mg.bub = mg.bub.filter(b => b.y > lev);
+    ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.3;
+    mg.bub.forEach(b => { b.y -= 2.4; b.x += (Math.random() - 0.5); ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.stroke(); });
+    ctx.restore();
+    flask(); ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5; ctx.stroke();
+    // tapón y tubo
+    ctx.fillStyle = '#7c2d12'; ctx.fillRect(fx - neck / 2 - 3, top - 10, neck + 6, 14);
+    const sx = w * 0.5, sy = h * 0.3, sw = w * 0.42, shh = 34;
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(fx, top - 10); ctx.lineTo(fx, sy); ctx.lineTo(sx, sy); ctx.stroke();
+    // jeringa de gases (60 mL)
+    ctx.fillStyle = 'rgba(241,245,249,.9)'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+    ctx.fillRect(sx, sy - shh / 2, sw, shh); ctx.strokeRect(sx, sy - shh / 2, sw, shh);
+    const V = r ? (1 - mg.f) * r.n0 * MG.Vm : 0, px = sx + 4 + Math.min(1, V / 60) * (sw - 10);
+    ctx.fillStyle = 'rgba(186,230,253,.6)'; ctx.fillRect(sx + 2, sy - shh / 2 + 2, px - sx - 2, shh - 4);
+    ctx.fillStyle = '#334155'; ctx.fillRect(px, sy - shh / 2 + 2, 6, shh - 4); ctx.fillRect(px + 6, sy - 3, sw * 0.5, 6);
+    ctx.fillStyle = '#334155'; ctx.font = '600 9px JetBrains Mono'; ctx.textAlign = 'center';
+    for (let m = 0; m <= 60; m += 10) { const x = sx + 4 + m / 60 * (sw - 10); ctx.fillRect(x, sy + shh / 2 - 6, 1, 6); ctx.fillText(m, x, sy + shh / 2 + 11); }
+    ctx.font = 'bold 12px Inter'; ctx.fillStyle = '#0f172a';
+    ctx.fillText('Jeringa de gases (mL)', sx + sw / 2, sy - shh / 2 - 8);
+    // cronómetro
+    ctx.fillStyle = '#0f172a'; roundRect(ctx, sx + sw / 2 - 70, h * 0.62, 140, 46, 10, true);
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 22px JetBrains Mono';
+    ctx.fillText(`${fmt(mg.t, 1)} s`, sx + sw / 2, h * 0.62 + 31);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter';
+    ctx.fillText(`Mg (${formName[form]}) + HCl ${fmt(r ? r.c : mg.c, 1)} M · ${$('mg-t').value} °C`, fx, base + 14 > h ? h - 4 : top - 22);
+}
+function mgGraph() {
+    const f = fitCanvas('cv-mg-g'); if (!f) return;
+    const { ctx, w, h } = f;
+    ctx.clearRect(0, 0, w, h);
+    const tMax = Math.max(30, ...mg.runs.map(r => r.pts[r.pts.length - 1].t)) * 1.05;
+    const ax = drawAxes(ctx, w, h, { pad: { l: 50, r: 150, t: 14, b: 36 }, xMin: 0, xMax: tMax, yMin: 0, yMax: 55, xTicks: niceTicks(0, tMax, 6), yTicks: [0, 10, 20, 30, 40, 50], xLabel: 'Tiempo (s)', yLabel: 'V(H₂) (mL)', xFmt: v => fmt(v, 0), yFmt: v => fmt(v, 0) });
+    mg.runs.forEach((r, i) => {
+        ctx.strokeStyle = r.col; ctx.lineWidth = 3; ctx.beginPath();
+        r.pts.forEach((p, k) => k ? ctx.lineTo(ax.X(p.t), ax.Y(p.V)) : ctx.moveTo(ax.X(p.t), ax.Y(p.V)));
+        if (r === mg.cur && mg.running) ctx.lineTo(ax.X(mg.t), ax.Y((1 - mg.f) * r.n0 * MG.Vm));
+        ctx.stroke();
+        // tangente inicial
+        const v0 = mgV0(r), tt = Math.min(tMax, 50 / v0);
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(ax.X(0), ax.Y(0)); ctx.lineTo(ax.X(tt), ax.Y(v0 * tt)); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = r.col; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'left';
+        ctx.fillText(`${formName[r.form]}, ${fmt(r.c, 1)} M, ${r.T} °C`, w - 142, 24 + i * 16);
+    });
+}
+
+/* ======================================================================
+   MÓDULO 5: MECANISMOS DE REACCIÓN
+   ====================================================================== */
+const MECH = {
+    no2co: { name: 'NO₂ + CO → NO + CO₂', glob: 'NO₂(g) + CO(g) → NO(g) + CO₂(g)', inter: ['NO₃'], cat: [],
+        steps: [{ eq: 'NO₂ + NO₂ → NO₃ + NO', mol: 'bimolecular', slow: true }, { eq: 'NO₃ + CO → NO₂ + CO₂', mol: 'bimolecular' }],
+        lv: [0, 30, -226], ts: [134, 55], labels: ['NO₂ + CO', 'NO₃ + NO + CO', 'NO + CO₂'],
+        law: 'v = k·[NO₂]²', why: 'La etapa lenta es la 1 y es elemental: su ley de velocidad sale de su molecularidad (dos NO₂). El CO no aparece porque solo interviene en la etapa rápida: <strong>la velocidad no depende de [CO]</strong>, aunque sea un reactivo.' },
+    h2o2i: { name: '2 H₂O₂ → 2 H₂O + O₂ (catalizada por I⁻)', glob: '2 H₂O₂(aq) → 2 H₂O(l) + O₂(g)', inter: ['IO⁻'], cat: ['I⁻'],
+        steps: [{ eq: 'H₂O₂ + I⁻ → H₂O + IO⁻', mol: 'bimolecular', slow: true }, { eq: 'H₂O₂ + IO⁻ → H₂O + O₂ + I⁻', mol: 'bimolecular' }],
+        lv: [0, -40, -196], ts: [56, -5], labels: ['2 H₂O₂ + I⁻', 'H₂O + IO⁻ + H₂O₂', '2 H₂O + O₂ + I⁻'],
+        law: 'v = k·[H₂O₂]·[I⁻]', why: 'El I⁻ se gasta en la etapa 1 y se regenera en la 2: es un <strong>catalizador</strong>, no aparece en la ecuación global pero sí en la ley de velocidad. El IO⁻ se forma y se consume: es un <strong>intermedio</strong>.' },
+    noh2: { name: '2 NO + 2 H₂ → N₂ + 2 H₂O', glob: '2 NO(g) + 2 H₂(g) → N₂(g) + 2 H₂O(g)', inter: ['H₂O₂'], cat: [],
+        steps: [{ eq: '2 NO + H₂ → N₂ + H₂O₂', mol: 'trimolecular', slow: true }, { eq: 'H₂O₂ + H₂ → 2 H₂O', mol: 'bimolecular' }],
+        lv: [0, -300, -664], ts: [80, -235], labels: ['2 NO + 2 H₂', 'N₂ + H₂O₂ + H₂', 'N₂ + 2 H₂O'],
+        law: 'v = k·[NO]²·[H₂]', why: 'Por eso el orden respecto del H₂ es 1 y no 2, como dirían los coeficientes de la ecuación global: solo un H₂ interviene en la etapa lenta.' },
+    sn1: { name: '(CH₃)₃CBr + OH⁻ → (CH₃)₃COH + Br⁻ (SN1)', glob: '(CH₃)₃CBr + OH⁻ → (CH₃)₃COH + Br⁻', inter: ['(CH₃)₃C⁺'], cat: [],
+        steps: [{ eq: '(CH₃)₃CBr → (CH₃)₃C⁺ + Br⁻', mol: 'unimolecular', slow: true }, { eq: '(CH₃)₃C⁺ + OH⁻ → (CH₃)₃COH', mol: 'bimolecular' }],
+        lv: [0, 70, -60], ts: [95, 80], labels: ['(CH₃)₃CBr + OH⁻', '(CH₃)₃C⁺ + Br⁻ + OH⁻', '(CH₃)₃COH + Br⁻'],
+        law: 'v = k·[(CH₃)₃CBr]', why: 'La etapa lenta es unimolecular (el haluro se rompe solo, formando un carbocatión). La reacción es de <strong>orden 0 respecto del OH⁻</strong>: añadir más OH⁻ no la acelera.' },
+    noo2: { name: '2 NO + O₂ → 2 NO₂ (preequilibrio)', glob: '2 NO(g) + O₂(g) → 2 NO₂(g)', inter: ['N₂O₂'], cat: [],
+        steps: [{ eq: '2 NO ⇌ N₂O₂', mol: 'bimolecular, rápida y reversible' }, { eq: 'N₂O₂ + O₂ → 2 NO₂', mol: 'bimolecular', slow: true }],
+        lv: [0, -10, -114], ts: [6, 28], labels: ['2 NO + O₂', 'N₂O₂ + O₂', '2 NO₂'],
+        law: 'v = k₂·[N₂O₂]·[O₂] = k₂·K·[NO]²·[O₂] = k·[NO]²·[O₂]', why: 'La etapa lenta es la 2, pero contiene un intermedio (N₂O₂). Como la 1 es un equilibrio rápido, [N₂O₂] = K·[NO]², y se sustituye. Ojo: la ley coincide con la que darían los coeficientes, pero la reacción <strong>no es elemental</strong> (un choque de tres moléculas a la vez es muy improbable).' },
+    o3: { name: '2 O₃ → 3 O₂ (preequilibrio)', glob: '2 O₃(g) → 3 O₂(g)', inter: ['O'], cat: [],
+        steps: [{ eq: 'O₃ ⇌ O₂ + O', mol: 'unimolecular, rápida y reversible' }, { eq: 'O + O₃ → 2 O₂', mol: 'bimolecular', slow: true }],
+        lv: [0, 105, -285], ts: [110, 125], labels: ['2 O₃', 'O₂ + O + O₃', '3 O₂'],
+        law: 'v = k₂·[O]·[O₃] = k·[O₃]²·[O₂]⁻¹', why: 'Del preequilibrio, [O] = K·[O₃]/[O₂]. Resultado sorprendente: <strong>el O₂, que es un producto, frena la reacción</strong> (orden −1). Una ley así solo se explica con un mecanismo.' }
+};
+const meS = { key: 'no2co', anim: false, p: 0 };
+function chips(eq, M) {
+    // marca la especie completa (no dentro de otra fórmula: O no debe marcarse en O₂ ni en O₃)
+    const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let out = eq;
+    const mark = (sp, tag) => { out = out.replace(new RegExp('(?<![A-Za-z₀-₉§])' + esc(sp) + '(?![A-Za-z₀-₉⁺⁻²³])', 'g'), `§${tag}${sp}§`); };
+    M.cat.forEach(c => mark(c, 'c'));
+    M.inter.forEach(c => mark(c, 'i'));
+    return out.replace(/§c(.*?)§/g, '<span class="chip-c">$1</span>').replace(/§i(.*?)§/g, '<span class="chip-i">$1</span>');
+}
+function meLoad() {
+    meS.key = $('me-rx').value; meS.anim = false; meS.p = 0;
+    const M = MECH[meS.key];
+    $('me-glob').textContent = 'Global: ' + M.glob;
+    $('me-steps').innerHTML = M.steps.map((s, i) => `<div class="mstep ${s.slow ? 'slow' : ''}"><div class="tag ${s.slow ? 'text-rose-700' : 'text-slate-500'}">Etapa ${i + 1} · ${s.slow ? 'LENTA · ' : 'rápida · '}${s.mol}</div>${chips(s.eq, M)}</div>`).join('');
+    $('me-law').innerHTML = `<div class="font-mono-num font-bold text-base bg-emerald-50 border-2 border-emerald-300 rounded-xl px-3 py-2 text-emerald-950">${M.law}</div><p class="mt-2">${M.why}</p>`;
+    $('me-sum').innerHTML = M.steps.map((s, i) => `(${i + 1}) ${chips(s.eq, M)}`).join('<br>') +
+        `<br><span class="block border-t-2 border-slate-300 my-1"></span><strong>${M.glob}</strong><br><span class="text-xs font-sans">Al sumar se cancelan ${M.inter.length ? 'los intermedios (' + M.inter.join(', ') + ')' : ''}${M.inter.length && M.cat.length ? ' y ' : ''}${M.cat.length ? 'el catalizador (' + M.cat.join(', ') + '), que se consume y se regenera' : ''}.${meS.key === 'no2co' ? ' Uno de los NO₂ de la etapa 1 se recupera en la etapa 2.' : ''}</span>`;
+    meDraw();
+}
+function meAnimate() { meS.anim = true; meS.p = 0; }
+function meCurve(M) {
+    // puntos de control: nivel0, TS1, nivel1, TS2, nivel2 ...
+    const n = M.steps.length, xs = [], ys = [];
+    for (let i = 0; i <= n; i++) { xs.push(0.08 + i * 0.84 / n); ys.push(M.lv[i]); }
+    return { n, xs, ys };
+}
+function meY(M, u) {
+    const { n, xs, ys } = meCurve(M);
+    if (u <= xs[0]) return ys[0];
+    if (u >= xs[n]) return ys[n];
+    let i = 0; while (u > xs[i + 1]) i++;
+    const xm = (xs[i] + xs[i + 1]) / 2, ss = t => t * t * (3 - 2 * t);
+    const plat = 0.04;
+    if (u < xs[i] + plat) return ys[i];
+    if (u > xs[i + 1] - plat) return ys[i + 1];
+    if (u <= xm) return ys[i] + (M.ts[i] - ys[i]) * ss((u - xs[i] - plat) / (xm - xs[i] - plat));
+    return M.ts[i] + (ys[i + 1] - M.ts[i]) * ss((u - xm) / (xs[i + 1] - plat - xm));
+}
+function meDraw() {
+    const f = fitCanvas('cv-me'); if (!f) return;
+    const { ctx, w, h } = f, M = MECH[meS.key], { n, xs, ys } = meCurve(M);
+    ctx.clearRect(0, 0, w, h);
+    const all = [...M.lv, ...M.ts], lo = Math.min(...all), hi = Math.max(...all), span = hi - lo;
+    const pad = { l: 56, r: 20, t: 30, b: 34 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    const X = u => pad.l + u * pw, Y = E => pad.t + ph - (E - (lo - span * 0.12)) / (span * 1.3) * ph;
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+    ctx.fillText('Coordenada de reacción →', pad.l + pw / 2, h - 8);
+    ctx.save(); ctx.translate(16, pad.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('Energía', 0, 0); ctx.restore();
+    // curva por tramos, la etapa lenta en rojo
+    for (let i = 0; i < n; i++) {
+        ctx.strokeStyle = M.steps[i].slow ? '#e11d48' : '#2563eb'; ctx.lineWidth = M.steps[i].slow ? 4 : 3;
+        ctx.beginPath();
+        for (let k = 0; k <= 80; k++) { const u = xs[i] + (xs[i + 1] - xs[i]) * k / 80; const x = X(u), y = Y(meY(M, u)); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.stroke();
+        // Eₐ de cada etapa desde su valle
+        const xt = X((xs[i] + xs[i + 1]) / 2), ea = M.ts[i] - ys[i];
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(X(xs[i]), Y(ys[i])); ctx.lineTo(xt - 14, Y(ys[i])); ctx.stroke(); ctx.restore();
+        ctx.strokeStyle = M.steps[i].slow ? '#be123c' : '#1d4ed8'; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 2;
+        drawArrow(ctx, xt - 14, Y(ys[i]), xt - 14, Y(M.ts[i]) + 3, 6);
+        drawPill(ctx, `Etapa ${i + 1}${M.steps[i].slow ? ' · lenta' : ''}`, xt, Y(M.ts[i]) - 16, M.steps[i].slow ? '#fff1f2' : '#eff6ff', M.steps[i].slow ? '#9f1239' : '#1e40af');
+        ctx.fillStyle = '#475569'; ctx.font = '600 10px JetBrains Mono'; ctx.textAlign = 'left';
+        ctx.fillText(`Eₐ${i + 1}`, xt - 8, (Y(ys[i]) + Y(M.ts[i])) / 2 + 3);
+    }
+    // etiquetas de los niveles
+    ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center';
+    for (let i = 0; i <= n; i++) {
+        const isInt = i > 0 && i < n;
+        ctx.fillStyle = isInt ? '#b45309' : '#0f172a';
+        ctx.fillText(M.labels[i], X(xs[i]) + (i === 0 ? 30 : i === n ? -30 : 0), Y(ys[i]) + 18);
+        if (isInt) { ctx.font = '600 10px Inter'; ctx.fillText('(intermedio)', X(xs[i]), Y(ys[i]) + 31); ctx.font = 'bold 11px Inter'; }
+    }
+    // partícula animada
+    if (meS.anim) {
+        const u = 0.03 + meS.p * 0.94, y = meY(M, u);
+        ctx.fillStyle = 'rgba(234,179,8,.3)'; ctx.beginPath(); ctx.arc(X(u), Y(y), 14, 0, 6.283); ctx.fill();
+        ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.arc(X(u), Y(y), 7, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    }
+}
+function meTick(dt) {
+    if (!meS.anim) return;
+    const M = MECH[meS.key], { n, xs } = meCurve(M);
+    const u = 0.03 + meS.p * 0.94;
+    let i = 0; while (i < n - 1 && u > xs[i + 1]) i++;
+    const slow = M.steps[i].slow;
+    meS.p += dt * (slow ? 0.07 : 0.35);
+    if (meS.p >= 1) { meS.p = 1; meS.anim = false; }
+    meDraw();
+}
+
+/* ======================================================================
    BUCLE Y ARRANQUE
    ====================================================================== */
 window.redrawAll = function () {
     if (activeTab === 'colisiones') { colDraw(); colGraph(); }
     if (activeTab === 'velocidades') velGraph();
     if (activeTab === 'arrhenius') arrUpdate();
+    if (activeTab === 'magnesio') { mgDraw(); mgGraph(); }
+    if (activeTab === 'mecanismos') meDraw();
 };
 let lastTs = null, statTimer = 0;
 function loop(ts) {
@@ -1085,6 +1440,15 @@ function loop(ts) {
         }
         colDraw();
     }
+    if (activeTab === 'magnesio') {
+        if (mg.running) {
+            const sub = 10, hh = dt * mg.speed / sub;
+            for (let i = 0; i < sub && mg.running; i++) mgStep(hh);
+            mgStats(); mgGraph();
+        }
+        mgDraw();
+    }
+    if (activeTab === 'mecanismos') meTick(dt);
     requestAnimationFrame(loop);
 }
 window.addEventListener('load', () => {
@@ -1094,6 +1458,9 @@ window.addEventListener('load', () => {
     velLoad();
     arrNew();
     arrUpdate();
+    mgSel(); mgParams();
+    $('me-rx').innerHTML = Object.entries(MECH).map(([k, m]) => `<option value="${k}">${m.name}</option>`).join('');
+    meLoad();
     requestAnimationFrame(loop);
 });
 </script>
