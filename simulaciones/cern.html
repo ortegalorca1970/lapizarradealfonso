@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Laboratorio Virtual: Los aceleradores del CERN</title>
+    <meta name="claude:search" content="Laboratorio virtual interactivo del CERN para Física de 2º de Bachillerato: sincrotrón LHC con imanes dipolares cuyo campo crece con la energía, rampa de energía, cavidades de radiofrecuencia, relatividad especial (factor gamma, velocidad, momento lineal), comparación con la física clásica, y cadena de aceleradores Linac4, PS Booster, PS, SPS y LHC. Problemas PAU autocorregibles. Modo proyector y tema claro u oscuro.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        /* Estilo personalizado para deslizadores de alto contraste */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #cbd5e1;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            margin-top: -7px;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #1d4ed8;
+        }
+        input[type="range"]:disabled::-webkit-slider-thumb {
+            background: #94a3b8;
+            transform: none;
+        }
+        /* Contenedores de canvas responsivos */
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        /* Animación suave para alertas pedagógicas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+:root{--bg:#eef2ff;--bg2:#fdf2f8;--card:#fff;--card2:#f8fafc;--card3:#f1f5f9;--ink:#0f172a;--ink2:#334155;--mute:#475569;--mute2:#94a3b8;--line:#e2e8f0;--glow:rgba(99,102,241,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060a16;--bg2:#101a3a;--card:#0f192e;--card2:#16223d;--card3:#1c2a4a;--ink:#eaf0ff;--ink2:#cbd6ee;--mute:#a3b2d0;--mute2:#7e8fb3;--line:#28395e;--glow:rgba(129,140,248,.45);color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#060a16;--bg2:#101a3a;--card:#0f192e;--card2:#16223d;--card3:#1c2a4a;--ink:#eaf0ff;--ink2:#cbd6ee;--mute:#a3b2d0;--mute2:#7e8fb3;--line:#28395e;--glow:rgba(129,140,248,.45);color-scheme:dark;}
+body{background:radial-gradient(900px 500px at 8% -5%,rgba(99,102,241,.22),transparent 60%),radial-gradient(800px 500px at 100% 10%,rgba(236,72,153,.18),transparent 60%),radial-gradient(900px 600px at 50% 110%,rgba(14,165,233,.18),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink)}
+header.bg-slate-900{background:linear-gradient(115deg,#1e1b4b,#4338ca 30%,#be185d 65%,#ea580c);background-size:250% 250%;animation:hdr 16s ease-in-out infinite;border:0;box-shadow:0 8px 30px rgba(67,56,202,.35)}
+header h1{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+header .bg-blue-600.p-2{background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 0 22px rgba(251,146,60,.8);animation:beat 2.4s ease-in-out infinite}
+nav button[aria-selected="true"]{background:linear-gradient(135deg,#6366f1,#ec4899)!important;box-shadow:0 0 18px rgba(236,72,153,.55)}
+nav button{transition:all .2s}
+nav button:hover{transform:translateY(-1px)}
+.bg-white{background:var(--card)!important}.bg-slate-50{background:var(--card2)!important}.bg-slate-100,.bg-slate-200{background:var(--card3)!important}
+.hover\:bg-slate-300:hover,.hover\:bg-slate-200:hover{background:var(--line)!important}
+.text-slate-900,.text-slate-800{color:var(--ink)!important}.text-slate-700{color:var(--ink2)!important}.text-slate-600,.text-slate-500{color:var(--mute)!important}.text-slate-400{color:var(--mute2)!important}
+.border-slate-100,.border-slate-200,.border-slate-300{border-color:var(--line)!important}
+.canvas-wrapper{background:#f8fafc!important}
+section .rounded-2xl.shadow-sm{box-shadow:0 4px 20px rgba(15,23,42,.08);transition:box-shadow .25s,border-color .25s}
+section .rounded-2xl.shadow-sm:hover{box-shadow:0 10px 36px var(--glow);border-color:rgba(129,140,248,.7)!important}
+section:not(.hidden){animation:rise .5s ease both}
+button{transition:transform .15s,box-shadow .2s,background-color .2s}
+button:active{transform:scale(.97)}
+#btn-cal-start.bg-emerald-600{animation:ring 1.8s infinite}
+#btn-sim-reaction{background:linear-gradient(135deg,#2563eb,#7c3aed)!important;box-shadow:0 6px 20px rgba(124,58,237,.45)}
+#btn-challenge{box-shadow:0 0 16px rgba(245,158,11,.35)}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#818cf8,#f472b6)!important;opacity:.55}
+input[type=range]::-webkit-slider-thumb{background:linear-gradient(135deg,#6366f1,#ec4899)!important;box-shadow:0 0 0 4px rgba(99,102,241,.25),0 2px 8px rgba(0,0,0,.35)!important}
+#readout-temp{transition:all .3s}
+#readout-temp.hot{background:linear-gradient(135deg,#ea580c,#e11d48)!important;box-shadow:0 0 20px rgba(244,63,94,.7);animation:beat 1.2s infinite}
+#readout-temp.cold{background:linear-gradient(135deg,#0284c7,#6366f1)!important;box-shadow:0 0 20px rgba(56,189,248,.7);animation:beat 1.8s infinite}
+#info-bar{padding-top:1rem}
+.glassbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:.7rem 1rem;border-radius:1rem;background:color-mix(in srgb,var(--card) 78%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(15,23,42,.08)}
+#fact{cursor:pointer;flex:1 1 320px;min-width:0;font-size:.85rem;color:var(--ink2);transition:opacity .35s}
+#fact .tag{display:inline-block;margin-right:.5rem;padding:.1rem .6rem;border-radius:999px;font-weight:800;font-size:.75rem;color:#fff;background:linear-gradient(135deg,#f59e0b,#ec4899)}
+#xp-wrap{display:flex;align-items:center;gap:.6rem}
+#xp{min-width:190px}
+.xp-top{display:flex;justify-content:space-between;gap:.5rem;font-size:.75rem;font-weight:800;color:var(--ink)}
+.xp-track{height:8px;border-radius:99px;background:var(--card3);overflow:hidden;margin-top:.25rem}
+#xp-bar{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#facc15,#f97316);transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+#theme-btn{width:2.4rem;height:2.4rem;border-radius:.8rem;background:var(--card3);border:1px solid var(--line);font-size:1.1rem}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+@keyframes hdr{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(16,185,129,.65)}70%{box-shadow:0 0 0 14px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) [class*="text-rose-8"],:root:not([data-theme="light"]) [class*="text-rose-9"]{color:#fecdd3!important}
+:root:not([data-theme="light"]) [class*="text-rose-7"]{color:#fda4af!important}
+:root:not([data-theme="light"]) [class*="text-sky-8"],:root:not([data-theme="light"]) [class*="text-sky-9"]{color:#bae6fd!important}
+:root:not([data-theme="light"]) [class*="text-sky-7"]{color:#7dd3fc!important}
+:root:not([data-theme="light"]) [class*="text-amber-8"],:root:not([data-theme="light"]) [class*="text-amber-9"]{color:#fde68a!important}
+:root:not([data-theme="light"]) [class*="text-amber-7"]{color:#fcd34d!important}
+:root:not([data-theme="light"]) [class*="text-indigo-8"],:root:not([data-theme="light"]) [class*="text-indigo-9"]{color:#c7d2fe!important}
+:root:not([data-theme="light"]) [class*="text-indigo-7"]{color:#a5b4fc!important}
+:root:not([data-theme="light"]) [class*="text-blue-8"],:root:not([data-theme="light"]) [class*="text-blue-9"]{color:#bfdbfe!important}
+:root:not([data-theme="light"]) [class*="text-blue-7"]{color:#93c5fd!important}
+:root:not([data-theme="light"]) [class*="text-emerald-8"],:root:not([data-theme="light"]) [class*="text-emerald-9"]{color:#a7f3d0!important}
+:root:not([data-theme="light"]) [class*="text-emerald-7"]{color:#6ee7b7!important}
+:root:not([data-theme="light"]) [class*="bg-rose-50"],:root:not([data-theme="light"]) [class*="bg-rose-100"],:root:not([data-theme="light"]) [class*="bg-sky-50"],:root:not([data-theme="light"]) [class*="bg-sky-100"],:root:not([data-theme="light"]) [class*="bg-amber-50"],:root:not([data-theme="light"]) [class*="bg-amber-100"],:root:not([data-theme="light"]) [class*="bg-indigo-50"],:root:not([data-theme="light"]) [class*="bg-indigo-100"],:root:not([data-theme="light"]) [class*="bg-blue-50"],:root:not([data-theme="light"]) [class*="bg-blue-100"],:root:not([data-theme="light"]) [class*="bg-emerald-50"],:root:not([data-theme="light"]) [class*="bg-emerald-100"]{background:rgba(148,163,184,.13)!important}
+:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) input[type=text]{background:var(--card2)!important;color:var(--ink)!important}
+}
+:root[data-theme="dark"] [class*="text-rose-8"],:root[data-theme="dark"] [class*="text-rose-9"]{color:#fecdd3!important}
+:root[data-theme="dark"] [class*="text-rose-7"]{color:#fda4af!important}
+:root[data-theme="dark"] [class*="text-sky-8"],:root[data-theme="dark"] [class*="text-sky-9"]{color:#bae6fd!important}
+:root[data-theme="dark"] [class*="text-sky-7"]{color:#7dd3fc!important}
+:root[data-theme="dark"] [class*="text-amber-8"],:root[data-theme="dark"] [class*="text-amber-9"]{color:#fde68a!important}
+:root[data-theme="dark"] [class*="text-amber-7"]{color:#fcd34d!important}
+:root[data-theme="dark"] [class*="text-indigo-8"],:root[data-theme="dark"] [class*="text-indigo-9"]{color:#c7d2fe!important}
+:root[data-theme="dark"] [class*="text-indigo-7"]{color:#a5b4fc!important}
+:root[data-theme="dark"] [class*="text-blue-8"],:root[data-theme="dark"] [class*="text-blue-9"]{color:#bfdbfe!important}
+:root[data-theme="dark"] [class*="text-blue-7"]{color:#93c5fd!important}
+:root[data-theme="dark"] [class*="text-emerald-8"],:root[data-theme="dark"] [class*="text-emerald-9"]{color:#a7f3d0!important}
+:root[data-theme="dark"] [class*="text-emerald-7"]{color:#6ee7b7!important}
+:root[data-theme="dark"] [class*="bg-rose-50"],:root[data-theme="dark"] [class*="bg-rose-100"],:root[data-theme="dark"] [class*="bg-sky-50"],:root[data-theme="dark"] [class*="bg-sky-100"],:root[data-theme="dark"] [class*="bg-amber-50"],:root[data-theme="dark"] [class*="bg-amber-100"],:root[data-theme="dark"] [class*="bg-indigo-50"],:root[data-theme="dark"] [class*="bg-indigo-100"],:root[data-theme="dark"] [class*="bg-blue-50"],:root[data-theme="dark"] [class*="bg-blue-100"],:root[data-theme="dark"] [class*="bg-emerald-50"],:root[data-theme="dark"] [class*="bg-emerald-100"]{background:rgba(148,163,184,.13)!important}
+:root[data-theme="dark"] select,:root[data-theme="dark"] input[type=text]{background:var(--card2)!important;color:var(--ink)!important}
+/* ---- Modo proyector ---- */
+html.projector{font-size:19px}
+html.projector #info-bar,html.projector .hide-proj{display:none!important}
+html.projector .canvas-wrapper.h-\[340px\]{height:440px!important}
+html.projector #canvas-enthalpy{min-height:0}
+html.projector .canvas-wrapper.h-\[380px\]{height:500px!important}
+.top-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border-radius:.7rem;font-size:.8rem;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);text-decoration:none;white-space:nowrap}
+.top-btn:hover{background:rgba(255,255,255,.25)}
+html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#facc15}
+.warn-box{background:#fef3c7;border:2px solid #f59e0b;color:#78350f}
+:root[data-theme="dark"] .warn-box{background:rgba(245,158,11,.15);color:#fde68a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn-box{background:rgba(245,158,11,.15);color:#fde68a}}
+.reto-box{border:2px dashed #f59e0b;border-radius:.9rem;padding:.75rem;background:rgba(245,158,11,.08)}
+    
+header .bg-blue-600.p-2{background:linear-gradient(135deg,#1d4ed8,#dc2626)!important;box-shadow:0 0 22px rgba(29,78,216,.7)}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:.9rem;padding:.55rem .75rem}
+.stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--ink)}
+.stat span{font-size:.72rem;font-weight:800;color:var(--mute)}
+.sel-in{width:100%;border-radius:.75rem;border:2px solid var(--line);background:var(--card2);padding:.55rem .8rem;font-size:.9rem;font-weight:600;color:var(--ink)}
+.num-in{width:100%;border-radius:.75rem;border:2px solid #fbbf24;background:#fff;padding:.5rem .7rem;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.9rem;color:#0f172a}
+.btn-p{background:#2563eb;color:#fff;font-weight:800;padding:.55rem 1rem;border-radius:.75rem;font-size:.85rem}
+.btn-p:hover{background:#1d4ed8}
+.btn-s{background:var(--card3);color:var(--ink);font-weight:800;padding:.55rem .9rem;border-radius:.75rem;font-size:.85rem}
+.btn-s:hover{background:var(--line)}
+.btn-add{background:#7c3aed;color:#fff;font-weight:800;padding:.55rem .8rem;border-radius:.75rem;font-size:.85rem}
+.btn-add:hover{background:#6d28d9}
+.ctl{display:block}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.25rem}
+.ctl label{font-size:.78rem;font-weight:800;color:var(--ink2)}
+.ctl b{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--ink);white-space:nowrap}
+.ctl input[type=range]{width:100%}
+.ctl .scale{display:flex;justify-content:space-between;font-size:.65rem;color:var(--mute2);margin-top:.1rem}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.3rem;background:var(--card3);border-radius:.8rem;padding:.25rem}
+.seg button{padding:.45rem .4rem;border-radius:.6rem;font-size:.78rem;font-weight:800;color:var(--ink2)}
+.seg button.sel{background:#fff;color:#1e3a8a;box-shadow:0 1px 4px rgba(15,23,42,.15)}
+:root[data-theme="dark"] .seg button.sel{background:#2a3a63;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.sel{background:#2a3a63;color:#fff}}
+.switch-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.7rem;border-radius:.9rem;font-weight:800;font-size:.95rem;color:#fff;background:#475569;transition:all .2s}
+.switch-btn.on{background:linear-gradient(135deg,#16a34a,#059669);box-shadow:0 0 18px rgba(22,163,74,.45)}
+.switch-btn .led{width:12px;height:12px;border-radius:50%;background:#94a3b8}
+.switch-btn.on .led{background:#bbf7d0;box-shadow:0 0 10px #4ade80}
+.rig{border-radius:.9rem;overflow:hidden;border:1px solid #28395e;background:#0b1020}
+.chk{display:flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;color:var(--ink2);cursor:pointer}
+table.data{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:.8rem}
+table.data th{font-family:Inter,sans-serif;font-size:.68rem;color:var(--mute);text-align:right;padding:.35rem .45rem;border-bottom:2px solid var(--line);text-transform:uppercase}
+table.data td{text-align:right;padding:.35rem .45rem;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.pbtn{padding:.5rem .7rem;border-radius:.75rem;font-weight:800;font-size:.8rem;border:2px solid var(--line);background:var(--card2);color:var(--ink)}
+.pbtn.sel{border-color:#6366f1;background:#eef2ff;color:#312e81}
+canvas.drag{cursor:grab;touch-action:none}
+.rbar{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;align-items:flex-end;padding:.7rem 1rem;background:linear-gradient(180deg,#111a33,#0d1428);color:#e2e8f0;border-bottom:1px solid #28395e}
+.rbar.bot{border-top:1px solid #28395e;border-bottom:0}
+.rbar .grp{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:flex-end;flex:1 1 280px;padding-left:.75rem;border-left:3px solid var(--gc)}
+.rbar .gt{width:100%;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#cbd5e1}
+.rbar .ctl{flex:1 1 170px;min-width:150px}
+.rbar .ctl label,.rbar .lab{font-size:.74rem;font-weight:700;color:#a5b4d4}
+.rbar .lab{display:block;margin-bottom:.2rem}
+.rbar .ctl b{color:#fff}
+.rbar .ctl .scale{color:#7e8fb3}
+.rbar .seg{background:#1a2544}
+.rbar .seg button{color:#cbd5e1;padding:.38rem .6rem}
+.rig .rbar .seg button.sel{background:#3b5bdb;color:#fff;box-shadow:none}
+.rig .rbar select{display:block;margin-top:.2rem;background:#1a2544!important;color:#fff!important;border:1px solid #334a7a;border-radius:.6rem;padding:.42rem .6rem;font-weight:700;font-size:.84rem;min-width:11rem}
+.rbar .rbtn{background:#1a2544;border:1px solid #334a7a;color:#e2e8f0;font-weight:800;font-size:.8rem;padding:.45rem .75rem;border-radius:.6rem;white-space:nowrap}
+.rbar .rbtn:hover{background:#26345c}
+.rbar .rbtn.go{background:#2563eb;border-color:#2563eb;color:#fff;min-width:7rem}
+.rbar .rbtn.go:hover{background:#1d4ed8}
+
+    </style>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2\.5{height:.625rem}.h-7{height:1.75rem}.h-\[230px\]{height:230px}.h-\[260px\]{height:260px}.h-\[440px\]{height:440px}.h-\[460px\]{height:460px}.min-h-screen{min-height:100vh}.w-2\.5{width:.625rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.resize{resize:both}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-slate-700\/60:hover{background-color:rgba(51,65,85,.6)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:h-\[480px\]{height:480px}.sm\:h-\[500px\]{height:500px}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:w-auto{width:auto}.lg\:flex-initial{flex:0 1 auto}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 p-2 rounded-xl flex items-center justify-center">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="3" r="1.6" fill="currentColor"/><circle cx="12" cy="21" r="1.6" fill="currentColor"/></svg>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Laboratorio Virtual: Los aceleradores del CERN</h1>
+                <p class="text-xs sm:text-sm text-slate-300">Sincrotrón LHC y cadena de aceleradores · campo magnético y relatividad especial</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <a href="./" class="top-btn">← Simulaciones</a>
+                    <button id="btn-projector" class="top-btn" onclick="toggleProjector()">📽️ Modo proyector</button>
+                    <button class="top-btn" onclick="toggleTheme()" aria-label="Cambiar entre tema claro y oscuro">🌓 Tema</button>
+                </div>
+            </div>
+        </div>
+        <nav class="flex flex-wrap sm:flex-nowrap bg-slate-800 p-1.5 rounded-xl border border-slate-700 w-full lg:w-auto gap-1" role="tablist">
+            <button data-tab="lhc" role="tab" onclick="switchTab('lhc')">1. Sincrotrón LHC</button>
+            <button data-tab="cadena" role="tab" onclick="switchTab('cadena')">2. Cadena de aceleradores</button>
+            <button data-tab="problemas" role="tab" onclick="switchTab('problemas')">3. Problemas</button>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+
+<!-- ===================================================================== -->
+<!-- VISTA 1: SINCROTRÓN LHC                                               -->
+<!-- ===================================================================== -->
+<section id="view-lhc" class="space-y-5">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4">
+        <div class="rig">
+            <div class="rbar">
+                <div class="grp" style="--gc:#f87171">
+                    <span class="gt">⚡ Energía de cada protón</span>
+                    <div class="ctl" style="flex-basis:320px"><div class="top"><label for="lh-e">Energía del haz</label><b id="lh-e-v"></b></div>
+                        <input type="range" id="lh-e" min="0" max="1000" step="1" value="0" oninput="lhSetFromSlider()">
+                        <div class="scale"><span>450 GeV (inyección)</span><span>6,8 TeV (colisiones)</span></div></div>
+                    <button class="rbtn go" id="lh-ramp" onclick="lhRamp()">▶ Rampa</button>
+                </div>
+                <div class="grp" style="--gc:#60a5fa">
+                    <span class="gt">🧲 Imanes dipolares (1232 en el anillo)</span>
+                    <div><span class="lab">Control del campo</span><div class="seg" id="lh-mode"><button data-v="sync" class="sel" onclick="segSel(this)">B sigue a la energía</button><button data-v="fix" onclick="segSel(this)">B fijo</button></div></div>
+                    <div class="ctl" id="lh-bc"><div class="top"><label for="lh-b">Campo B fijo</label><b id="lh-b-v"></b></div>
+                        <input type="range" id="lh-b" min="0.3" max="8.5" step="0.01" value="0.54" oninput="lhUpdate()"></div>
+                </div>
+            </div>
+            <div class="canvas-wrapper h-[460px] sm:h-[500px] overflow-hidden" style="background:#0b1020!important"><canvas id="cv-lh"></canvas></div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-3" id="lh-stats"></div>
+        <div id="lh-msg" class="mt-3 text-sm text-slate-800 rounded-xl p-3 border leading-relaxed"></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+            <h3 class="text-base font-extrabold text-slate-900">Velocidad frente a energía cinética: relatividad y física clásica</h3>
+            <p class="text-[11px] text-slate-500 mb-2">Con la física clásica (½mv²) el protón superaría la velocidad de la luz a partir de unos 470 MeV. Con la relatividad, v se acerca a c sin alcanzarla.</p>
+            <div class="canvas-wrapper h-[260px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-lh-g"></canvas></div>
+        </div>
+        <div class="space-y-4">
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-sm text-slate-800 leading-relaxed">
+                <strong class="block mb-1">Ecuaciones</strong>
+                <span class="font-mono-num">γ = 1/√(1 − v²/c²)</span><br>
+                <span class="font-mono-num">E = γmc² = E<sub>c</sub> + mc²</span><br>
+                <span class="font-mono-num">p = γmv</span> · <span class="font-mono-num">E² = (pc)² + (mc²)²</span><br>
+                Órbita: <span class="font-mono-num">qvB = γmv²/R → p = qBR</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong class="text-slate-900">Prueba esto</strong>
+                <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                    <li>Lanza la rampa y observa B: ¿crece en la misma proporción que la energía?</li>
+                    <li>De 450 GeV a 6,8 TeV la energía se multiplica por 15. ¿Cuánto cambia la velocidad?</li>
+                    <li>Pasa a «B fijo» y sube la energía: ¿qué le ocurre a la órbita?</li>
+                    <li>Mira el corte del dipolo: ¿por qué B tiene sentidos opuestos en los dos tubos?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 2: CADENA DE ACELERADORES                                       -->
+<!-- ===================================================================== -->
+<section id="view-cadena" class="hidden space-y-5">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4">
+        <div class="rig">
+            <div class="rbar">
+                <div class="grp" style="--gc:#4ade80">
+                    <span class="gt">🎛️ Sala de control</span>
+                    <button class="rbtn go" id="ch-play" onclick="chPlay()">▶ Inyectar protones</button>
+                    <button class="rbtn" onclick="chReset()" aria-label="Reiniciar">↺</button>
+                    <div><span class="lab">Velocidad de la animación</span><div class="seg" id="ch-sp"><button data-v="0.5" onclick="segSel(this)">Lenta</button><button data-v="1" class="sel" onclick="segSel(this)">Normal</button><button data-v="2.5" onclick="segSel(this)">Rápida</button></div></div>
+                </div>
+                <div class="grp" style="--gc:#fbbf24">
+                    <span class="gt">🔎 Ver los datos de un acelerador</span>
+                    <div class="seg" id="ch-st"></div>
+                </div>
+            </div>
+            <div class="canvas-wrapper h-[440px] sm:h-[480px] overflow-hidden" style="background:#0b1020!important"><canvas id="cv-ch"></canvas></div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-3" id="ch-stats"></div>
+        <div id="ch-msg" class="mt-3 text-sm text-slate-800 rounded-xl p-3 border leading-relaxed"></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+            <h3 class="text-base font-extrabold text-slate-900">Salida de cada etapa</h3>
+            <div class="overflow-x-auto mt-2"><table class="data"><thead><tr><th style="text-align:left">Acelerador</th><th>E<sub>c</sub></th><th>γ</th><th>v/c</th><th>c − v</th><th>p (GeV/c)</th></tr></thead><tbody id="ch-table"></tbody></table></div>
+            <p class="text-[11px] text-slate-500 mt-2">Valores aproximados de funcionamiento. El Linac4 acelera iones H⁻; al entrar en el PS Booster se les arrancan los dos electrones y quedan protones.</p>
+        </div>
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+            <h3 class="text-base font-extrabold text-slate-900">v/c a la salida de cada etapa</h3>
+            <div class="canvas-wrapper h-[230px] rounded-xl overflow-hidden border border-slate-200 mt-2"><canvas id="cv-ch-g"></canvas></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 3: PROBLEMAS                                                    -->
+<!-- ===================================================================== -->
+<section id="view-problemas" class="hidden space-y-5">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Problemas tipo PAU con datos nuevos cada vez</h2>
+            <div class="flex flex-wrap gap-2" id="pb-types"></div>
+        </div>
+        <div id="pb-text" class="text-base sm:text-lg text-slate-800 leading-relaxed bg-sky-50 border-2 border-sky-200 rounded-xl p-4"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="pb-fields"></div>
+        <div class="flex flex-wrap gap-2"><button class="btn-p" onclick="pbCheck()">Comprobar</button><button class="btn-s" onclick="pbSol()">Ver resolución</button><button class="btn-s" onclick="pbNew(pb.type)">🎲 Otros datos</button></div>
+        <div id="pb-fbs" class="space-y-1"></div>
+        <div id="pb-sol" class="hidden text-sm font-mono-num bg-slate-50 border border-slate-200 rounded-xl p-4 leading-relaxed text-slate-800"></div>
+        <p class="text-xs text-slate-500">c = 3,00·10⁸ m/s; e = 1,60·10⁻¹⁹ C; m<sub>p</sub> = 1,67·10⁻²⁷ kg (m<sub>p</sub>c² = 938 MeV); 1 eV = 1,60·10⁻¹⁹ J. Puedes escribir 2,5e6 o 2,5·10^6. Tolerancia ±2 % (en v/c, ±0,1 %).</p>
+    </div>
+</section>
+</main>
+
+<div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-semibold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span id="toast-text"></span>
+</div>
+
+<script>
+/* ======================================================================
+   BASE COMÚN DE LAS SIMULACIONES (La Pizarra de Alfonso)
+   Utilidades numéricas, retroalimentación, pestañas, canvas, tema y modo proyector.
+   ====================================================================== */
+const $ = id => document.getElementById(id);
+
+// --- Números en formato español ---
+function fmt(n, d = 2) {
+    if (!isFinite(n)) return '—';
+    const s = (Math.abs(n) < 0.5 * Math.pow(10, -d) ? 0 : n);
+    return (s < 0 ? '−' : '') + Math.abs(s).toFixed(d).replace('.', ',');
+}
+function fmtSigned(n, d = 2) {
+    if (Math.abs(n) < 0.5 * Math.pow(10, -d)) return fmt(0, d);
+    return (n > 0 ? '+' : '−') + Math.abs(n).toFixed(d).replace('.', ',');
+}
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+// Notación científica: 1,23·10⁻³ (sig = cifras significativas)
+function fmtSci(n, sig = 3) {
+    if (!isFinite(n)) return '—';
+    if (n === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(n)));
+    if (e >= -2 && e <= 3) return fmt(n, Math.max(0, sig - 1 - e));
+    let m = n / Math.pow(10, e);
+    let mm = Number(m.toFixed(sig - 1)), ee = e;
+    if (Math.abs(mm) >= 10) { mm /= 10; ee += 1; }
+    return fmt(mm, sig - 1) + '·10' + String(ee).split('').map(c => SUP[c]).join('');
+}
+// Acepta coma o punto, signo −, y notación 1,2e-3 · 1,2·10^-3 · 1,2x10^-3 · 1,2·10-3
+function parseUserNumber(str) {
+    let r = String(str).trim().replace(/\s/g, '').replace(/[−–]/g, '-').replace(/,/g, '.');
+    r = r.replace(/[·x×*]10\^?([+-]?\d+)$/i, 'e$1');
+    if (r === '' || !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(r)) return NaN;
+    return parseFloat(r);
+}
+const near = (a, b, rel = 0.02, abs = 0) => Math.abs(a - b) <= Math.max(abs, Math.abs(b) * rel);
+
+// --- Retroalimentación ---
+function setFeedback(el, kind, text) {
+    const cls = {
+        ok: 'bg-emerald-100 border-emerald-400 text-emerald-950',
+        warn: 'bg-amber-100 border-amber-400 text-amber-950',
+        bad: 'bg-rose-100 border-rose-300 text-rose-950',
+        info: 'bg-slate-100 border-slate-300 text-slate-800'
+    }[kind];
+    el.className = 'mt-2 text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border animate-fade-in ' + cls;
+    el.textContent = text;
+    el.classList.remove('hidden');
+}
+function showToast(msg) {
+    const t = $('toast-notification');
+    $('toast-text').textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+}
+
+// --- Pestañas genéricas: botones [data-tab] y secciones id="view-<tab>" ---
+let activeTab = null;
+function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('[data-tab]').forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.className = 'flex-1 lg:flex-initial px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ' +
+            (on ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:text-white hover:bg-slate-700/60');
+    });
+    document.querySelectorAll('section[id^="view-"]').forEach(s => s.classList.toggle('hidden', s.id !== 'view-' + tab));
+    try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+    requestAnimationFrame(() => window.redrawAll && window.redrawAll());
+}
+
+// --- Canvas ---
+function fitCanvas(id) {
+    const c = $(id);
+    if (!c) return null;
+    const r = c.parentElement.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return null;
+    const dpr = window.devicePixelRatio || 1;
+    const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { c, ctx, w: r.width, h: r.height };
+}
+function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    if (fill) ctx.fill(); if (stroke) ctx.stroke();
+}
+function drawArrow(ctx, x1, y1, x2, y2, head = 7) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(a - Math.PI / 6), y2 - head * Math.sin(a - Math.PI / 6));
+    ctx.lineTo(x2 - head * Math.cos(a + Math.PI / 6), y2 - head * Math.sin(a + Math.PI / 6));
+    ctx.closePath(); ctx.fill();
+}
+function drawPill(ctx, text, cx, cy, bg, fg) {
+    ctx.save();
+    ctx.font = 'bold 11.5px JetBrains Mono';
+    const w = ctx.measureText(text).width + 16;
+    ctx.fillStyle = bg; ctx.strokeStyle = fg; ctx.lineWidth = 1.2;
+    roundRect(ctx, cx - w / 2, cy - 11, w, 22, 6, true, true);
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy + 1);
+    ctx.restore();
+}
+// Ejes con cuadrícula. o = {pad, xMin,xMax,yMin,yMax, xTicks, yTicks, xLabel, yLabel, xFmt, yFmt}
+function drawAxes(ctx, w, h, o) {
+    const p = o.pad, pw = w - p.l - p.r, ph = h - p.t - p.b;
+    const X = v => p.l + (v - o.xMin) / (o.xMax - o.xMin) * pw;
+    const Y = v => p.t + ph - (v - o.yMin) / (o.yMax - o.yMin) * ph;
+    ctx.save();
+    ctx.font = '500 11px JetBrains Mono';
+    ctx.fillStyle = '#475569';
+    ctx.lineWidth = 1;
+    (o.yTicks || []).forEach(v => {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(p.l, Y(v)); ctx.lineTo(p.l + pw, Y(v)); ctx.stroke();
+        ctx.textAlign = 'right'; ctx.fillText((o.yFmt || fmt)(v), p.l - 7, Y(v) + 4);
+    });
+    (o.xTicks || []).forEach(v => {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(X(v), p.t); ctx.lineTo(X(v), p.t + ph); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.fillText((o.xFmt || fmt)(v), X(v), p.t + ph + 17);
+    });
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, p.t + ph); ctx.lineTo(p.l + pw, p.t + ph); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+    if (o.xLabel) ctx.fillText(o.xLabel, p.l + pw / 2, h - 6);
+    if (o.yLabel) { ctx.translate(14, p.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(o.yLabel, 0, 0); }
+    ctx.restore();
+    return { X, Y, pw, ph };
+}
+function niceTicks(min, max, n = 6) {
+    const span = max - min || 1;
+    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+    const out = [];
+    for (let v = Math.ceil(min / step) * step; v <= max + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+    return out;
+}
+
+// --- Modo proyector: interfaz y textos de canvas más grandes ---
+(function () {
+    const D = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+    window.__canvasFontScale = 1;
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', {
+        configurable: true,
+        get() { return D.get.call(this); },
+        set(v) {
+            const k = window.__canvasFontScale;
+            D.set.call(this, k === 1 ? v : String(v).replace(/(\d+(?:\.\d+)?)px/, (m, n) => (n * k).toFixed(1) + 'px'));
+        }
+    });
+})();
+function applyProjector(on) {
+    document.documentElement.classList.toggle('projector', on);
+    window.__canvasFontScale = on ? 1.3 : 1;
+    const b = $('btn-projector');
+    if (b) b.textContent = on ? '📽️ Salir del modo proyector' : '📽️ Modo proyector';
+    try { localStorage.setItem('sim-projector', on ? '1' : '0'); } catch (e) {}
+    requestAnimationFrame(() => window.redrawAll && window.redrawAll());
+}
+function toggleProjector() { applyProjector(!document.documentElement.classList.contains('projector')); }
+function toggleTheme() {
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+}
+window.addEventListener('resize', () => window.redrawAll && window.redrawAll());
+function initCommon(defaultTab) {
+    try { if (localStorage.getItem('sim-projector') === '1') applyProjector(true); } catch (e) {}
+    const h = (location.hash || '').slice(1);
+    switchTab(document.querySelector(`[data-tab="${h}"]`) ? h : defaultTab);
+}
+
+
+const C0 = 2.998e8, QE = 1.602e-19, MPC2 = 0.938272;   // GeV
+const RHO = 2803.95, CIRC = 26659;                    // radio de curvatura de los dipolos y circunferencia del LHC (m)
+const E_INJ = 450, E_TOP = 6800;                      // GeV (energía total por protón)
+function segSel(btn) {
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b === btn));
+    const id = btn.parentElement.id;
+    if (id === 'lh-mode') { if (segVal('lh-mode') === 'fix') $('lh-b').value = lhP().Bsync.toFixed(2); lhUpdate(); }
+    if (id === 'ch-st') { CH.sel = +btn.dataset.v; chInfo(); }
+}
+const segVal = id => $(id).querySelector('.sel').dataset.v;
+// Relatividad (energías en GeV)
+function rel(Ec) {
+    const E = Ec + MPC2, g = E / MPC2, pc = Math.sqrt(E * E - MPC2 * MPC2);
+    const oneMinusBeta = g > 1e3 ? 1 / (2 * g * g) + 1 / (8 * g ** 4) : 1 - Math.sqrt(1 - 1 / (g * g));
+    return { Ec, E, g, pc, beta: 1 - oneMinusBeta, omb: oneMinusBeta, cmv: C0 * oneMinusBeta, bcl: Math.sqrt(2 * Ec / MPC2) };
+}
+const fmtE = GeV => GeV >= 1000 ? `${fmt(GeV / 1000, 2)} TeV` : GeV >= 1 ? `${fmt(GeV, GeV >= 100 ? 0 : GeV >= 10 ? 1 : 2)} GeV` : `${fmt(GeV * 1000, 0)} MeV`;
+function fmtBeta(r) {
+    if (r.omb < 1e-4) return `1 − ${fmtSci(r.omb, 3)}`;
+    return fmt(r.beta, 6);
+}
+const fmtCmv = r => r.cmv >= 1e5 ? `${fmtSci(r.cmv, 3)} m/s` : `${fmt(r.cmv, r.cmv < 10 ? 2 : 0)} m/s`;
+
+/* ======================================================================
+   VISTA 1: SINCROTRÓN LHC
+   ====================================================================== */
+const LH = { E: E_INJ, ramp: false, ang: 0, orbit: 0 };
+const sl2E = v => E_INJ * Math.pow(E_TOP / E_INJ, v / 1000);
+const E2sl = E => 1000 * Math.log(E / E_INJ) / Math.log(E_TOP / E_INJ);
+function lhSetFromSlider() { LH.E = sl2E(+$('lh-e').value); LH.ramp = false; $('lh-ramp').textContent = '▶ Rampa'; lhUpdate(); }
+function lhRamp() {
+    if (LH.ramp) { LH.ramp = false; $('lh-ramp').textContent = '▶ Rampa'; return; }
+    if (LH.E >= E_TOP - 1) LH.E = E_INJ;
+    LH.ramp = true; $('lh-ramp').textContent = '⏸ Pausa';
+}
+function lhP() {
+    const r = rel(LH.E - MPC2), mode = segVal('lh-mode');
+    const Bsync = r.pc / (0.299792458 * RHO);         // p (GeV/c) = 0,2998·B·R
+    const B = mode === 'sync' ? Bsync : +$('lh-b').value;
+    const Rorb = r.pc / (0.299792458 * B);
+    return { ...r, mode, Bsync, B, Rorb, frev: r.beta * C0 / CIRC };
+}
+function lhUpdate() {
+    const p = lhP();
+    $('lh-e').value = Math.round(E2sl(LH.E));
+    $('lh-e-v').textContent = fmtE(p.E);
+    $('lh-bc').classList.toggle('hidden', p.mode !== 'fix');
+    $('lh-b-v').textContent = `${fmt(p.B, 2)} T`;
+    $('lh-stats').innerHTML = [
+        ['Energía total E = γmc²', fmtE(p.E)], ['Factor γ', fmt(p.g, 0)], ['v/c', fmtBeta(p)], ['c − v', fmtCmv(p)],
+        ['Momento p', `${fmt(p.pc / 1000, 3)} TeV/c`], ['B de los dipolos', `${fmt(p.B, 2)} T`],
+        ['Vueltas por segundo', fmt(p.frev, 0)], ['v según la física clásica', `${fmt(p.bcl, 0)}·c 😱`]
+    ].map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('');
+    const m = $('lh-msg'); let t, cls;
+    const dev = p.Rorb / RHO - 1;
+    if (p.mode === 'fix' && Math.abs(dev) > 2e-5) {
+        t = `💥 Con B fijo en ${fmt(p.B, 2)} T, el radio que exige la energía actual es R = p/(qB) = ${fmt(p.Rorb, 0)} m, pero los imanes están colocados en una circunferencia de ${fmt(RHO, 0)} m. Una diferencia del ${fmt(Math.abs(dev) * 100, dev > 1e-3 || dev < -1e-3 ? 2 : 4)} % basta: el tubo del haz solo tiene unos centímetros de diámetro y el haz chocaría con la pared ${dev > 0 ? 'exterior' : 'interior'} en una fracción de vuelta. Por eso en un sincrotrón B debe crecer a la vez que la energía.`;
+        cls = 'bg-rose-50 border-rose-200';
+    } else {
+        t = `🧲 Sincrotrón: para que el radio no cambie, B = p/(qR) crece en proporción al momento. A ${fmtE(p.E)} los dipolos necesitan ${fmt(p.B, 2)} T (imanes superconductores enfriados a 1,9 K). La velocidad casi no cambia: el protón ya va al ${fmt(p.beta * 100, 6)} % de c; lo que aumenta es su energía y su momento.`;
+        cls = 'bg-sky-50 border-sky-200';
+    }
+    if (LH.ramp) t += ` <br>⏱️ Rampa en curso: en el LHC real dura unos 20 minutos; las cavidades de radiofrecuencia dan unos 0,5 MeV en cada vuelta y el protón da ~1,3·10⁷ vueltas.`;
+    m.className = 'mt-3 text-sm text-slate-800 rounded-xl p-3 border leading-relaxed ' + cls; m.innerHTML = t;
+    lhGraph(p);
+}
+const LHC_PTS = [['ATLAS', 0], ['ALICE', 1], ['Cavidades RF', 3], ['CMS', 4], ['LHCb', 7]];
+function drawLh(dt) {
+    if (LH.ramp) {
+        LH.E = Math.min(E_TOP, LH.E * Math.pow(E_TOP / E_INJ, dt / 14));
+        if (LH.E >= E_TOP) { LH.ramp = false; $('lh-ramp').textContent = '▶ Rampa'; }
+        lhUpdate();
+    }
+    const F = fitCanvas('cv-lh'); if (!F) return;
+    const { ctx, w, h } = F, p = lhP();
+    ctx.fillStyle = '#0b1020'; ctx.fillRect(0, 0, w, h);
+    const narrow = w < 700, cx = narrow ? w * 0.5 : w * 0.38, cy = h * 0.5, R = Math.min(h * 0.4, narrow ? w * 0.42 : w * 0.3);
+    // mapa de fondo (Ginebra, frontera) muy tenue
+    ctx.save(); ctx.fillStyle = '#64748b'; ctx.font = '600 11px Inter'; ctx.textAlign = 'left';
+    ctx.fillText('LHC · 26,7 km de circunferencia · 100 m bajo tierra', 14, 20); ctx.restore();
+    // túnel
+    ctx.save(); ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 26; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+    // dipolos coloreados según B
+    const fr = Math.min(1, p.B / 8.33);
+    const col = `rgb(${Math.round(60 + 195 * fr)},${Math.round(130 - 80 * fr)},${Math.round(246 - 190 * fr)})`;
+    for (let oct = 0; oct < 8; oct++) {
+        const a0 = oct * Math.PI / 4 + Math.PI / 4 * 0.18, a1 = (oct + 1) * Math.PI / 4 - Math.PI / 4 * 0.18;
+        for (let k = 0; k < 9; k++) {
+            const a = a0 + (a1 - a0) * (k + 0.1) / 9, b = a0 + (a1 - a0) * (k + 0.85) / 9;
+            ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(cx, cy, R, a - Math.PI / 2, b - Math.PI / 2); ctx.stroke();
+        }
+    }
+    ctx.restore();
+    // puntos de interacción
+    LHC_PTS.forEach(([name, i]) => {
+        const a = i * Math.PI / 4 - Math.PI / 2 + Math.PI / 2, x = cx + Math.cos(a - Math.PI / 2) * R, y = cy + Math.sin(a - Math.PI / 2) * R;
+        ctx.save(); ctx.fillStyle = name.startsWith('Cav') ? '#facc15' : '#e2e8f0'; ctx.strokeStyle = '#0b1020'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(x, y, name.startsWith('Cav') ? 8 : 10, 0, 7); ctx.fill(); ctx.stroke();
+        const ox = Math.cos(a - Math.PI / 2), oy = Math.sin(a - Math.PI / 2);
+        ctx.fillStyle = name.startsWith('Cav') ? '#fde68a' : '#f8fafc'; ctx.font = 'bold 12px Inter'; ctx.textAlign = ox > 0.3 ? 'left' : ox < -0.3 ? 'right' : 'center';
+        ctx.fillText(name, x + ox * 22, y + oy * 22 + 4); ctx.restore();
+    });
+    // órbita (si B no corresponde a la energía, se exagera la desviación)
+    const dev = p.Rorb / RHO - 1, devVis = Math.max(-0.3, Math.min(0.3, dev * 600));
+    LH.ang += dt * 1.6;
+    const beam = (sgn, colB, off) => {
+        ctx.save(); ctx.strokeStyle = colB; ctx.fillStyle = colB; ctx.lineWidth = 2;
+        if (p.mode === 'fix' && Math.abs(dev) > 2e-5) {
+            // el haz se sale en espiral
+            ctx.setLineDash([5, 4]); ctx.beginPath();
+            for (let i = 0; i <= 120; i++) { const a = -Math.PI / 2 + sgn * i / 120 * Math.PI * 0.9, rr = R + off + (i / 120) * devVis * R; const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+            ctx.stroke(); ctx.setLineDash([]);
+            const a = -Math.PI / 2 + sgn * Math.PI * 0.9, rr = R + off + devVis * R;
+            ctx.font = '20px Inter'; ctx.textAlign = 'center'; ctx.fillText('💥', cx + Math.cos(a) * rr, cy + Math.sin(a) * rr + 7);
+        } else {
+            for (let k = 0; k < 24; k++) {
+                const a = LH.ang * sgn + k * Math.PI * 2 / 24;
+                ctx.beginPath(); ctx.arc(cx + Math.cos(a) * (R + off), cy + Math.sin(a) * (R + off), 2.6, 0, 7); ctx.fill();
+            }
+        }
+        ctx.restore();
+    };
+    beam(1, '#60a5fa', -3); beam(-1, '#f87171', 3);
+    ctx.save(); ctx.fillStyle = '#94a3b8'; ctx.font = '600 11px Inter'; ctx.textAlign = 'center';
+    ctx.fillText('haz 1 (sentido horario) · haz 2 (antihorario)', cx, cy + 4);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 14px JetBrains Mono'; ctx.fillText(fmtE(p.E) + ' por protón', cx, cy - 20);
+    ctx.restore();
+    if (narrow) return;
+    // corte de un dipolo
+    const bx = w * 0.82, by = h * 0.3, bw = Math.min(250, w * 0.3);
+    ctx.save(); ctx.fillStyle = 'rgba(30,41,59,.9)'; ctx.strokeStyle = '#334155'; roundRect(ctx, bx - bw / 2, by - 112, bw, 224, 14, true, true);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center'; ctx.fillText('Corte de un dipolo (dos tubos)', bx, by - 92);
+    ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.ellipse(bx, by + 6, bw * 0.4, 70, 0, 0, 7); ctx.fill();
+    [-1, 1].forEach(s => {
+        const px = bx + s * bw * 0.18, py = by + 6;
+        ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.arc(px, py, 30, 0, 7); ctx.fill();
+        ctx.fillStyle = '#0b1020'; ctx.beginPath(); ctx.arc(px, py, 17, 0, 7); ctx.fill();
+        const up = s < 0; // tubo izquierdo: B hacia arriba; derecho: hacia abajo
+        const L = 10 + 22 * fr;
+        ctx.strokeStyle = ctx.fillStyle = '#93c5fd'; ctx.lineWidth = 2.5; drawArrow(ctx, px - 9, py + (up ? L / 2 : -L / 2), px - 9, py + (up ? -L / 2 : L / 2), 6);
+        ctx.fillStyle = s < 0 ? '#60a5fa' : '#f87171'; ctx.beginPath(); ctx.arc(px + 6, py, 4.5, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#0b1020'; ctx.lineWidth = 1.6;
+        if (s < 0) { ctx.beginPath(); ctx.moveTo(px + 3, py - 3); ctx.lineTo(px + 9, py + 3); ctx.moveTo(px + 9, py - 3); ctx.lineTo(px + 3, py + 3); ctx.stroke(); }
+        else { ctx.fillStyle = '#0b1020'; ctx.beginPath(); ctx.arc(px + 6, py, 1.5, 0, 7); ctx.fill(); }
+    });
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 13px JetBrains Mono'; ctx.fillText(`B = ${fmt(p.B, 2)} T`, bx, by + 96);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '600 10px Inter'; ctx.fillText('haz 1 entra ⊗ · haz 2 sale ⊙ · B opuestos', bx, by + 78);
+    ctx.restore();
+    // termómetro de B
+    const tx = w * 0.82 - bw / 2, ty = h * 0.3 + 128, tw = bw;
+    ctx.save(); ctx.fillStyle = 'rgba(30,41,59,.9)'; ctx.strokeStyle = '#334155'; roundRect(ctx, tx, ty, tw, 70, 12, true, true);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'left'; ctx.fillText('Campo de los dipolos', tx + 12, ty + 18);
+    ctx.fillStyle = '#1e293b'; roundRect(ctx, tx + 12, ty + 28, tw - 24, 14, 7, true, false);
+    ctx.fillStyle = col; roundRect(ctx, tx + 12, ty + 28, (tw - 24) * Math.min(1, p.B / 8.5), 14, 7, true, false);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '600 10px JetBrains Mono'; ctx.fillText('0 T', tx + 12, ty + 60); ctx.textAlign = 'right'; ctx.fillText('8,5 T', tx + tw - 12, ty + 60);
+    ctx.restore();
+}
+function betaChart(id, pts, cur) {
+    const F = fitCanvas(id); if (!F) return;
+    const { ctx, w, h } = F; ctx.clearRect(0, 0, w, h);
+    const lx0 = -3, lx1 = 4;   // log10(Ec/GeV)
+    const ax = drawAxes(ctx, w, h, { pad: { l: 46, r: 14, t: 12, b: 38 }, xMin: lx0, xMax: lx1, yMin: 0, yMax: 1.6, xTicks: [-3, -2, -1, 0, 1, 2, 3, 4], yTicks: [0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6], xLabel: 'Energía cinética (escala logarítmica)', yLabel: 'v/c', xFmt: v => ['1 MeV', '10 MeV', '100 MeV', '1 GeV', '10 GeV', '100 GeV', '1 TeV', '10 TeV'][v + 3], yFmt: v => fmt(v, 1) });
+    ctx.save();
+    ctx.fillStyle = 'rgba(220,38,38,.08)'; ctx.fillRect(ax.X(lx0), ax.Y(1.6), ax.X(lx1) - ax.X(lx0), ax.Y(1) - ax.Y(1.6));
+    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(ax.X(lx0), ax.Y(1)); ctx.lineTo(ax.X(lx1), ax.Y(1)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#dc2626'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'left'; ctx.fillText('v = c (imposible superarla)', ax.X(lx0) + 6, ax.Y(1) - 6);
+    const curve = (f, col, dash) => { ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.setLineDash(dash); ctx.beginPath(); let first = true; for (let i = 0; i <= 300; i++) { const lx = lx0 + (lx1 - lx0) * i / 300, b = f(Math.pow(10, lx)); if (b > 1.6) break; const x = ax.X(lx), y = ax.Y(b); first ? (ctx.moveTo(x, y), first = false) : ctx.lineTo(x, y); } ctx.stroke(); ctx.setLineDash([]); };
+    curve(E => rel(E).bcl, '#f59e0b', [7, 5]); curve(E => rel(E).beta, '#2563eb', []);
+    ctx.font = 'bold 11px Inter'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#b45309'; ctx.fillText('clásica: ½mv²', ax.X(-1.2), ax.Y(1.45));
+    ctx.fillStyle = '#1d4ed8'; ctx.fillText('relativista', ax.X(0.9), ax.Y(0.74));
+    (pts || []).forEach(([lab, E, c]) => { const x = ax.X(Math.log10(E)), y = ax.Y(rel(E).beta); ctx.fillStyle = c || '#0f172a'; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 7); ctx.fill(); ctx.font = '600 10px Inter'; ctx.textAlign = 'center'; ctx.fillText(lab, x, y + 16); });
+    if (cur) { const x = ax.X(Math.log10(cur)), y = ax.Y(rel(cur).beta); ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.stroke(); }
+    ctx.restore();
+}
+function lhGraph(p) { betaChart('cv-lh-g', [], p.Ec); }
+
+/* ======================================================================
+   VISTA 2: CADENA DE ACELERADORES
+   ====================================================================== */
+const ST = [
+    { k: 'Linac4', Ec: 0.160, size: '86 m de longitud', year: 2020, col: '#a78bfa', txt: 'acelerador lineal: campos eléctricos de radiofrecuencia en línea recta. Acelera iones H⁻.' },
+    { k: 'PS Booster', Ec: 2.0, size: '157 m de circunferencia (4 anillos)', year: 1972, col: '#34d399', txt: 'primer sincrotrón: se quitan los electrones a los H⁻ y quedan protones.' },
+    { k: 'PS', Ec: 25.1, size: '628 m', year: 1959, col: '#fbbf24', txt: 'el Sincrotrón de Protones, el acelerador más antiguo del CERN que sigue funcionando.' },
+    { k: 'SPS', Ec: 449.1, size: '6,9 km', year: 1976, col: '#fb923c', txt: 'Super Sincrotrón de Protones: en él se descubrieron los bosones W y Z (1983).' },
+    { k: 'LHC', Ec: 6799.1, size: '26,7 km', year: 2008, col: '#f87171', txt: 'Gran Colisionador de Hadrones: dos haces en sentidos opuestos chocan en ATLAS, CMS, ALICE y LHCb.' }
+];
+const CH = { run: false, s: 0, prog: 0, sel: 4, done: false };
+function chGeom(w, h) {
+    const y0 = h * 0.62;
+    return {
+        lin: [[w * 0.03, y0], [w * 0.12, y0]],
+        rings: [
+            { x: w * 0.155, y: y0, r: Math.max(16, w * 0.022) },
+            { x: w * 0.25, y: h * 0.5, r: Math.max(28, w * 0.045) },
+            { x: w * 0.44, y: h * 0.4, r: Math.min(h * 0.24, w * 0.1) },
+            { x: w * 0.82, y: h * 0.52, r: Math.min(h * 0.42, w * 0.2) }
+        ]
+    };
+}
+function chPos(G, s, t) {
+    // s = 0: Linac; s = 1..4: anillo s-1. t ∈ [0,1]
+    if (s === 0) { const [[x0, y0], [x1, y1]] = G.lin; return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t]; }
+    const R = G.rings[s - 1], prev = s === 1 ? { x: G.lin[1][0], y: G.lin[1][1] } : G.rings[s - 2];
+    const aIn = Math.atan2(prev.y - R.y, prev.x - R.x), loops = s === 4 ? 1.6 : 2.4;
+    if (t < 0.12 && s > 0) { // transferencia
+        const u = t / 0.12, pe = s === 1 ? [prev.x, prev.y] : [prev.x + Math.cos(Math.atan2(R.y - prev.y, R.x - prev.x)) * prev.r, prev.y + Math.sin(Math.atan2(R.y - prev.y, R.x - prev.x)) * prev.r];
+        const pi = [R.x + Math.cos(aIn) * R.r, R.y + Math.sin(aIn) * R.r];
+        return [pe[0] + (pi[0] - pe[0]) * u, pe[1] + (pi[1] - pe[1]) * u];
+    }
+    const u = (t - 0.12) / 0.88, a = aIn + u * loops * Math.PI * 2;
+    return [R.x + Math.cos(a) * R.r, R.y + Math.sin(a) * R.r];
+}
+function chReset() { CH.run = false; CH.s = 0; CH.prog = 0; CH.done = false; CH.trail = []; $('ch-play').textContent = '▶ Inyectar protones'; chInfo(); }
+function chPlay() { if (CH.done) chReset(); CH.run = !CH.run; $('ch-play').textContent = CH.run ? '⏸ Pausa' : '▶ Seguir'; }
+function chCurEc() {
+    if (!CH.run && !CH.prog && !CH.s && !CH.done) return 0;
+    const Ein = CH.s === 0 ? 0.00005 : ST[CH.s - 1].Ec, Eout = ST[CH.s].Ec, t = CH.s === 0 ? CH.prog : Math.max(0, (CH.prog - 0.12) / 0.88);
+    return Ein * Math.pow(Eout / Ein, t);
+}
+function drawCh(dt) {
+    if (CH.run) {
+        CH.prog += dt * +segVal('ch-sp') / (CH.s === 0 ? 1.2 : 3.2);
+        if (CH.prog >= 1) { if (CH.s < 4) { CH.s++; CH.prog = 0; CH.sel = CH.s; chSelBtn(); } else { CH.prog = 1; CH.run = false; CH.done = true; $('ch-play').textContent = '▶ Repetir'; } }
+        chInfo();
+    }
+    const F = fitCanvas('cv-ch'); if (!F) return;
+    const { ctx, w, h } = F, G = chGeom(w, h);
+    ctx.fillStyle = '#0b1020'; ctx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.fillStyle = '#64748b'; ctx.font = '600 11px Inter'; ctx.textAlign = 'left'; ctx.fillText('Complejo de aceleradores del CERN (tamaños no a escala)', 14, 20); ctx.restore();
+    const hi = i => CH.sel === i;
+    // Linac
+    ctx.save(); ctx.lineCap = 'round';
+    ctx.strokeStyle = ST[0].col; ctx.globalAlpha = hi(0) ? 1 : 0.55; ctx.lineWidth = hi(0) ? 9 : 7;
+    ctx.beginPath(); ctx.moveTo(...G.lin[0]); ctx.lineTo(...G.lin[1]); ctx.stroke(); ctx.restore();
+    // anillos
+    G.rings.forEach((R, i) => {
+        const st = ST[i + 1];
+        ctx.save(); ctx.globalAlpha = hi(i + 1) ? 1 : 0.5; ctx.strokeStyle = st.col; ctx.lineWidth = hi(i + 1) ? 6 : 4;
+        ctx.beginPath(); ctx.arc(R.x, R.y, R.r, 0, 7); ctx.stroke(); ctx.restore();
+        if (i < 3) { const N = G.rings[i + 1], a = Math.atan2(N.y - R.y, N.x - R.x), b = Math.atan2(R.y - N.y, R.x - N.x);
+            ctx.save(); ctx.strokeStyle = 'rgba(148,163,184,.35)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(R.x + Math.cos(a) * R.r, R.y + Math.sin(a) * R.r); ctx.lineTo(N.x + Math.cos(b) * N.r, N.y + Math.sin(b) * N.r); ctx.stroke(); ctx.restore(); }
+    });
+    // etiquetas
+    const lab = (i, x, y, al = 'center') => {
+        ctx.save(); ctx.textAlign = al; ctx.fillStyle = ST[i].col; ctx.font = `bold ${hi(i) ? 14 : 12}px Inter`; ctx.fillText(ST[i].k, x, y);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 10px JetBrains Mono'; ctx.fillText(fmtE(ST[i].Ec), x, y + 14); ctx.restore();
+    };
+    lab(0, (G.lin[0][0] + G.lin[1][0]) / 2, G.lin[0][1] + 26);
+    lab(1, G.rings[0].x, G.rings[0].y - G.rings[0].r - 24);
+    lab(2, G.rings[1].x, G.rings[1].y + G.rings[1].r + 20);
+    lab(3, G.rings[2].x, G.rings[2].y + G.rings[2].r + 20);
+    lab(4, G.rings[3].x, G.rings[3].y - G.rings[3].r - 26);
+    // detectores del LHC
+    const L = G.rings[3];
+    [['ATLAS', -Math.PI / 2 + 2.6], ['CMS', Math.PI / 2 + 0.5], ['ALICE', -Math.PI / 2 + 3.4], ['LHCb', -0.4]].forEach(([n, a]) => {
+        const x = L.x + Math.cos(a) * L.r, y = L.y + Math.sin(a) * L.r;
+        ctx.save(); ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); ctx.font = '600 10px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = '#cbd5e1'; ctx.fillText(n, x - Math.cos(a) * 26, y - Math.sin(a) * 18 + 3); ctx.restore();
+    });
+    // fuente
+    ctx.save(); ctx.fillStyle = '#334155'; roundRect(ctx, G.lin[0][0] - 10, G.lin[0][1] - 12, 16, 24, 4, true, false); ctx.fillStyle = '#94a3b8'; ctx.font = '600 10px Inter'; ctx.textAlign = 'left'; ctx.fillText('botella de H₂', G.lin[0][0] - 12, G.lin[0][1] - 18); ctx.restore();
+    // paquete de protones con estela
+    if (CH.run || CH.prog || CH.s || CH.done) {
+        const pos = chPos(G, CH.s, Math.min(1, CH.prog));
+        CH.trail = (CH.trail || []); CH.trail.push(pos); if (CH.trail.length > 40) CH.trail.shift();
+        ctx.save(); ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.5; ctx.beginPath(); CH.trail.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.fillStyle = '#fde047'; ctx.shadowColor = '#fde047'; ctx.shadowBlur = 16; ctx.beginPath(); ctx.arc(pos[0], pos[1], 6, 0, 7); ctx.fill(); ctx.restore();
+        const Ec = chCurEc();
+        drawPill(ctx, `Ec = ${fmtE(Ec)} · v = ${Ec ? fmt(rel(Ec).beta, rel(Ec).beta > 0.999 ? 5 : 3) : '0'}·c`, w * 0.27, h - 24, '#1e293b', '#fde047');
+    }
+}
+function chSelBtn() { $('ch-st').querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.v === CH.sel)); }
+function chInfo() {
+    const st = ST[CH.sel], r = rel(st.Ec), prev = CH.sel ? ST[CH.sel - 1].Ec : 0, rp = prev ? rel(prev) : null;
+    $('ch-stats').innerHTML = [
+        ['Acelerador', `${st.k} (${st.year})`], ['Tamaño', st.size], ['E<sub>c</sub> a la salida', fmtE(st.Ec)], ['Factor γ', fmt(r.g, r.g < 10 ? 3 : 1)],
+        ['v/c', fmtBeta(r)], ['c − v', fmtCmv(r)], ['Momento p', `${fmt(r.pc, r.pc < 10 ? 3 : 1)} GeV/c`], ['v clásica (½mv²)', `${fmt(r.bcl, 2)}·c`]
+    ].map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('');
+    let t = `<strong>${st.k}</strong>: ${st.txt}`;
+    if (rp) t += ` La energía cinética se multiplica por ${fmt(st.Ec / prev, 0)}, pero la velocidad pasa de ${fmt(rp.beta * 100, rp.beta > 0.999 ? 4 : 2)} % a ${fmt(r.beta * 100, r.beta > 0.999 ? 6 : 2)} % de c.`;
+    const m = $('ch-msg'); m.className = 'mt-3 text-sm text-slate-800 rounded-xl p-3 border leading-relaxed bg-slate-50 border-slate-200'; m.innerHTML = t;
+    $('ch-table').innerHTML = ST.map((s, i) => { const q = rel(s.Ec); return `<tr${i === CH.sel ? ' style="background:rgba(99,102,241,.12)"' : ''}><td style="text-align:left;font-family:Inter;font-weight:800;color:${s.col === '#fbbf24' ? '#b45309' : s.col}">${s.k}</td><td>${fmtE(s.Ec)}</td><td>${fmt(q.g, q.g < 10 ? 3 : 0)}</td><td>${fmtBeta(q)}</td><td>${fmtCmv(q)}</td><td>${fmt(q.pc, q.pc < 10 ? 3 : 0)}</td></tr>`; }).join('');
+    betaChart('cv-ch-g', ST.map(s => [s.k, s.Ec, s.col === '#fbbf24' ? '#b45309' : s.col]), chCurEc() || null);
+}
+
+/* ======================================================================
+   VISTA 3: PROBLEMAS
+   ====================================================================== */
+const PBT = { gam: 'Factor γ y velocidad', clas: 'Clásica o relativista', lhc: 'Sincrotrón: campo B', haz: 'Vueltas y energía del haz' };
+const K = { c: 3.00e8, e: 1.60e-19, m: 1.67e-27 };
+const MC2 = K.m * K.c * K.c;    // J
+let pb = null;
+const R1 = (a, b, s = 1) => Math.round((a + Math.random() * (b - a)) / s) * s;
+function pbNew(type) {
+    type = type || Object.keys(PBT)[Math.floor(Math.random() * 4)];
+    $('pb-types').innerHTML = Object.entries(PBT).map(([k, t]) => `<button class="pbtn ${k === type ? 'sel' : ''}" onclick="pbNew('${k}')">${t}</button>`).join('');
+    const p = { type };
+    if (type === 'gam') {
+        p.Ec = R1(0.2, 6, 0.1); p.EcJ = p.Ec * 1e9 * K.e; p.g = 1 + p.EcJ / MC2; p.b = Math.sqrt(1 - 1 / (p.g * p.g)); p.pp = p.g * K.m * p.b * K.c;
+        p.text = `En el PS Booster del CERN un protón alcanza una energía cinética de ${fmt(p.Ec, 1)} GeV. a) Calcula su factor γ. b) Calcula su velocidad expresada como fracción de c. c) Calcula su momento lineal.`;
+        p.f = [{ l: 'a) γ', u: '', a: p.g }, { l: 'b) v/c', u: '', a: p.b, tol: 0.001 }, { l: 'c) p', u: 'kg·m/s', a: p.pp }];
+        p.sol = `E<sub>c</sub> = ${fmt(p.Ec, 1)}·10⁹ · 1,60·10⁻¹⁹ = ${fmtSci(p.EcJ, 3)} J ; mc² = 1,67·10⁻²⁷ · (3,00·10⁸)² = ${fmtSci(MC2, 3)} J<br>a) E<sub>c</sub> = (γ − 1)mc² → γ = 1 + E<sub>c</sub>/(mc²) = ${fmt(p.g, 4)}<br>b) γ = 1/√(1 − β²) → β = √(1 − 1/γ²) = ${fmt(p.b, 4)} → v = ${fmtSci(p.b * K.c, 3)} m/s<br>c) p = γmv = ${fmt(p.g, 4)} · 1,67·10⁻²⁷ · ${fmtSci(p.b * K.c, 3)} = ${fmtSci(p.pp, 3)} kg·m/s`;
+    } else if (type === 'clas') {
+        p.Ec = R1(0.5, 50, 0.5); p.EcJ = p.Ec * 1e9 * K.e; p.vc = Math.sqrt(2 * p.EcJ / K.m); p.g = 1 + p.EcJ / MC2; p.b = Math.sqrt(1 - 1 / (p.g * p.g));
+        p.text = `Un protón tiene una energía cinética de ${fmt(p.Ec, 1)} GeV. a) ¿Qué velocidad le daría la mecánica clásica (E<sub>c</sub> = ½mv²)? b) ¿Cuál es su velocidad real según la relatividad, como fracción de c? c) ¿Es válida la expresión clásica?`;
+        p.f = [{ l: 'a) v clásica', u: 'm/s', a: p.vc }, { l: 'b) v/c relativista', u: '', a: p.b, tol: 0.001 }, { l: 'c) La expresión clásica', sel: ['es válida', 'no es válida'], a: 'no es válida' }];
+        p.sol = `a) v = √(2E<sub>c</sub>/m) = √(2 · ${fmtSci(p.EcJ, 3)} / 1,67·10⁻²⁷) = ${fmtSci(p.vc, 3)} m/s = ${fmt(p.vc / K.c, 2)}·c<br>b) γ = 1 + E<sub>c</sub>/(mc²) = ${fmt(p.g, 3)} → v/c = √(1 − 1/γ²) = ${fmt(p.b, 4)}<br>c) No: ${p.vc > K.c ? 'la velocidad clásica supera la de la luz, lo cual es imposible' : 'la velocidad es comparable a c y el resultado clásico difiere mucho del real'}. Hay que usar E<sub>c</sub> = (γ − 1)mc².`;
+    } else if (type === 'lhc') {
+        p.E = R1(1, 7, 0.1); p.R = R1(500, 3000, 50); p.EJ = p.E * 1e12 * K.e; p.pp = Math.sqrt(p.EJ * p.EJ - MC2 * MC2) / K.c; p.B = p.pp / (K.e * p.R);
+        p.text = `En un sincrotrón, unos protones de energía total ${fmt(p.E, 1)} TeV recorren una órbita circular de ${p.R} m de radio en el interior de los imanes. a) Calcula el momento lineal de los protones. b) ¿Qué campo magnético deben crear los imanes? (Aproximación válida: como E ≫ mc², p ≈ E/c.)`;
+        p.f = [{ l: 'a) p', u: 'kg·m/s', a: p.pp }, { l: 'b) B', u: 'T', a: p.B }];
+        p.sol = `E = ${fmt(p.E, 1)}·10¹² · 1,60·10⁻¹⁹ = ${fmtSci(p.EJ, 3)} J ≫ mc² = ${fmtSci(MC2, 3)} J<br>a) E² = (pc)² + (mc²)² → p = √(E² − (mc²)²)/c ≈ E/c = ${fmtSci(p.pp, 3)} kg·m/s<br>b) qvB = γmv²/R → p = qBR → B = p/(qR) = ${fmtSci(p.pp, 3)} / (1,60·10⁻¹⁹ · ${p.R}) = ${fmt(p.B, 2)} T`;
+    } else {
+        p.L = 26.7; p.n = R1(1.0, 1.4, 0.05) * 1e11; p.nb = R1(1000, 2800, 100); p.E = R1(3, 7, 0.1);
+        p.f0 = K.c / (p.L * 1000); p.Etot = p.n * p.nb * p.E * 1e12 * K.e;
+        p.text = `En el LHC (circunferencia ${fmt(p.L, 1)} km) los protones viajan a v ≈ c. Cada haz tiene ${p.nb} paquetes de ${fmt(p.n / 1e11, 2)}·10¹¹ protones, de ${fmt(p.E, 1)} TeV cada uno. a) ¿Cuántas vueltas da un protón en un segundo? b) ¿Qué energía total transporta el haz? (en MJ)`;
+        p.f = [{ l: 'a) Vueltas por segundo', u: 'vueltas/s', a: p.f0 }, { l: 'b) Energía del haz', u: 'MJ', a: p.Etot / 1e6 }];
+        p.sol = `a) f = v/L ≈ c/L = 3,00·10⁸ / ${fmt(p.L * 1000, 0)} = ${fmt(p.f0, 0)} vueltas por segundo<br>b) N = ${p.nb} · ${fmt(p.n / 1e11, 2)}·10¹¹ = ${fmtSci(p.n * p.nb, 3)} protones; E = N · ${fmt(p.E, 1)}·10¹² · 1,60·10⁻¹⁹ J = ${fmtSci(p.Etot, 3)} J = ${fmt(p.Etot / 1e6, 0)} MJ (la energía de un tren de 400 t a unos ${fmt(Math.sqrt(2 * p.Etot / 4e5) * 3.6, 0)} km/h)`;
+    }
+    pb = p;
+    $('pb-text').innerHTML = p.text;
+    $('pb-fields').innerHTML = p.f.map((f, i) => f.sel
+        ? `<label class="text-sm font-bold text-slate-700">${f.l}<select id="pb-f${i}" class="sel-in mt-1"><option value="">?</option>${f.sel.map(o => `<option>${o}</option>`).join('')}</select></label>`
+        : `<label class="text-sm font-bold text-slate-700">${f.l} ${f.u ? `<span class="text-slate-500">(${f.u})</span>` : ''}<input type="text" id="pb-f${i}" class="num-in mt-1" inputmode="decimal"></label>`).join('');
+    $('pb-fbs').innerHTML = ''; $('pb-sol').classList.add('hidden');
+}
+function pbCheck() {
+    const out = pb.f.map((f, i) => {
+        const el = $('pb-f' + i), L = 'abcd'[i]; let kind = 'ok', msg;
+        if (f.sel) { if (!el.value) { kind = 'warn'; msg = `✏️ ${L}) Elige una opción.`; } else if (el.value === f.a) msg = `✅ ${L}) Correcto.`; else { kind = 'bad'; msg = `❌ ${L}) Compara la velocidad clásica con c.`; } }
+        else {
+            const v = parseUserNumber(el.value), fa = Math.abs(f.a), show = fa >= 1e4 || fa < 0.01 ? fmtSci(f.a, 3) : fmt(f.a, f.tol ? 4 : 2);
+            if (isNaN(v)) { kind = 'warn'; msg = `✏️ ${L}) Escribe un número.`; }
+            else if (near(v, f.a, f.tol || 0.02)) msg = `✅ ${L}) Correcto: ${show} ${f.u}.`;
+            else if (pb.type === 'gam' && i === 0 && near(v, f.a - 1, 0.02)) { kind = 'warn'; msg = `🔍 ${L}) Eso es E<sub>c</sub>/(mc²) = γ − 1: suma 1.`; }
+            else if (pb.type === 'gam' && i === 2 && near(v, f.a / pb.g, 0.02)) { kind = 'warn'; msg = `🔍 ${L}) Has usado p = mv: en relatividad p = γmv.`; }
+            else if (f.tol && v > 1) { kind = 'bad'; msg = `❌ ${L}) v/c no puede ser mayor que 1.`; }
+            else if (f.u === 'T' && near(v, f.a * 1e3, 0.02)) { kind = 'warn'; msg = `🔍 ${L}) Revisa las potencias de 10: la energía en TeV es ·10¹² eV.`; }
+            else { kind = 'bad'; msg = `❌ ${L}) No es correcto.`; }
+        }
+        return `<div class="text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border ${kind === 'ok' ? 'bg-emerald-100 border-emerald-400 text-emerald-950' : kind === 'warn' ? 'bg-amber-100 border-amber-400 text-amber-950' : 'bg-rose-100 border-rose-300 text-rose-950'}">${msg}</div>`;
+    });
+    $('pb-fbs').innerHTML = out.join('');
+}
+function pbSol() { $('pb-sol').innerHTML = pb.sol; $('pb-sol').classList.remove('hidden'); }
+
+/* ======================================================================
+   ARRANQUE
+   ====================================================================== */
+window.redrawAll = function () {
+    if (activeTab === 'lhc') lhUpdate();
+    if (activeTab === 'cadena') chInfo();
+};
+let lastTs = null;
+function loop(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0; lastTs = ts;
+    if (activeTab === 'lhc') drawLh(dt);
+    if (activeTab === 'cadena') drawCh(dt);
+    requestAnimationFrame(loop);
+}
+window.addEventListener('load', () => {
+    $('ch-st').innerHTML = ST.map((s, i) => `<button data-v="${i}" onclick="segSel(this)">${s.k}</button>`).join('');
+    chSelBtn(); chReset(); lhUpdate(); pbNew('gam');
+    initCommon('lhc');
+    requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
