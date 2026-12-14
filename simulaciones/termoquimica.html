@@ -673,6 +673,16 @@ html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#fac
                                     <option value="co">1. Formación de monóxido de carbono (C + ½ O₂ → CO)</option>
                                     <option value="ethane">2. Hidrogenación del etino a etano (C₂H₂ + 2 H₂ → C₂H₆)</option>
                                     <option value="ch4">3. Formación de metano (C(s) + 2 H₂(g) → CH₄(g))</option>
+                                    <option value="etanol">4. Formación del etanol (2 C + 3 H₂ + ½ O₂ → C₂H₅OH)</option>
+                                    <option value="propano">5. Formación del propano (3 C + 4 H₂ → C₃H₈)</option>
+                                    <option value="etino">6. Formación del etino (2 C + H₂ → C₂H₂) · endotérmica</option>
+                                    <option value="benceno">7. Formación del benceno (6 C + 3 H₂ → C₆H₆) · endotérmica</option>
+                                    <option value="glucosa">8. Formación de la glucosa (6 C + 6 H₂ + 3 O₂ → C₆H₁₂O₆)</option>
+                                    <option value="eteno">9. Hidrogenación del eteno (C₂H₄ + H₂ → C₂H₆)</option>
+                                    <option value="vapor">10. Vaporización del agua (H₂O(l) → H₂O(g))</option>
+                                    <option value="no2">11. Oxidación del NO (2 NO + O₂ → 2 NO₂)</option>
+                                    <option value="so3">12. Formación del SO₃ (S + ³⁄₂ O₂ → SO₃)</option>
+                                    <option value="horno">13. Alto horno (Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂)</option>
                                 </select>
                             </div>
                             <div id="hess-target-eq" class="text-lg sm:text-2xl font-extrabold font-mono-num text-amber-300 pt-1">
@@ -1075,8 +1085,38 @@ html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#fac
                         inverted: false
                     }
                 ]
-            }
+            },
+            etanol: { targetText: '2 C(s, grafito) + 3 H₂(g) + ½ O₂(g) → C₂H₅OH(l)', targetSpecies: { 'C(s)': -2, 'H₂(g)': -3, 'O₂(g)': -0.5, 'C₂H₅OH(l)': 1 }, targetDH: -277.6,
+                steps: [ hs('Ecuación (1)', { 'C(s)': 1, 'O₂(g)': 1 }, { 'CO₂(g)': 1 }, -393.5), hs('Ecuación (2)', { 'H₂(g)': 1, 'O₂(g)': 0.5 }, { 'H₂O(l)': 1 }, -285.8),
+                         hs('Ecuación (3)', { 'C₂H₅OH(l)': 1, 'O₂(g)': 3 }, { 'CO₂(g)': 2, 'H₂O(l)': 3 }, -1366.8) ] },
+            propano: { targetText: '3 C(s, grafito) + 4 H₂(g) → C₃H₈(g)', targetSpecies: { 'C(s)': -3, 'H₂(g)': -4, 'C₃H₈(g)': 1 }, targetDH: -103.8,
+                steps: [ hs('Ecuación (1)', { 'C(s)': 1, 'O₂(g)': 1 }, { 'CO₂(g)': 1 }, -393.5), hs('Ecuación (2)', { 'H₂(g)': 1, 'O₂(g)': 0.5 }, { 'H₂O(l)': 1 }, -285.8),
+                         hs('Ecuación (3)', { 'C₃H₈(g)': 1, 'O₂(g)': 5 }, { 'CO₂(g)': 3, 'H₂O(l)': 4 }, -2219.9) ] },
+            etino: { targetText: '2 C(s, grafito) + H₂(g) → C₂H₂(g)', targetSpecies: { 'C(s)': -2, 'H₂(g)': -1, 'C₂H₂(g)': 1 }, targetDH: 226.8,
+                steps: [ hs('Ecuación (1)', { 'C(s)': 1, 'O₂(g)': 1 }, { 'CO₂(g)': 1 }, -393.5), hs('Ecuación (2)', { 'H₂(g)': 1, 'O₂(g)': 0.5 }, { 'H₂O(l)': 1 }, -285.8),
+                         hs('Ecuación (3)', { 'C₂H₂(g)': 1, 'O₂(g)': 2.5 }, { 'CO₂(g)': 2, 'H₂O(l)': 1 }, -1299.6) ] },
+            benceno: { targetText: '6 C(s, grafito) + 3 H₂(g) → C₆H₆(l)', targetSpecies: { 'C(s)': -6, 'H₂(g)': -3, 'C₆H₆(l)': 1 }, targetDH: 49.1,
+                steps: [ hs('Ecuación (1)', { 'C(s)': 1, 'O₂(g)': 1 }, { 'CO₂(g)': 1 }, -393.5), hs('Ecuación (2)', { 'H₂(g)': 1, 'O₂(g)': 0.5 }, { 'H₂O(l)': 1 }, -285.8),
+                         hs('Ecuación (3)', { 'C₆H₆(l)': 1, 'O₂(g)': 7.5 }, { 'CO₂(g)': 6, 'H₂O(l)': 3 }, -3267.5) ] },
+            glucosa: { targetText: '6 C(s, grafito) + 6 H₂(g) + 3 O₂(g) → C₆H₁₂O₆(s)', targetSpecies: { 'C(s)': -6, 'H₂(g)': -6, 'O₂(g)': -3, 'C₆H₁₂O₆(s)': 1 }, targetDH: -1272.8,
+                steps: [ hs('Ecuación (1)', { 'C(s)': 1, 'O₂(g)': 1 }, { 'CO₂(g)': 1 }, -393.5), hs('Ecuación (2)', { 'H₂(g)': 1, 'O₂(g)': 0.5 }, { 'H₂O(l)': 1 }, -285.8),
+                         hs('Ecuación (3)', { 'C₆H₁₂O₆(s)': 1, 'O₂(g)': 6 }, { 'CO₂(g)': 6, 'H₂O(l)': 6 }, -2803.0) ] },
+            eteno: { targetText: 'C₂H₄(g) + H₂(g) → C₂H₆(g)', targetSpecies: { 'C₂H₄(g)': -1, 'H₂(g)': -1, 'C₂H₆(g)': 1 }, targetDH: -137.0,
+                steps: [ hs('Ecuación (1)', { 'C₂H₄(g)': 1, 'O₂(g)': 3 }, { 'CO₂(g)': 2, 'H₂O(l)': 2 }, -1411.0), hs('Ecuación (2)', { 'H₂(g)': 1, 'O₂(g)': 0.5 }, { 'H₂O(l)': 1 }, -285.8),
+                         hs('Ecuación (3)', { 'C₂H₆(g)': 1, 'O₂(g)': 3.5 }, { 'CO₂(g)': 2, 'H₂O(l)': 3 }, -1559.8) ] },
+            vapor: { targetText: 'H₂O(l) → H₂O(g)', targetSpecies: { 'H₂O(l)': -1, 'H₂O(g)': 1 }, targetDH: 44.0,
+                steps: [ hs('Ecuación (1)', { 'H₂(g)': 1, 'O₂(g)': 0.5 }, { 'H₂O(l)': 1 }, -285.8), hs('Ecuación (2)', { 'H₂(g)': 1, 'O₂(g)': 0.5 }, { 'H₂O(g)': 1 }, -241.8) ] },
+            no2: { targetText: '2 NO(g) + O₂(g) → 2 NO₂(g)', targetSpecies: { 'NO(g)': -2, 'O₂(g)': -1, 'NO₂(g)': 2 }, targetDH: -114.2,
+                steps: [ hs('Ecuación (1)', { 'N₂(g)': 1, 'O₂(g)': 1 }, { 'NO(g)': 2 }, 180.6), hs('Ecuación (2)', { 'N₂(g)': 1, 'O₂(g)': 2 }, { 'NO₂(g)': 2 }, 66.4) ] },
+            so3: { targetText: 'S(s) + ³⁄₂ O₂(g) → SO₃(g)', targetSpecies: { 'S(s)': -1, 'O₂(g)': -1.5, 'SO₃(g)': 1 }, targetDH: -395.7,
+                steps: [ hs('Ecuación (1)', { 'S(s)': 1, 'O₂(g)': 1 }, { 'SO₂(g)': 1 }, -296.8), hs('Ecuación (2)', { 'SO₂(g)': 2, 'O₂(g)': 1 }, { 'SO₃(g)': 2 }, -197.8) ] },
+            horno: { targetText: 'Fe₂O₃(s) + 3 CO(g) → 2 Fe(s) + 3 CO₂(g)', targetSpecies: { 'Fe₂O₃(s)': -1, 'CO(g)': -3, 'Fe(s)': 2, 'CO₂(g)': 3 }, targetDH: -24.8,
+                steps: [ hs('Ecuación (1)', { 'Fe(s)': 2, 'O₂(g)': 1.5 }, { 'Fe₂O₃(s)': 1 }, -824.2), hs('Ecuación (2)', { 'C(s)': 1, 'O₂(g)': 0.5 }, { 'CO(g)': 1 }, -110.5),
+                         hs('Ecuación (3)', { 'C(s)': 1, 'O₂(g)': 1 }, { 'CO₂(g)': 1 }, -393.5) ] }
         };
+
+        // Ayuda para definir ecuaciones intermedias
+        function hs(id, reactants, products, dh) { return { id, reactants, products, dh, mult: 1, inverted: false }; }
 
         let currentHessSteps = [];
 
@@ -2524,7 +2564,10 @@ html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#fac
             if (Math.abs(c - 1.5) < 0.001) return '³⁄₂ ';
             if (Math.abs(c - 2.5) < 0.001) return '⁵⁄₂ ';
             if (Math.abs(c - 3.5) < 0.001) return '⁷⁄₂ ';
-            return `${c} `;
+            const sup = n => String(n).split('').map(ch => '⁰¹²³⁴⁵⁶⁷⁸⁹'[ch]).join('');
+            if (Math.abs(c * 2 - Math.round(c * 2)) < 0.001 && Math.abs(c - Math.round(c)) > 0.001) return `${sup(Math.round(c * 2))}⁄₂ `;
+            if (Math.abs(c * 4 - Math.round(c * 4)) < 0.001 && Math.abs(c - Math.round(c)) > 0.001) return `${sup(Math.round(c * 4))}⁄₄ `;
+            return `${Math.round(c * 1000) / 1000} `;
         }
 
         function formatSideEquation(speciesMap, mult) {
@@ -2573,7 +2616,7 @@ html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#fac
 
                 breakdownHTML += `
                     <div class="flex justify-between items-center">
-                        <span class="text-slate-600">${step.id} (×${step.mult}${step.inverted ? ', inv' : ''}):</span>
+                        <span class="text-slate-600">${step.id} (×${step.mult === 0.5 ? "½" : step.mult}${step.inverted ? ', inv' : ''}):</span>
                         <span class="font-bold ${effDH <= 0 ? 'text-rose-700' : 'text-sky-700'}">${formatSignedNum(effDH, 1)} kJ</span>
                     </div>
                 `;
@@ -2600,6 +2643,8 @@ html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#fac
                                     <option value="1" ${step.mult === 1 ? 'selected' : ''}>× 1</option>
                                     <option value="2" ${step.mult === 2 ? 'selected' : ''}>× 2</option>
                                     <option value="3" ${step.mult === 3 ? 'selected' : ''}>× 3</option>
+                                    <option value="4" ${step.mult === 4 ? 'selected' : ''}>× 4</option>
+                                    <option value="6" ${step.mult === 6 ? 'selected' : ''}>× 6</option>
                                 </select>
                             </div>
                         </div>
@@ -2650,7 +2695,7 @@ html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#fac
                 ? `ΔH° = ${formatSignedNum(totalDH, 1)} kJ` : 'ΔH° = ? kJ';
             if (matches) {
                 banner.className = 'rounded-xl p-3.5 border-2 border-emerald-400 bg-emerald-100 text-emerald-950 text-xs sm:text-sm font-bold animate-fade-in';
-                banner.innerHTML = `✅ ¡Reacción objetivo conseguida! Las especies intermedias (como CO₂ o H₂O) se han cancelado y ΔH° = ${formatSignedNum(totalDH, 1)} kJ.`;
+                banner.innerHTML = `✅ ¡Reacción objetivo conseguida! Las especies que no están en la reacción objetivo se han cancelado y ΔH° = ${formatSignedNum(totalDH, 1)} kJ.`;
             } else {
                 banner.className = 'rounded-xl p-3.5 border border-slate-300 bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium';
                 banner.innerHTML = '💡 Aún quedan especies intermedias sin cancelar o coeficientes por ajustar. Prueba a invertir o multiplicar las ecuaciones.';
