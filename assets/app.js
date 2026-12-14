@@ -124,7 +124,7 @@ const COURSES = [
   topics:[
    {s:'tema-1-campo-gravitatorio', d:'Ley de gravitación, campo y potencial gravitatorio, energía, satélites y leyes de Kepler, con problemas PAU.', t:'Campo gravitatorio', pl:['grav'], k:'satélites Kepler energía potencial órbitas'},
    {s:'tema-2-campo-electrico', d:'Ley de Coulomb, campo y potencial eléctrico, energía potencial y teorema de Gauss.', t:'Campo eléctrico', pl:['elec'], k:'Coulomb potencial cargas'},
-   {s:'tema-3-campo-magnetico-induccion', d:'Fuerza de Lorentz, campos creados por corrientes, inducción electromagnética, leyes de Faraday y Lenz.', t:'Campo magnético e inducción', pl:['mag','ind'], k:'Lorentz Faraday Lenz', sim:[['oersted','Experiencia de Oersted']]},
+   {s:'tema-3-campo-magnetico-induccion', d:'Fuerza de Lorentz, campos creados por corrientes, inducción electromagnética, leyes de Faraday y Lenz.', t:'Campo magnético e inducción', pl:['mag','ind'], k:'Lorentz Faraday Lenz', sim:[['oersted','Experiencia de Oersted'],['selector','Selector de velocidades y ciclotrón']]},
    {s:'tema-4-vibraciones-ondas', d:'Movimiento armónico simple, ondas mecánicas, ecuación de onda, sonido, efecto Doppler y ondas estacionarias.', t:'Vibraciones y ondas', pl:['mas','ondas'], k:'MAS ondas sonido Doppler intensidad'},
    {s:'tema-5-optica', d:'Reflexión y refracción, ley de Snell, reflexión total, espejos, lentes e instrumentos ópticos.', t:'Óptica', pl:['opt','optg'], k:'espejos lentes refracción Snell lámina'},
    {s:'tema-6-relatividad-especial', d:'Postulados de Einstein, dilatación del tiempo, contracción de la longitud y equivalencia masa-energía.', t:'Relatividad especial', pl:['rel'], k:'dilatación del tiempo contracción longitud'},
