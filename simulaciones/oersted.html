@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Laboratorio Virtual: Experiencia de Oersted</title>
+    <meta name="claude:search" content="Laboratorio virtual interactivo de la experiencia de Oersted para Física de 2º de Bachillerato. Brújula bajo un hilo con corriente, campo magnético terrestre, regla de la mano derecha, medida del campo terrestre con la tangente, campo de uno o dos conductores rectilíneos con líneas de campo, brújulas y limaduras, fuerza entre corrientes, espira y solenoide, y problemas PAU autocorregibles. Modo proyector y tema claro u oscuro.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        /* Estilo personalizado para deslizadores de alto contraste */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #cbd5e1;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            margin-top: -7px;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #1d4ed8;
+        }
+        input[type="range"]:disabled::-webkit-slider-thumb {
+            background: #94a3b8;
+            transform: none;
+        }
+        /* Contenedores de canvas responsivos */
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        /* Animación suave para alertas pedagógicas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+:root{--bg:#eef2ff;--bg2:#fdf2f8;--card:#fff;--card2:#f8fafc;--card3:#f1f5f9;--ink:#0f172a;--ink2:#334155;--mute:#475569;--mute2:#94a3b8;--line:#e2e8f0;--glow:rgba(99,102,241,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060a16;--bg2:#101a3a;--card:#0f192e;--card2:#16223d;--card3:#1c2a4a;--ink:#eaf0ff;--ink2:#cbd6ee;--mute:#a3b2d0;--mute2:#7e8fb3;--line:#28395e;--glow:rgba(129,140,248,.45);color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#060a16;--bg2:#101a3a;--card:#0f192e;--card2:#16223d;--card3:#1c2a4a;--ink:#eaf0ff;--ink2:#cbd6ee;--mute:#a3b2d0;--mute2:#7e8fb3;--line:#28395e;--glow:rgba(129,140,248,.45);color-scheme:dark;}
+body{background:radial-gradient(900px 500px at 8% -5%,rgba(99,102,241,.22),transparent 60%),radial-gradient(800px 500px at 100% 10%,rgba(236,72,153,.18),transparent 60%),radial-gradient(900px 600px at 50% 110%,rgba(14,165,233,.18),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink)}
+header.bg-slate-900{background:linear-gradient(115deg,#1e1b4b,#4338ca 30%,#be185d 65%,#ea580c);background-size:250% 250%;animation:hdr 16s ease-in-out infinite;border:0;box-shadow:0 8px 30px rgba(67,56,202,.35)}
+header h1{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+header .bg-blue-600.p-2{background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 0 22px rgba(251,146,60,.8);animation:beat 2.4s ease-in-out infinite}
+nav button[aria-selected="true"]{background:linear-gradient(135deg,#6366f1,#ec4899)!important;box-shadow:0 0 18px rgba(236,72,153,.55)}
+nav button{transition:all .2s}
+nav button:hover{transform:translateY(-1px)}
+.bg-white{background:var(--card)!important}.bg-slate-50{background:var(--card2)!important}.bg-slate-100,.bg-slate-200{background:var(--card3)!important}
+.hover\:bg-slate-300:hover,.hover\:bg-slate-200:hover{background:var(--line)!important}
+.text-slate-900,.text-slate-800{color:var(--ink)!important}.text-slate-700{color:var(--ink2)!important}.text-slate-600,.text-slate-500{color:var(--mute)!important}.text-slate-400{color:var(--mute2)!important}
+.border-slate-100,.border-slate-200,.border-slate-300{border-color:var(--line)!important}
+.canvas-wrapper{background:#f8fafc!important}
+section .rounded-2xl.shadow-sm{box-shadow:0 4px 20px rgba(15,23,42,.08);transition:box-shadow .25s,border-color .25s}
+section .rounded-2xl.shadow-sm:hover{box-shadow:0 10px 36px var(--glow);border-color:rgba(129,140,248,.7)!important}
+section:not(.hidden){animation:rise .5s ease both}
+button{transition:transform .15s,box-shadow .2s,background-color .2s}
+button:active{transform:scale(.97)}
+#btn-cal-start.bg-emerald-600{animation:ring 1.8s infinite}
+#btn-sim-reaction{background:linear-gradient(135deg,#2563eb,#7c3aed)!important;box-shadow:0 6px 20px rgba(124,58,237,.45)}
+#btn-challenge{box-shadow:0 0 16px rgba(245,158,11,.35)}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#818cf8,#f472b6)!important;opacity:.55}
+input[type=range]::-webkit-slider-thumb{background:linear-gradient(135deg,#6366f1,#ec4899)!important;box-shadow:0 0 0 4px rgba(99,102,241,.25),0 2px 8px rgba(0,0,0,.35)!important}
+#readout-temp{transition:all .3s}
+#readout-temp.hot{background:linear-gradient(135deg,#ea580c,#e11d48)!important;box-shadow:0 0 20px rgba(244,63,94,.7);animation:beat 1.2s infinite}
+#readout-temp.cold{background:linear-gradient(135deg,#0284c7,#6366f1)!important;box-shadow:0 0 20px rgba(56,189,248,.7);animation:beat 1.8s infinite}
+#info-bar{padding-top:1rem}
+.glassbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:.7rem 1rem;border-radius:1rem;background:color-mix(in srgb,var(--card) 78%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(15,23,42,.08)}
+#fact{cursor:pointer;flex:1 1 320px;min-width:0;font-size:.85rem;color:var(--ink2);transition:opacity .35s}
+#fact .tag{display:inline-block;margin-right:.5rem;padding:.1rem .6rem;border-radius:999px;font-weight:800;font-size:.75rem;color:#fff;background:linear-gradient(135deg,#f59e0b,#ec4899)}
+#xp-wrap{display:flex;align-items:center;gap:.6rem}
+#xp{min-width:190px}
+.xp-top{display:flex;justify-content:space-between;gap:.5rem;font-size:.75rem;font-weight:800;color:var(--ink)}
+.xp-track{height:8px;border-radius:99px;background:var(--card3);overflow:hidden;margin-top:.25rem}
+#xp-bar{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#facc15,#f97316);transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+#theme-btn{width:2.4rem;height:2.4rem;border-radius:.8rem;background:var(--card3);border:1px solid var(--line);font-size:1.1rem}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+@keyframes hdr{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(16,185,129,.65)}70%{box-shadow:0 0 0 14px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) [class*="text-rose-8"],:root:not([data-theme="light"]) [class*="text-rose-9"]{color:#fecdd3!important}
+:root:not([data-theme="light"]) [class*="text-rose-7"]{color:#fda4af!important}
+:root:not([data-theme="light"]) [class*="text-sky-8"],:root:not([data-theme="light"]) [class*="text-sky-9"]{color:#bae6fd!important}
+:root:not([data-theme="light"]) [class*="text-sky-7"]{color:#7dd3fc!important}
+:root:not([data-theme="light"]) [class*="text-amber-8"],:root:not([data-theme="light"]) [class*="text-amber-9"]{color:#fde68a!important}
+:root:not([data-theme="light"]) [class*="text-amber-7"]{color:#fcd34d!important}
+:root:not([data-theme="light"]) [class*="text-indigo-8"],:root:not([data-theme="light"]) [class*="text-indigo-9"]{color:#c7d2fe!important}
+:root:not([data-theme="light"]) [class*="text-indigo-7"]{color:#a5b4fc!important}
+:root:not([data-theme="light"]) [class*="text-blue-8"],:root:not([data-theme="light"]) [class*="text-blue-9"]{color:#bfdbfe!important}
+:root:not([data-theme="light"]) [class*="text-blue-7"]{color:#93c5fd!important}
+:root:not([data-theme="light"]) [class*="text-emerald-8"],:root:not([data-theme="light"]) [class*="text-emerald-9"]{color:#a7f3d0!important}
+:root:not([data-theme="light"]) [class*="text-emerald-7"]{color:#6ee7b7!important}
+:root:not([data-theme="light"]) [class*="bg-rose-50"],:root:not([data-theme="light"]) [class*="bg-rose-100"],:root:not([data-theme="light"]) [class*="bg-sky-50"],:root:not([data-theme="light"]) [class*="bg-sky-100"],:root:not([data-theme="light"]) [class*="bg-amber-50"],:root:not([data-theme="light"]) [class*="bg-amber-100"],:root:not([data-theme="light"]) [class*="bg-indigo-50"],:root:not([data-theme="light"]) [class*="bg-indigo-100"],:root:not([data-theme="light"]) [class*="bg-blue-50"],:root:not([data-theme="light"]) [class*="bg-blue-100"],:root:not([data-theme="light"]) [class*="bg-emerald-50"],:root:not([data-theme="light"]) [class*="bg-emerald-100"]{background:rgba(148,163,184,.13)!important}
+:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) input[type=text]{background:var(--card2)!important;color:var(--ink)!important}
+}
+:root[data-theme="dark"] [class*="text-rose-8"],:root[data-theme="dark"] [class*="text-rose-9"]{color:#fecdd3!important}
+:root[data-theme="dark"] [class*="text-rose-7"]{color:#fda4af!important}
+:root[data-theme="dark"] [class*="text-sky-8"],:root[data-theme="dark"] [class*="text-sky-9"]{color:#bae6fd!important}
+:root[data-theme="dark"] [class*="text-sky-7"]{color:#7dd3fc!important}
+:root[data-theme="dark"] [class*="text-amber-8"],:root[data-theme="dark"] [class*="text-amber-9"]{color:#fde68a!important}
+:root[data-theme="dark"] [class*="text-amber-7"]{color:#fcd34d!important}
+:root[data-theme="dark"] [class*="text-indigo-8"],:root[data-theme="dark"] [class*="text-indigo-9"]{color:#c7d2fe!important}
+:root[data-theme="dark"] [class*="text-indigo-7"]{color:#a5b4fc!important}
+:root[data-theme="dark"] [class*="text-blue-8"],:root[data-theme="dark"] [class*="text-blue-9"]{color:#bfdbfe!important}
+:root[data-theme="dark"] [class*="text-blue-7"]{color:#93c5fd!important}
+:root[data-theme="dark"] [class*="text-emerald-8"],:root[data-theme="dark"] [class*="text-emerald-9"]{color:#a7f3d0!important}
+:root[data-theme="dark"] [class*="text-emerald-7"]{color:#6ee7b7!important}
+:root[data-theme="dark"] [class*="bg-rose-50"],:root[data-theme="dark"] [class*="bg-rose-100"],:root[data-theme="dark"] [class*="bg-sky-50"],:root[data-theme="dark"] [class*="bg-sky-100"],:root[data-theme="dark"] [class*="bg-amber-50"],:root[data-theme="dark"] [class*="bg-amber-100"],:root[data-theme="dark"] [class*="bg-indigo-50"],:root[data-theme="dark"] [class*="bg-indigo-100"],:root[data-theme="dark"] [class*="bg-blue-50"],:root[data-theme="dark"] [class*="bg-blue-100"],:root[data-theme="dark"] [class*="bg-emerald-50"],:root[data-theme="dark"] [class*="bg-emerald-100"]{background:rgba(148,163,184,.13)!important}
+:root[data-theme="dark"] select,:root[data-theme="dark"] input[type=text]{background:var(--card2)!important;color:var(--ink)!important}
+/* ---- Modo proyector ---- */
+html.projector{font-size:19px}
+html.projector #info-bar,html.projector .hide-proj{display:none!important}
+html.projector .canvas-wrapper.h-\[340px\]{height:440px!important}
+html.projector #canvas-enthalpy{min-height:0}
+html.projector .canvas-wrapper.h-\[380px\]{height:500px!important}
+.top-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border-radius:.7rem;font-size:.8rem;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);text-decoration:none;white-space:nowrap}
+.top-btn:hover{background:rgba(255,255,255,.25)}
+html.projector #btn-projector{background:#facc15;color:#1e1b4b;border-color:#facc15}
+.warn-box{background:#fef3c7;border:2px solid #f59e0b;color:#78350f}
+:root[data-theme="dark"] .warn-box{background:rgba(245,158,11,.15);color:#fde68a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn-box{background:rgba(245,158,11,.15);color:#fde68a}}
+.reto-box{border:2px dashed #f59e0b;border-radius:.9rem;padding:.75rem;background:rgba(245,158,11,.08)}
+    
+header .bg-blue-600.p-2{background:linear-gradient(135deg,#ef4444,#3b82f6)!important;box-shadow:0 0 22px rgba(239,68,68,.7)}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:.9rem;padding:.55rem .75rem}
+.stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--ink)}
+.stat span{font-size:.72rem;font-weight:800;color:var(--mute)}
+.sel-in{width:100%;border-radius:.75rem;border:2px solid var(--line);background:var(--card2);padding:.55rem .8rem;font-size:.9rem;font-weight:600;color:var(--ink)}
+.num-in{width:100%;border-radius:.75rem;border:2px solid #fbbf24;background:#fff;padding:.5rem .7rem;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.9rem;color:#0f172a}
+.btn-p{background:#2563eb;color:#fff;font-weight:800;padding:.55rem 1rem;border-radius:.75rem;font-size:.85rem}
+.btn-p:hover{background:#1d4ed8}
+.btn-s{background:var(--card3);color:var(--ink);font-weight:800;padding:.55rem .9rem;border-radius:.75rem;font-size:.85rem}
+.btn-s:hover{background:var(--line)}
+.btn-add{background:#7c3aed;color:#fff;font-weight:800;padding:.55rem .8rem;border-radius:.75rem;font-size:.85rem}
+.btn-add:hover{background:#6d28d9}
+.ctl{display:block}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.25rem}
+.ctl label{font-size:.78rem;font-weight:800;color:var(--ink2)}
+.ctl b{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--ink);white-space:nowrap}
+.ctl input[type=range]{width:100%}
+.ctl .scale{display:flex;justify-content:space-between;font-size:.65rem;color:var(--mute2);margin-top:.1rem}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.3rem;background:var(--card3);border-radius:.8rem;padding:.25rem}
+.seg button{padding:.45rem .4rem;border-radius:.6rem;font-size:.78rem;font-weight:800;color:var(--ink2)}
+.seg button.sel{background:#fff;color:#1e3a8a;box-shadow:0 1px 4px rgba(15,23,42,.15)}
+:root[data-theme="dark"] .seg button.sel{background:#2a3a63;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.sel{background:#2a3a63;color:#fff}}
+.switch-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.7rem;border-radius:.9rem;font-weight:800;font-size:.95rem;color:#fff;background:#475569;transition:all .2s}
+.switch-btn.on{background:linear-gradient(135deg,#16a34a,#059669);box-shadow:0 0 18px rgba(22,163,74,.45)}
+.switch-btn .led{width:12px;height:12px;border-radius:50%;background:#94a3b8}
+.switch-btn.on .led{background:#bbf7d0;box-shadow:0 0 10px #4ade80}
+.rig{border-radius:.9rem;overflow:hidden;border:1px solid #28395e;background:#0b1020}
+.chk{display:flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;color:var(--ink2);cursor:pointer}
+table.data{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:.8rem}
+table.data th{font-family:Inter,sans-serif;font-size:.68rem;color:var(--mute);text-align:right;padding:.35rem .45rem;border-bottom:2px solid var(--line);text-transform:uppercase}
+table.data td{text-align:right;padding:.35rem .45rem;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.pbtn{padding:.5rem .7rem;border-radius:.75rem;font-weight:800;font-size:.8rem;border:2px solid var(--line);background:var(--card2);color:var(--ink)}
+.pbtn.sel{border-color:#6366f1;background:#eef2ff;color:#312e81}
+canvas.drag{cursor:grab;touch-action:none}
+    </style>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2\.5{height:.625rem}.h-7{height:1.75rem}.h-\[200px\]{height:200px}.h-\[230px\]{height:230px}.h-\[240px\]{height:240px}.h-\[400px\]{height:400px}.h-\[430px\]{height:430px}.h-\[440px\]{height:440px}.min-h-screen{min-height:100vh}.w-2\.5{width:.625rem}.w-40{width:10rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.flex-none{flex:none}.resize{resize:both}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pl-5{padding-left:1.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-slate-700\/60:hover{background-color:rgba(51,65,85,.6)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:h-\[440px\]{height:440px}.sm\:h-\[470px\]{height:470px}.sm\:h-\[480px\]{height:480px}.sm\:w-\[200px\]{width:200px}.sm\:flex-row{flex-direction:row}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:w-auto{width:auto}.lg\:flex-initial{flex:0 1 auto}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<header class="bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 p-2 rounded-xl flex items-center justify-center">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 4.5l2.2 7.5h-4.4z" fill="currentColor"/><path d="M12 19.5l-2.2-7.5h4.4z"/></svg>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Laboratorio Virtual: Experiencia de Oersted</h1>
+                <p class="text-xs sm:text-sm text-slate-300">Campo magnético creado por corrientes · Oersted (1820), Biot-Savart y Ampère</p>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <a href="./" class="top-btn">← Simulaciones</a>
+                    <button id="btn-projector" class="top-btn" onclick="toggleProjector()">📽️ Modo proyector</button>
+                    <button class="top-btn" onclick="toggleTheme()" aria-label="Cambiar entre tema claro y oscuro">🌓 Tema</button>
+                </div>
+            </div>
+        </div>
+        <nav class="flex flex-wrap sm:flex-nowrap bg-slate-800 p-1.5 rounded-xl border border-slate-700 w-full lg:w-auto gap-1" role="tablist">
+            <button data-tab="oersted" role="tab" onclick="switchTab('oersted')">1. Experiencia</button>
+            <button data-tab="medida" role="tab" onclick="switchTab('medida')">2. Medir B<sub>T</sub></button>
+            <button data-tab="hilos" role="tab" onclick="switchTab('hilos')">3. Hilos rectos</button>
+            <button data-tab="espira" role="tab" onclick="switchTab('espira')">4. Espira y solenoide</button>
+            <button data-tab="problemas" role="tab" onclick="switchTab('problemas')">5. Problemas</button>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+
+<!-- ===================================================================== -->
+<!-- VISTA 1: LA EXPERIENCIA DE OERSTED                                    -->
+<!-- ===================================================================== -->
+<section id="view-oersted" class="space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+            <button id="oe-sw" class="switch-btn" onclick="oeToggle()"><span class="led"></span><span id="oe-sw-t">Cerrar el circuito</span></button>
+            <div class="ctl"><div class="top"><label for="oe-i">Intensidad (sentido + = hacia el norte)</label><b id="oe-i-v"></b></div>
+                <input type="range" id="oe-i" min="-10" max="10" step="0.1" value="4" oninput="oeUpdate()">
+                <div class="scale"><span>−10 A (hacia el sur)</span><span>0</span><span>+10 A</span></div></div>
+            <div class="ctl"><div class="top"><label for="oe-h">Distancia hilo–aguja</label><b id="oe-h-v"></b></div>
+                <input type="range" id="oe-h" min="0.5" max="6" step="0.1" value="2" oninput="oeUpdate()"></div>
+            <div>
+                <p class="text-xs font-extrabold text-slate-700 mb-1">Posición del hilo</p>
+                <div class="seg" id="oe-pos"><button data-v="sobre" class="sel" onclick="segSel(this)">Encima de la brújula</button><button data-v="bajo" onclick="segSel(this)">Debajo</button></div>
+            </div>
+            <div class="ctl"><div class="top"><label for="oe-a">Orientación del hilo</label><b id="oe-a-v"></b></div>
+                <input type="range" id="oe-a" min="0" max="90" step="1" value="0" oninput="oeUpdate()">
+                <div class="scale"><span>N–S (paralelo a la aguja)</span><span>E–O</span></div></div>
+            <div class="ctl"><div class="top"><label for="oe-bt">Campo terrestre (componente horizontal)</label><b id="oe-bt-v"></b></div>
+                <input type="range" id="oe-bt" min="0" max="50" step="1" value="25" oninput="oeUpdate()">
+                <div class="scale"><span>0 (sin Tierra)</span><span>50 µT</span></div></div>
+            <label class="chk"><input type="checkbox" id="oe-e" onchange="oeUpdate()"> Mostrar electrones (sentido real del movimiento)</label>
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sm text-slate-800 leading-relaxed">
+                <strong class="block mb-1">Campo de un hilo rectilíneo</strong>
+                <span class="font-mono-num">B = μ₀·I / (2π·d)</span> · μ₀ = 4π·10⁻⁷ T·m/A<br>
+                La aguja se orienta según B<sub>T</sub> + B<sub>hilo</sub>: <span class="font-mono-num">tg θ = B<sub>hilo</sub>/B<sub>T</sub></span>
+            </div>
+        </div>
+        <div class="lg:col-span-8 space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="rig"><div class="canvas-wrapper h-[430px] sm:h-[470px] overflow-hidden" style="background:#0b1020!important"><canvas id="cv-oe"></canvas></div></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-3" id="oe-stats"></div>
+                <div id="oe-msg" class="mt-3 text-sm text-slate-800 rounded-xl p-3 border leading-relaxed"></div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong class="text-slate-900">Prueba esto</strong>
+                <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                    <li>Cierra el circuito con el hilo encima: ¿hacia dónde gira el polo norte? Invierte la corriente.</li>
+                    <li>Pasa el hilo por debajo de la brújula sin cambiar la corriente: ¿qué ocurre?</li>
+                    <li>Gira el hilo hasta la dirección E–O: ¿por qué la aguja ya no se desvía (o da media vuelta)?</li>
+                    <li>Pon B<sub>T</sub> = 0: la aguja se coloca perpendicular al hilo, sea cual sea la intensidad.</li>
+                    <li>Duplica la intensidad: ¿se duplica el ángulo? ¿Y la tangente del ángulo?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 2: MEDIR EL CAMPO TERRESTRE                                     -->
+<!-- ===================================================================== -->
+<section id="view-medida" class="hidden space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+            <h2 class="text-lg font-extrabold text-slate-900">Mide B<sub>T</sub> con una brújula de tangentes</h2>
+            <p class="text-sm text-slate-700">En el laboratorio el campo terrestre es <strong>desconocido</strong>: aquí lo hemos escondido (cambia en cada sesión). El hilo está encima de la brújula, en dirección N–S, a <strong id="md-h-t"></strong>.</p>
+            <ol class="text-sm text-slate-700 list-decimal pl-5 space-y-1">
+                <li>Elige una intensidad y pulsa «Anotar medida» (se lee el ángulo con ±0,5°).</li>
+                <li>Repite con 5 o 6 intensidades distintas.</li>
+                <li>Como tg θ = (μ₀/(2π·d·B<sub>T</sub>))·I, la gráfica tg θ–I es una recta: de su pendiente sale B<sub>T</sub>.</li>
+            </ol>
+            <div class="ctl"><div class="top"><label for="md-i">Intensidad</label><b id="md-i-v"></b></div>
+                <input type="range" id="md-i" min="0" max="10" step="0.1" value="2" oninput="mdUpdate()"></div>
+            <p id="md-read" class="text-sm font-mono-num font-bold text-slate-800"></p>
+            <div class="flex flex-wrap gap-2">
+                <button class="btn-add" onclick="mdAdd()">📋 Anotar medida</button>
+                <button class="btn-s" onclick="mdAuto()">⚡ Serie automática</button>
+                <button class="btn-s" onclick="mdClear()">Borrar</button>
+            </div>
+            <div class="overflow-x-auto"><table class="data"><thead><tr><th>I (A)</th><th>θ (°)</th><th>tg θ</th><th></th></tr></thead><tbody id="md-table"></tbody></table></div>
+            <p id="md-empty" class="text-xs text-slate-500">Todavía no hay medidas.</p>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="canvas-wrapper h-[200px] sm:w-[200px] flex-none rounded-xl overflow-hidden" style="background:#0b1020!important"><canvas id="cv-md-c"></canvas></div>
+                    <div class="flex-1">
+                        <h3 class="text-base font-extrabold text-slate-900">Gráfica tg θ frente a I</h3>
+                        <div class="canvas-wrapper h-[240px] rounded-xl overflow-hidden border border-slate-200 mt-2"><canvas id="cv-md"></canvas></div>
+                    </div>
+                </div>
+                <div id="md-fit" class="mt-3 text-sm font-mono-num bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed text-slate-800"></div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+                <h3 class="text-base font-extrabold text-slate-900">🎯 Reto: calcula B<sub>T</sub></h3>
+                <p class="text-sm text-slate-700">Con la pendiente de tu recta y la distancia d, calcula la componente horizontal del campo magnético terrestre.</p>
+                <div class="flex flex-wrap items-end gap-2">
+                    <label class="text-xs font-bold text-slate-700">B<sub>T</sub> (µT)<input type="text" id="md-ans" class="num-in mt-1 w-40" inputmode="decimal"></label>
+                    <button class="btn-p" onclick="mdCheck()">Comprobar</button>
+                    <button class="btn-s" onclick="mdReveal()">Ver solución</button>
+                    <button class="btn-s" onclick="mdNewEarth()">🎲 Otro lugar</button>
+                </div>
+                <div id="md-fb" class="hidden"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 3: HILOS RECTILÍNEOS                                            -->
+<!-- ===================================================================== -->
+<section id="view-hilos" class="hidden space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+            <p class="text-xs text-slate-600">Los hilos son perpendiculares a la pantalla: <strong>⊙</strong> la corriente sale hacia ti, <strong>⊗</strong> entra. Arrastra los hilos y la sonda.</p>
+            <div>
+                <p class="text-xs font-extrabold text-slate-700 mb-1">Número de hilos</p>
+                <div class="seg" id="hi-n"><button data-v="1" onclick="segSel(this)">Uno</button><button data-v="2" class="sel" onclick="segSel(this)">Dos paralelos</button></div>
+            </div>
+            <div class="ctl"><div class="top"><label for="hi-i1">Hilo 1 (+ sale ⊙, − entra ⊗)</label><b id="hi-i1-v"></b></div>
+                <input type="range" id="hi-i1" min="-10" max="10" step="0.5" value="6" oninput="hiDraw()"></div>
+            <div class="ctl" id="hi-c2"><div class="top"><label for="hi-i2">Hilo 2</label><b id="hi-i2-v"></b></div>
+                <input type="range" id="hi-i2" min="-10" max="10" step="0.5" value="6" oninput="hiDraw()"></div>
+            <div class="grid grid-cols-1 gap-1.5">
+                <label class="chk"><input type="checkbox" id="hi-l" checked onchange="hiDraw()"> Líneas de campo</label>
+                <label class="chk"><input type="checkbox" id="hi-c" onchange="hiDraw()"> Brújulas</label>
+                <label class="chk"><input type="checkbox" id="hi-f" onchange="hiDraw()"> Limaduras de hierro</label>
+                <label class="chk"><input type="checkbox" id="hi-fz" checked onchange="hiDraw()"> Fuerza entre los hilos</label>
+            </div>
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sm text-slate-800 leading-relaxed">
+                <strong class="block mb-1">Ley de Biot-Savart y fuerza entre corrientes</strong>
+                <span class="font-mono-num">B = μ₀I/(2πr)</span>, tangente a circunferencias centradas en el hilo (regla de la mano derecha).<br>
+                <span class="font-mono-num">F/L = μ₀I₁I₂/(2πd)</span>: corrientes en el mismo sentido se atraen; en sentido contrario se repelen.
+            </div>
+        </div>
+        <div class="lg:col-span-8 space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="canvas-wrapper h-[440px] sm:h-[480px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-hi" class="drag"></canvas></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-3" id="hi-stats"></div>
+                <div id="hi-msg" class="mt-3 text-sm text-slate-800 rounded-xl p-3 border leading-relaxed"></div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong class="text-slate-900">Prueba esto</strong>
+                <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                    <li>Con un hilo, aleja la sonda al doble de distancia: ¿qué le pasa a B?</li>
+                    <li>Con dos corrientes iguales y del mismo sentido, busca el punto donde B = 0. ¿Y si son de sentido contrario?</li>
+                    <li>Haz I₂ = 2·I₁ (mismo sentido): ¿el punto de campo nulo queda más cerca de qué hilo?</li>
+                    <li>Observa las líneas entre los hilos y fuera de ellos: ¿dónde están más juntas?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 4: ESPIRA Y SOLENOIDE                                           -->
+<!-- ===================================================================== -->
+<section id="view-espira" class="hidden space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+            <div class="seg" id="es-t"><button data-v="espira" class="sel" onclick="segSel(this)">Espira</button><button data-v="sol" onclick="segSel(this)">Solenoide</button></div>
+            <p class="text-xs text-slate-600">Vemos un <strong>corte</strong> por un plano que contiene el eje: cada vuelta del hilo atraviesa el plano dos veces, una saliendo (⊙) y otra entrando (⊗).</p>
+            <div class="ctl"><div class="top"><label for="es-i">Intensidad</label><b id="es-i-v"></b></div>
+                <input type="range" id="es-i" min="0.5" max="10" step="0.1" value="3" oninput="esDraw()"></div>
+            <div>
+                <p class="text-xs font-extrabold text-slate-700 mb-1">Sentido de la corriente (vista desde la derecha)</p>
+                <div class="seg" id="es-d"><button data-v="1" class="sel" onclick="segSel(this)">Antihorario ↺</button><button data-v="-1" onclick="segSel(this)">Horario ↻</button></div>
+            </div>
+            <div class="ctl"><div class="top"><label for="es-r">Radio</label><b id="es-r-v"></b></div>
+                <input type="range" id="es-r" min="1" max="8" step="0.1" value="4" oninput="esDraw()"></div>
+            <div class="ctl es-sol"><div class="top"><label for="es-n">Número de espiras N</label><b id="es-n-v"></b></div>
+                <input type="range" id="es-n" min="10" max="1000" step="10" value="200" oninput="esDraw()"></div>
+            <div class="ctl es-sol"><div class="top"><label for="es-l">Longitud L</label><b id="es-l-v"></b></div>
+                <input type="range" id="es-l" min="6" max="30" step="0.5" value="20" oninput="esDraw()"></div>
+            <div class="grid grid-cols-1 gap-1.5">
+                <label class="chk"><input type="checkbox" id="es-lf" checked onchange="esDraw()"> Líneas de campo</label>
+                <label class="chk"><input type="checkbox" id="es-c" onchange="esDraw()"> Brújulas</label>
+                <label class="chk"><input type="checkbox" id="es-f" onchange="esDraw()"> Limaduras de hierro</label>
+            </div>
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sm text-slate-800 leading-relaxed" id="es-form"></div>
+        </div>
+        <div class="lg:col-span-8 space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <div class="canvas-wrapper h-[400px] sm:h-[440px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-es"></canvas></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-3" id="es-stats"></div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                <h3 class="text-base font-extrabold text-slate-900">Campo a lo largo del eje</h3>
+                <p class="text-[11px] text-slate-500 mb-2" id="es-gcap"></p>
+                <div class="canvas-wrapper h-[230px] rounded-xl overflow-hidden border border-slate-200"><canvas id="cv-es-g"></canvas></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- VISTA 5: PROBLEMAS                                                    -->
+<!-- ===================================================================== -->
+<section id="view-problemas" class="hidden space-y-5">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Problemas tipo PAU con datos nuevos cada vez</h2>
+            <div class="flex flex-wrap gap-2" id="pb-types"></div>
+        </div>
+        <div id="pb-text" class="text-base sm:text-lg text-slate-800 leading-relaxed bg-sky-50 border-2 border-sky-200 rounded-xl p-4"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="pb-fields"></div>
+        <div class="flex flex-wrap gap-2"><button class="btn-p" onclick="pbCheck()">Comprobar</button><button class="btn-s" onclick="pbSol()">Ver resolución</button><button class="btn-s" onclick="pbNew(pb.type)">🎲 Otros datos</button></div>
+        <div id="pb-fbs" class="space-y-1"></div>
+        <div id="pb-sol" class="hidden text-sm font-mono-num bg-slate-50 border border-slate-200 rounded-xl p-4 leading-relaxed text-slate-800"></div>
+        <p class="text-xs text-slate-500">μ₀ = 4π·10⁻⁷ T·m/A. Puedes escribir 2,5e-5 o 2,5·10^-5. Tolerancia ±2 %.</p>
+    </div>
+</section>
+</main>
+
+<div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-semibold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span id="toast-text"></span>
+</div>
+
+<script>
+/* ======================================================================
+   BASE COMÚN DE LAS SIMULACIONES (La Pizarra de Alfonso)
+   Utilidades numéricas, retroalimentación, pestañas, canvas, tema y modo proyector.
+   ====================================================================== */
+const $ = id => document.getElementById(id);
+
+// --- Números en formato español ---
+function fmt(n, d = 2) {
+    if (!isFinite(n)) return '—';
+    const s = (Math.abs(n) < 0.5 * Math.pow(10, -d) ? 0 : n);
+    return (s < 0 ? '−' : '') + Math.abs(s).toFixed(d).replace('.', ',');
+}
+function fmtSigned(n, d = 2) {
+    if (Math.abs(n) < 0.5 * Math.pow(10, -d)) return fmt(0, d);
+    return (n > 0 ? '+' : '−') + Math.abs(n).toFixed(d).replace('.', ',');
+}
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+// Notación científica: 1,23·10⁻³ (sig = cifras significativas)
+function fmtSci(n, sig = 3) {
+    if (!isFinite(n)) return '—';
+    if (n === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(n)));
+    if (e >= -2 && e <= 3) return fmt(n, Math.max(0, sig - 1 - e));
+    let m = n / Math.pow(10, e);
+    let mm = Number(m.toFixed(sig - 1)), ee = e;
+    if (Math.abs(mm) >= 10) { mm /= 10; ee += 1; }
+    return fmt(mm, sig - 1) + '·10' + String(ee).split('').map(c => SUP[c]).join('');
+}
+// Acepta coma o punto, signo −, y notación 1,2e-3 · 1,2·10^-3 · 1,2x10^-3 · 1,2·10-3
+function parseUserNumber(str) {
+    let r = String(str).trim().replace(/\s/g, '').replace(/[−–]/g, '-').replace(/,/g, '.');
+    r = r.replace(/[·x×*]10\^?([+-]?\d+)$/i, 'e$1');
+    if (r === '' || !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(r)) return NaN;
+    return parseFloat(r);
+}
+const near = (a, b, rel = 0.02, abs = 0) => Math.abs(a - b) <= Math.max(abs, Math.abs(b) * rel);
+
+// --- Retroalimentación ---
+function setFeedback(el, kind, text) {
+    const cls = {
+        ok: 'bg-emerald-100 border-emerald-400 text-emerald-950',
+        warn: 'bg-amber-100 border-amber-400 text-amber-950',
+        bad: 'bg-rose-100 border-rose-300 text-rose-950',
+        info: 'bg-slate-100 border-slate-300 text-slate-800'
+    }[kind];
+    el.className = 'mt-2 text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border animate-fade-in ' + cls;
+    el.textContent = text;
+    el.classList.remove('hidden');
+}
+function showToast(msg) {
+    const t = $('toast-notification');
+    $('toast-text').textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+}
+
+// --- Pestañas genéricas: botones [data-tab] y secciones id="view-<tab>" ---
+let activeTab = null;
+function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('[data-tab]').forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.className = 'flex-1 lg:flex-initial px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ' +
+            (on ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:text-white hover:bg-slate-700/60');
+    });
+    document.querySelectorAll('section[id^="view-"]').forEach(s => s.classList.toggle('hidden', s.id !== 'view-' + tab));
+    try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+    requestAnimationFrame(() => window.redrawAll && window.redrawAll());
+}
+
+// --- Canvas ---
+function fitCanvas(id) {
+    const c = $(id);
+    if (!c) return null;
+    const r = c.parentElement.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return null;
+    const dpr = window.devicePixelRatio || 1;
+    const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { c, ctx, w: r.width, h: r.height };
+}
+function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    if (fill) ctx.fill(); if (stroke) ctx.stroke();
+}
+function drawArrow(ctx, x1, y1, x2, y2, head = 7) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(a - Math.PI / 6), y2 - head * Math.sin(a - Math.PI / 6));
+    ctx.lineTo(x2 - head * Math.cos(a + Math.PI / 6), y2 - head * Math.sin(a + Math.PI / 6));
+    ctx.closePath(); ctx.fill();
+}
+function drawPill(ctx, text, cx, cy, bg, fg) {
+    ctx.save();
+    ctx.font = 'bold 11.5px JetBrains Mono';
+    const w = ctx.measureText(text).width + 16;
+    ctx.fillStyle = bg; ctx.strokeStyle = fg; ctx.lineWidth = 1.2;
+    roundRect(ctx, cx - w / 2, cy - 11, w, 22, 6, true, true);
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy + 1);
+    ctx.restore();
+}
+// Ejes con cuadrícula. o = {pad, xMin,xMax,yMin,yMax, xTicks, yTicks, xLabel, yLabel, xFmt, yFmt}
+function drawAxes(ctx, w, h, o) {
+    const p = o.pad, pw = w - p.l - p.r, ph = h - p.t - p.b;
+    const X = v => p.l + (v - o.xMin) / (o.xMax - o.xMin) * pw;
+    const Y = v => p.t + ph - (v - o.yMin) / (o.yMax - o.yMin) * ph;
+    ctx.save();
+    ctx.font = '500 11px JetBrains Mono';
+    ctx.fillStyle = '#475569';
+    ctx.lineWidth = 1;
+    (o.yTicks || []).forEach(v => {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(p.l, Y(v)); ctx.lineTo(p.l + pw, Y(v)); ctx.stroke();
+        ctx.textAlign = 'right'; ctx.fillText((o.yFmt || fmt)(v), p.l - 7, Y(v) + 4);
+    });
+    (o.xTicks || []).forEach(v => {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(X(v), p.t); ctx.lineTo(X(v), p.t + ph); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.fillText((o.xFmt || fmt)(v), X(v), p.t + ph + 17);
+    });
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, p.t + ph); ctx.lineTo(p.l + pw, p.t + ph); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+    if (o.xLabel) ctx.fillText(o.xLabel, p.l + pw / 2, h - 6);
+    if (o.yLabel) { ctx.translate(14, p.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(o.yLabel, 0, 0); }
+    ctx.restore();
+    return { X, Y, pw, ph };
+}
+function niceTicks(min, max, n = 6) {
+    const span = max - min || 1;
+    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+    const out = [];
+    for (let v = Math.ceil(min / step) * step; v <= max + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+    return out;
+}
+
+// --- Modo proyector: interfaz y textos de canvas más grandes ---
+(function () {
+    const D = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+    window.__canvasFontScale = 1;
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', {
+        configurable: true,
+        get() { return D.get.call(this); },
+        set(v) {
+            const k = window.__canvasFontScale;
+            D.set.call(this, k === 1 ? v : String(v).replace(/(\d+(?:\.\d+)?)px/, (m, n) => (n * k).toFixed(1) + 'px'));
+        }
+    });
+})();
+function applyProjector(on) {
+    document.documentElement.classList.toggle('projector', on);
+    window.__canvasFontScale = on ? 1.3 : 1;
+    const b = $('btn-projector');
+    if (b) b.textContent = on ? '📽️ Salir del modo proyector' : '📽️ Modo proyector';
+    try { localStorage.setItem('sim-projector', on ? '1' : '0'); } catch (e) {}
+    requestAnimationFrame(() => window.redrawAll && window.redrawAll());
+}
+function toggleProjector() { applyProjector(!document.documentElement.classList.contains('projector')); }
+function toggleTheme() {
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+}
+window.addEventListener('resize', () => window.redrawAll && window.redrawAll());
+function initCommon(defaultTab) {
+    try { if (localStorage.getItem('sim-projector') === '1') applyProjector(true); } catch (e) {}
+    const h = (location.hash || '').slice(1);
+    switchTab(document.querySelector(`[data-tab="${h}"]`) ? h : defaultTab);
+}
+
+
+const MU0 = 4 * Math.PI * 1e-7, DEG = Math.PI / 180;
+const fmtB = T => { const a = Math.abs(T); return a >= 1e-3 ? fmt(T * 1e3, a >= 1e-2 ? 1 : 2) + ' mT' : fmt(T * 1e6, a >= 1e-4 ? 0 : a >= 1e-5 ? 1 : 2) + ' µT'; };
+function segSel(btn) {
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b === btn));
+    const id = btn.parentElement.id;
+    if (id.startsWith('oe')) oeUpdate(); else if (id.startsWith('hi')) hiDraw(); else if (id.startsWith('es')) esDraw();
+}
+const segVal = id => $(id).querySelector('.sel').dataset.v;
+
+/* ======================================================================
+   DIBUJO COMÚN: BRÚJULA
+   ====================================================================== */
+function drawCompass(ctx, cx, cy, R, phi, opts = {}) {
+    ctx.save();
+    // caja
+    const g = ctx.createRadialGradient(cx, cy - R * 0.3, R * 0.1, cx, cy, R * 1.08);
+    g.addColorStop(0, '#fdfdf9'); g.addColorStop(1, '#e7e2d3');
+    ctx.fillStyle = '#5b4636'; ctx.beginPath(); ctx.arc(cx, cy, R * 1.08, 0, 7); ctx.fill();
+    ctx.globalAlpha = opts.faceAlpha ?? 1;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+    ctx.globalAlpha = 1;
+    // graduación
+    ctx.strokeStyle = '#6b6352'; ctx.fillStyle = '#3f3a2e';
+    for (let a = 0; a < 360; a += 5) {
+        const r1 = R * (a % 30 === 0 ? 0.84 : a % 10 === 0 ? 0.89 : 0.92), t = a * DEG;
+        ctx.lineWidth = a % 30 === 0 ? 1.6 : 0.8;
+        ctx.beginPath(); ctx.moveTo(cx + Math.sin(t) * r1, cy - Math.cos(t) * r1); ctx.lineTo(cx + Math.sin(t) * R * 0.97, cy - Math.cos(t) * R * 0.97); ctx.stroke();
+    }
+    if (R > 60) {
+        ctx.font = `bold ${Math.round(R * 0.13)}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        [['N', 0, '#b91c1c'], ['E', 90, '#3f3a2e'], ['S', 180, '#3f3a2e'], ['O', 270, '#3f3a2e']].forEach(([t, a, c]) => {
+            ctx.fillStyle = c; ctx.fillText(t, cx + Math.sin(a * DEG) * R * 0.72, cy - Math.cos(a * DEG) * R * 0.72); });
+        ctx.font = `600 ${Math.round(R * 0.07)}px JetBrains Mono`; ctx.fillStyle = '#6b6352';
+        [30, 60, 120, 150, 210, 240, 300, 330].forEach(a => ctx.fillText(String(a), cx + Math.sin(a * DEG) * R * 0.74, cy - Math.cos(a * DEG) * R * 0.74));
+    }
+    // aguja
+    ctx.translate(cx, cy); ctx.rotate(phi);
+    const L = R * 0.8, Wd = R * 0.1;
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(0, -L); ctx.lineTo(Wd, 0); ctx.lineTo(-Wd, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e5e7eb'; ctx.beginPath(); ctx.moveTo(0, L); ctx.lineTo(Wd, 0); ctx.lineTo(-Wd, 0); ctx.closePath(); ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(0, -L); ctx.lineTo(Wd, 0); ctx.lineTo(0, L); ctx.lineTo(-Wd, 0); ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = '#78716c'; ctx.beginPath(); ctx.arc(0, 0, Wd * 0.6, 0, 7); ctx.fill();
+    ctx.restore();
+    // cristal
+    ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.ellipse(cx - R * 0.3, cy - R * 0.42, R * 0.45, R * 0.18, -0.6, 0, 7); ctx.fill(); ctx.restore();
+}
+
+/* ======================================================================
+   VISTA 1: EXPERIENCIA DE OERSTED
+   ====================================================================== */
+const OE = { phi: 0, w: 0, on: false, s: 0 };
+function oeToggle() { OE.on = !OE.on; oeUpdate(); }
+function oeP(over = {}) {
+    const I = over.I ?? +$('oe-i').value, h = (over.h ?? +$('oe-h').value) / 100, BT = (over.BT ?? +$('oe-bt').value) * 1e-6;
+    const a = (over.a ?? +$('oe-a').value) * DEG, above = (over.pos ?? segVal('oe-pos')) === 'sobre', on = over.on ?? OE.on;
+    const Bw = on ? MU0 * Math.abs(I) / (2 * Math.PI * h) : 0;
+    const s = Math.sign(I) || 1, ux = Math.sin(a) * s, uy = Math.cos(a) * s, z = above ? -1 : 1;
+    // B = û × r̂ con r̂ del hilo a la aguja (−ẑ si el hilo está encima): (ux,uy,0)×(0,0,z) = (uy·z, −ux·z, 0)  [x = este, y = norte]
+    const bx = Bw * uy * z, by = -Bw * ux * z;
+    const Bx = bx, By = BT + by, Btot = Math.hypot(Bx, By);
+    const psi = Btot > 1e-12 ? Math.atan2(Bx, By) : OE.phi;
+    return { I, h, BT, a, above, on, Bw, bx, by, Bx, By, Btot, psi };
+}
+function oeUpdate() {
+    const p = oeP();
+    $('oe-i-v').textContent = `${fmtSigned(p.I, 1)} A`;
+    $('oe-h-v').textContent = `${fmt(p.h * 100, 1)} cm`;
+    $('oe-a-v').textContent = p.a < 0.5 * DEG ? 'N–S (0°)' : p.a > 89.5 * DEG ? 'E–O (90°)' : `${fmt(p.a / DEG, 0)}° desde N–S`;
+    $('oe-bt-v').textContent = `${fmt(p.BT * 1e6, 0)} µT`;
+    $('oe-sw').classList.toggle('on', p.on); $('oe-sw-t').textContent = p.on ? 'Circuito cerrado · abrir' : 'Cerrar el circuito';
+    let th = p.psi / DEG; if (th > 180) th -= 360;
+    const side = Math.abs(th) < 0.05 ? '' : th > 0 ? ' al este' : ' al oeste';
+    $('oe-stats').innerHTML = [
+        ['B del hilo', p.on && p.I ? fmtB(p.Bw) : '0'], ['B terrestre', fmtB(p.BT)],
+        ['B resultante', fmtB(p.Btot)], ['Desviación del N', p.Btot ? `${fmt(Math.abs(th), 1)}°${side}` : '—']
+    ].map(([k, v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
+    const m = $('oe-msg');
+    let txt, cls = 'bg-slate-50 border-slate-200';
+    if (!p.on || p.I === 0) txt = p.BT ? '🧭 Sin corriente, la aguja señala el norte magnético: solo actúa el campo terrestre.' : '🧭 Sin corriente y sin campo terrestre no hay ningún campo: la aguja se queda donde esté.';
+    else if (p.BT === 0) { txt = '🧲 Sin campo terrestre, la aguja se coloca exactamente en la dirección de B<sub>hilo</sub>: perpendicular al hilo, aunque la corriente sea muy pequeña.'; cls = 'bg-sky-50 border-sky-200'; }
+    else if (Math.abs(Math.cos(p.a)) < 0.02) {
+        txt = p.by < 0 && p.Bw > p.BT ? '🔄 Con el hilo E–O, B<sub>hilo</sub> va hacia el sur y es mayor que B<sub>T</sub>: la aguja da media vuelta.' : '↕️ Con el hilo en dirección E–O, B<sub>hilo</sub> es paralelo o antiparalelo a B<sub>T</sub>: la aguja no gira (Oersted colocó el hilo N–S por eso).';
+        cls = 'bg-amber-50 border-amber-200';
+    } else {
+        const dirI = p.I > 0 ? 'hacia el norte' : 'hacia el sur';
+        txt = `⚡ Corriente ${dirI}, hilo ${p.above ? 'encima' : 'debajo'} de la aguja → B<sub>hilo</sub> apunta ${p.bx < 0 ? 'al oeste' : 'al este'} en la aguja (mano derecha: pulgar en el sentido de I, los dedos giran como B). ` +
+            (Math.abs(Math.sin(p.a)) < 0.02 ? `tg θ = B<sub>hilo</sub>/B<sub>T</sub> = ${fmt(p.Bw / p.BT, 3)} → θ = ${fmt(Math.abs(th), 1)}°.` : 'Con el hilo inclinado, B<sub>hilo</sub> ya no es perpendicular a B<sub>T</sub>.');
+        cls = 'bg-emerald-50 border-emerald-200';
+    }
+    m.className = 'mt-3 text-sm text-slate-800 rounded-xl p-3 border leading-relaxed ' + cls; m.innerHTML = txt;
+}
+function stepNeedle(st, psi, Btot, dt) {
+    const K = 60 * Math.min(4, Btot / 25e-6);
+    for (let i = 0; i < 4; i++) {
+        const h = dt / 4; let d = st.phi - psi; d = Math.atan2(Math.sin(d), Math.cos(d));
+        st.w += (-K * Math.sin(d) - 2.6 * st.w) * h; st.phi += st.w * h;
+    }
+}
+function drawOe(dt) {
+    const F = fitCanvas('cv-oe'); if (!F) return;
+    const { ctx, w, h } = F, p = oeP();
+    stepNeedle(OE, p.psi, p.Btot, dt);
+    // mesa
+    ctx.fillStyle = '#0b1020'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(148,163,184,.07)'; ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    const narrow = w < 640;
+    const cx = narrow ? w * 0.5 : w * 0.4, cy = h * 0.5, R = Math.min(h * 0.33, narrow ? w * 0.34 : w * 0.25);
+    // rosa de los vientos de la mesa
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+    ctx.fillText('N geográfico ↑', 58, 20);
+    // hilo
+    const dx = Math.sin(p.a), dy = -Math.cos(p.a), Lw = Math.hypot(w, h);
+    const drawWire = (under) => {
+        ctx.save();
+        if (under) ctx.globalAlpha = 0.55;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 11;
+        if (!under) { ctx.beginPath(); ctx.moveTo(cx - dx * Lw + 8, cy - dy * Lw + 10); ctx.lineTo(cx + dx * Lw + 8, cy + dy * Lw + 10); ctx.stroke(); }
+        const gr = ctx.createLinearGradient(cx - dy * 6, cy + dx * 6, cx + dy * 6, cy - dx * 6);
+        gr.addColorStop(0, '#7c2d12'); gr.addColorStop(0.5, '#fb923c'); gr.addColorStop(1, '#7c2d12');
+        ctx.strokeStyle = gr; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.moveTo(cx - dx * Lw, cy - dy * Lw); ctx.lineTo(cx + dx * Lw, cy + dy * Lw); ctx.stroke();
+        // cargas en movimiento
+        if (p.on && p.I) {
+            const elec = $('oe-e').checked, sgn = Math.sign(p.I) * (elec ? -1 : 1);
+            OE.s = (OE.s + dt * (12 + 9 * Math.abs(p.I)) * sgn) % 40;
+            for (let k = -Lw; k < Lw; k += 40) {
+                const t = k + OE.s, x = cx + dx * t, y = cy + dy * t;
+                ctx.fillStyle = elec ? '#38bdf8' : '#fde047';
+                ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 7); ctx.fill();
+            }
+        }
+        ctx.restore();
+    };
+    if (!p.above) drawWire(true);
+    drawCompass(ctx, cx, cy, R, OE.phi, { faceAlpha: p.above ? 1 : 0.82 });
+    if (p.above) {
+        // soporte del hilo
+        drawWire(false);
+    }
+    // flecha de corriente
+    if (p.on && p.I) {
+        const sg = Math.sign(p.I), ax = cx + dx * (R * 1.35) * sg, ay = cy + dy * (R * 1.35) * sg;
+        ctx.save(); ctx.strokeStyle = '#fde047'; ctx.fillStyle = '#fde047'; ctx.lineWidth = 3;
+        const ox = -dy * 22, oy = dx * 22;
+        drawArrow(ctx, ax - dx * 30 * sg + ox, ay - dy * 30 * sg + oy, ax + dx * 12 * sg + ox, ay + dy * 12 * sg + oy, 11);
+        ctx.font = 'bold 15px Inter'; ctx.textAlign = 'center'; ctx.fillText('I', ax + ox * 1.8, ay + oy * 1.8 + 5);
+        ctx.restore();
+    }
+    // etiqueta posición
+    drawPill(ctx, p.above ? 'hilo ENCIMA de la brújula' : 'hilo DEBAJO de la brújula', cx, h - 18, '#1e293b', '#e2e8f0');
+    // fuente
+    ctx.save();
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#475569'; roundRect(ctx, 14, 34, 104, 56, 10, true, true);
+    ctx.fillStyle = p.on ? '#4ade80' : '#64748b'; ctx.beginPath(); ctx.arc(32, 62, 7, 0, 7); ctx.fill();
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'left'; ctx.fillText(p.on ? 'Circuito ON' : 'Circuito OFF', 45, 58);
+    ctx.font = '600 11px JetBrains Mono'; ctx.fillStyle = '#fde047'; ctx.fillText(`${fmtSigned(p.on ? p.I : 0, 1)} A`, 45, 75);
+    ctx.restore();
+    if (!narrow) {
+        // diagrama vectorial
+        const vx = w * 0.82, vy = h * 0.68, vmax = Math.max(p.BT, p.Bw, 1e-9), sc = Math.min(88, h * 0.19) / vmax;
+        ctx.save();
+        ctx.fillStyle = 'rgba(30,41,59,.85)'; ctx.strokeStyle = '#334155'; roundRect(ctx, vx - 112, vy - 140, 224, 230, 14, true, true);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center'; ctx.fillText('Vista desde arriba: campos', vx, vy - 120);
+        const arrow = (x, y, col, lab, ox = 0, oy = 0) => { if (Math.hypot(x, y) < 0.5) return; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3; drawArrow(ctx, vx + ox, vy + oy, vx + ox + x, vy + oy + y, 10); ctx.font = 'bold 12px Inter'; ctx.fillText(lab, vx + ox + x * 1.12 + (x >= 0 ? 14 : -14), vy + oy + y * 1.12 + 4); };
+        const bt = [0, -p.BT * sc], bw = [p.bx * sc, -p.by * sc], bs = [p.Bx * sc, -p.By * sc];
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(148,163,184,.6)'; ctx.lineWidth = 1;
+        if (p.Bw && p.BT) { ctx.beginPath(); ctx.moveTo(vx + bt[0], vy + bt[1]); ctx.lineTo(vx + bs[0], vy + bs[1]); ctx.lineTo(vx + bw[0], vy + bw[1]); ctx.stroke(); }
+        ctx.setLineDash([]);
+        arrow(bt[0], bt[1], '#4ade80', 'B_T'); arrow(bw[0], bw[1], '#60a5fa', 'B_hilo'); arrow(bs[0], bs[1], '#fb923c', 'B');
+        ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(vx, vy, 3, 0, 7); ctx.fill();
+        ctx.restore();
+        // vista lateral (desde el sur)
+        if (Math.abs(Math.cos(p.a)) > 0.3) {
+            const sx = w * 0.82, sy = h * 0.14, along = p.on && p.I ? Math.sign(p.I * Math.cos(p.a)) : 0;
+            ctx.save();
+            ctx.fillStyle = 'rgba(30,41,59,.85)'; ctx.strokeStyle = '#334155'; roundRect(ctx, sx - 112, sy - 40, 224, 110, 14, true, true);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center'; ctx.fillText('De perfil, mirando hacia el norte', sx, sy - 24);
+            const wy = p.above ? sy + 2 : sy + 50, ny = p.above ? sy + 46 : sy + 6;
+            ctx.fillStyle = '#a8a29e'; ctx.fillRect(sx - 46, ny - 3, 92, 6);
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(sx - 5, ny - 3, 10, 6);
+            if (along) {
+                ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2;
+                const ccw = along < 0; // corriente hacia el observador (sur) → sale → antihorario
+                ctx.beginPath(); ctx.arc(sx, wy, 20, 0, Math.PI * 1.7, false); ctx.stroke();
+                const ang = Math.PI * 1.7, hx = sx + 20 * Math.cos(ang), hy = wy + 20 * Math.sin(ang);
+                ctx.fillStyle = '#60a5fa'; ctx.beginPath();
+                const tdir = ccw ? -1 : 1; const tx = -Math.sin(ang) * tdir, ty = Math.cos(ang) * tdir;
+                ctx.moveTo(hx + tx * 7, hy + ty * 7); ctx.lineTo(hx - ty * 5, hy + tx * 5); ctx.lineTo(hx + ty * 5, hy - tx * 5); ctx.fill();
+            }
+            ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.arc(sx, wy, 9, 0, 7); ctx.fill();
+            ctx.strokeStyle = '#1e293b'; ctx.fillStyle = '#1e293b'; ctx.lineWidth = 2;
+            if (along > 0) { ctx.beginPath(); ctx.moveTo(sx - 5, wy - 5); ctx.lineTo(sx + 5, wy + 5); ctx.moveTo(sx + 5, wy - 5); ctx.lineTo(sx - 5, wy + 5); ctx.stroke(); }
+            else if (along < 0) { ctx.beginPath(); ctx.arc(sx, wy, 2.8, 0, 7); ctx.fill(); }
+            ctx.fillStyle = '#94a3b8'; ctx.font = '600 10px Inter'; ctx.textAlign = 'left';
+            ctx.fillText(along > 0 ? '⊗ I se aleja' : along < 0 ? '⊙ I se acerca' : 'sin corriente', sx + 30, wy + 4);
+            ctx.fillText('O', sx - 70, ny + 4); ctx.textAlign = 'right'; ctx.fillText('E', sx + 70, ny + 4);
+            ctx.restore();
+        }
+    }
+}
+
+/* ======================================================================
+   VISTA 2: MEDIR EL CAMPO TERRESTRE
+   ====================================================================== */
+const MD = { BT: 0, h: 2, rows: [], st: { phi: 0, w: 0 }, revealed: false };
+function mdNewEarth() {
+    MD.BT = (18 + Math.random() * 14) * 1e-6; MD.h = [1.5, 2, 2.5, 3][Math.floor(Math.random() * 4)];
+    MD.rows = []; MD.revealed = false; $('md-ans').value = ''; $('md-fb').classList.add('hidden');
+    $('md-h-t').textContent = `d = ${fmt(MD.h, 1)} cm`; mdUpdate(); mdRender();
+}
+const mdTheta = I => Math.atan(MU0 * I / (2 * Math.PI * MD.h / 100) / MD.BT);
+function mdUpdate() { const I = +$('md-i').value; $('md-i-v').textContent = `${fmt(I, 1)} A`; $('md-read').textContent = `Lectura de la brújula: θ ≈ ${fmt(Math.round(mdTheta(I) / DEG * 2) / 2, 1)}° (al oeste)`; }
+function mdAdd(I) {
+    I = I ?? +$('md-i').value;
+    if (I <= 0) { showToast('Con I = 0 la aguja no se desvía: elige otra intensidad.'); return; }
+    if (MD.rows.some(r => Math.abs(r.I - I) < 1e-9)) { showToast('Esa intensidad ya está anotada.'); return; }
+    const th = Math.round((mdTheta(I) / DEG + (Math.random() - 0.5) * 0.9) * 2) / 2;
+    MD.rows.push({ I, th }); MD.rows.sort((a, b) => a.I - b.I); mdRender();
+}
+function mdAuto() { [1, 2, 3, 4, 5, 6].forEach(I => mdAdd(I + (MD.rows.some(r => r.I === I) ? 0.5 : 0))); }
+function mdClear() { MD.rows = []; mdRender(); }
+function mdDel(i) { MD.rows.splice(i, 1); mdRender(); }
+function mdFit() {
+    const n = MD.rows.length; if (n < 2) return null;
+    const xs = MD.rows.map(r => r.I), ys = MD.rows.map(r => Math.tan(r.th * DEG));
+    const mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
+    let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; });
+    const m = sxy / sxx, b = my - m * mx, r2 = syy ? sxy * sxy / (sxx * syy) : 1;
+    return { m, b, r2, BT: MU0 / (2 * Math.PI * MD.h / 100 * m) };
+}
+function mdRender() {
+    $('md-table').innerHTML = MD.rows.map((r, i) => `<tr><td>${fmt(r.I, 1)}</td><td>${fmt(r.th, 1)}</td><td>${fmt(Math.tan(r.th * DEG), 3)}</td><td><button class="text-rose-600 font-bold" onclick="mdDel(${i})" aria-label="Borrar medida">✕</button></td></tr>`).join('');
+    $('md-empty').classList.toggle('hidden', MD.rows.length > 0);
+    const f = mdFit();
+    $('md-fit').innerHTML = f ? `Recta de regresión: tg θ = ${fmt(f.m, 4)}·I ${f.b >= 0 ? '+' : '−'} ${fmt(Math.abs(f.b), 4)} &nbsp;(r² = ${fmt(f.r2, 4)})<br>Pendiente = μ₀/(2π·d·B<sub>T</sub>) → despeja B<sub>T</sub> con d = ${fmt(MD.h, 1)} cm.`
+        : 'Anota al menos dos medidas para calcular la recta de regresión.';
+    const F = fitCanvas('cv-md'); if (!F) return;
+    const { ctx, w, h } = F; ctx.clearRect(0, 0, w, h);
+    const yMax = Math.max(1, ...MD.rows.map(r => Math.tan(r.th * DEG) * 1.15));
+    const ax = drawAxes(ctx, w, h, { pad: { l: 52, r: 16, t: 14, b: 38 }, xMin: 0, xMax: 10, yMin: 0, yMax, xTicks: niceTicks(0, 10, 10), yTicks: niceTicks(0, yMax, 5), xLabel: 'I (A)', yLabel: 'tg θ', yFmt: v => fmt(v, yMax < 2 ? 1 : 0) });
+    if (f) { ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ax.X(0), ax.Y(f.b)); ctx.lineTo(ax.X(10), ax.Y(f.b + 10 * f.m)); ctx.stroke(); }
+    MD.rows.forEach(r => { ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(ax.X(r.I), ax.Y(Math.tan(r.th * DEG)), 4.5, 0, 7); ctx.fill(); });
+}
+function drawMdCompass(dt) {
+    const F = fitCanvas('cv-md-c'); if (!F) return;
+    const { ctx, w, h } = F, I = +$('md-i').value, psi = -mdTheta(I);
+    stepNeedle(MD.st, psi, Math.hypot(MD.BT, MU0 * I / (2 * Math.PI * MD.h / 100)), dt);
+    ctx.fillStyle = '#0b1020'; ctx.fillRect(0, 0, w, h);
+    const R = Math.min(w, h) * 0.4;
+    drawCompass(ctx, w / 2, h / 2, R, MD.st.phi);
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(w / 2, 4); ctx.lineTo(w / 2, h - 4); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'left'; ctx.fillText(`I ↑ ${fmt(I, 1)} A`, w / 2 + 8, 16); ctx.restore();
+}
+function mdCheck() {
+    const fb = $('md-fb'), v = parseUserNumber($('md-ans').value), f = mdFit();
+    if (!f || MD.rows.length < 4) { setFeedback(fb, 'warn', '📋 Anota al menos 4 medidas antes de calcular.'); return; }
+    if (isNaN(v)) { setFeedback(fb, 'warn', '✏️ Escribe un número (en µT).'); return; }
+    const own = f.BT * 1e6, real = MD.BT * 1e6;
+    if (near(v, own, 0.03) || near(v, real, 0.04)) setFeedback(fb, 'ok', `✅ ¡Bien! Con tu recta, B_T = ${fmt(own, 1)} µT. El valor que habíamos escondido era ${fmt(real, 1)} µT (error ${fmt(Math.abs(own - real) / real * 100, 1)} %).`);
+    else if (near(v, own * 100, 0.03) || near(v, own / 100, 0.03)) setFeedback(fb, 'warn', '🔍 Revisa las unidades de d: tiene que ir en metros.');
+    else if (near(v * 1e-6, 1 / (2 * Math.PI * MD.h / 100 * f.m), 0.05) || near(v, MU0 / (MD.h / 100 * f.m) * 1e6, 0.03)) setFeedback(fb, 'warn', '🔍 Casi: revisa el factor 2π y μ₀ en B_T = μ₀/(2π·d·pendiente).');
+    else setFeedback(fb, 'bad', '❌ No coincide. Usa B_T = μ₀/(2π·d·pendiente), con d en metros, y expresa el resultado en µT.');
+}
+function mdReveal() {
+    const f = mdFit();
+    if (!f) { setFeedback($('md-fb'), 'warn', '📋 Primero anota medidas.'); return; }
+    setFeedback($('md-fb'), 'ok', `B_T = μ₀/(2π·d·m) = 4π·10⁻⁷ / (2π · ${fmt(MD.h / 100, 3)} · ${fmt(f.m, 4)}) = ${fmtSci(f.BT, 3)} T = ${fmt(f.BT * 1e6, 1)} µT. Valor escondido: ${fmt(MD.BT * 1e6, 1)} µT.`);
+}
+
+/* ======================================================================
+   CAMPO DE CORRIENTES PERPENDICULARES AL PLANO (vistas 3 y 4)
+   wires: [{x, y, I}] en píxeles; I > 0 sale de la pantalla (⊙)
+   ====================================================================== */
+function fieldAt(ws, x, y) {
+    let bx = 0, by = 0;
+    for (const q of ws) { const dx = x - q.x, dy = y - q.y, r2 = dx * dx + dy * dy + 1e-6; bx += q.I * dy / r2; by -= q.I * dx / r2; }
+    return [bx, by];   // en unidades I/px (pantalla, y hacia abajo); sentido antihorario para I > 0
+}
+const FIL = Array.from({ length: 2600 }, (_, i) => [((i * 0.6180339887) % 1), ((i * 0.7548776662 + 0.37) % 1)]);
+function renderField(ctx, w, h, ws, o) {
+    const Imax = Math.max(...ws.map(q => Math.abs(q.I)), 1e-9);
+    const near0 = (x, y, d) => ws.some(q => (x - q.x) ** 2 + (y - q.y) ** 2 < d * d);
+    if (o.filings) {
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 1.3;
+        FIL.forEach(([u, v]) => {
+            const x = u * w, y = v * h; if (near0(x, y, 13)) return;
+            const [bx, by] = fieldAt(ws, x, y), m = Math.hypot(bx, by); if (m < 1e-12) return;
+            const a = Math.max(0.1, Math.min(0.85, m * (o.filScale || 40) / Imax)), L = 4.5;
+            ctx.strokeStyle = `rgba(51,65,85,${a})`;
+            ctx.beginPath(); ctx.moveTo(x - bx / m * L, y - by / m * L); ctx.lineTo(x + bx / m * L, y + by / m * L); ctx.stroke();
+        });
+        ctx.restore();
+    }
+    if (o.lines) {
+        const g = 5, nx = Math.ceil(w / g) + 1, ny = Math.ceil(h / g) + 1, A = new Float32Array(nx * ny);
+        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+            let a = 0; const x = i * g, y = j * g;
+            for (const q of ws) a -= q.I * Math.log(Math.hypot(x - q.x, y - q.y) + 0.5);
+            A[j * nx + i] = a;
+        }
+        const dA = (o.dA || 0.42) * Imax;
+        ctx.save(); ctx.strokeStyle = o.lineCol || '#2563eb'; ctx.lineWidth = 1.5; ctx.beginPath();
+        const arrows = [];
+        for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+            const x0 = i * g, y0 = j * g;
+            if (near0(x0 + g / 2, y0 + g / 2, 11)) continue;
+            const v = [A[j * nx + i], A[j * nx + i + 1], A[(j + 1) * nx + i + 1], A[(j + 1) * nx + i]];
+            const lo = Math.ceil(Math.min(...v) / dA), hi = Math.floor(Math.max(...v) / dA);
+            if (hi - lo > 3) continue;
+            for (let k = lo; k <= hi; k++) {
+                const L = k * dA + 1e-7, P = [];
+                const ed = [[0, 1, x0, y0, x0 + g, y0], [1, 2, x0 + g, y0, x0 + g, y0 + g], [2, 3, x0 + g, y0 + g, x0, y0 + g], [3, 0, x0, y0 + g, x0, y0]];
+                for (const [a, b, xa, ya, xb, yb] of ed) {
+                    if ((v[a] - L) * (v[b] - L) < 0) { const t = (L - v[a]) / (v[b] - v[a]); P.push([xa + (xb - xa) * t, ya + (yb - ya) * t]); }
+                }
+                for (let s = 0; s + 1 < P.length; s += 2) {
+                    ctx.moveTo(P[s][0], P[s][1]); ctx.lineTo(P[s + 1][0], P[s + 1][1]);
+                    if (((i * 7 + j * 13 + k * 5) % 29 + 29) % 29 === 0) arrows.push([(P[s][0] + P[s + 1][0]) / 2, (P[s][1] + P[s + 1][1]) / 2]);
+                }
+            }
+        }
+        ctx.stroke();
+        ctx.fillStyle = o.lineCol || '#2563eb';
+        arrows.forEach(([x, y]) => {
+            const [bx, by] = fieldAt(ws, x, y), m = Math.hypot(bx, by); if (!m) return;
+            const ux = bx / m, uy = by / m;
+            ctx.beginPath(); ctx.moveTo(x + ux * 6, y + uy * 6); ctx.lineTo(x - ux * 4 - uy * 4.5, y - uy * 4 + ux * 4.5); ctx.lineTo(x - ux * 4 + uy * 4.5, y - uy * 4 - ux * 4.5); ctx.fill();
+        });
+        ctx.restore();
+    }
+    if (o.compass) {
+        const sp = 40;
+        for (let y = sp / 2; y < h; y += sp) for (let x = sp / 2; x < w; x += sp) {
+            if (near0(x, y, 20)) continue;
+            const [bx, by] = fieldAt(ws, x, y), m = Math.hypot(bx, by); if (m < 1e-12) continue;
+            const ux = bx / m, uy = by / m, L = 12;
+            ctx.save(); ctx.globalAlpha = Math.max(0.35, Math.min(1, m * 60 / Imax));
+            ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(x + ux * L, y + uy * L); ctx.lineTo(x - uy * 3, y + ux * 3); ctx.lineTo(x + uy * 3, y - ux * 3); ctx.fill();
+            ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.moveTo(x - ux * L, y - uy * L); ctx.lineTo(x - uy * 3, y + ux * 3); ctx.lineTo(x + uy * 3, y - ux * 3); ctx.fill();
+            ctx.restore();
+        }
+    }
+}
+function drawWireDot(ctx, x, y, I, label) {
+    ctx.save();
+    const g = ctx.createRadialGradient(x - 4, y - 4, 2, x, y, 13);
+    g.addColorStop(0, '#fdba74'); g.addColorStop(1, '#9a3412');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#1c1917'; ctx.fillStyle = '#1c1917'; ctx.lineWidth = 2.2;
+    if (I > 0) { ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 7); ctx.fill(); }
+    else if (I < 0) { ctx.beginPath(); ctx.moveTo(x - 6, y - 6); ctx.lineTo(x + 6, y + 6); ctx.moveTo(x + 6, y - 6); ctx.lineTo(x - 6, y + 6); ctx.stroke(); }
+    if (label) { ctx.font = 'bold 12px Inter'; ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center'; ctx.fillText(label, x, y - 18); }
+    ctx.restore();
+}
+
+/* ======================================================================
+   VISTA 3: HILOS RECTILÍNEOS
+   ====================================================================== */
+const HI = { w: [{ u: 0.38, v: 0.5 }, { u: 0.62, v: 0.5 }], probe: { u: 0.5, v: 0.25 }, drag: null, span: 0.20 }; // ancho del lienzo = 20 cm
+function hiGeom(w, h) {
+    const n = +segVal('hi-n'), I1 = +$('hi-i1').value, I2 = +$('hi-i2').value;
+    const ws = [{ x: HI.w[0].u * w, y: HI.w[0].v * h, I: I1 }];
+    if (n === 2) ws.push({ x: HI.w[1].u * w, y: HI.w[1].v * h, I: I2 });
+    return { n, ws, mpp: HI.span / w };
+}
+function hiDraw() {
+    const n = +segVal('hi-n');
+    $('hi-c2').classList.toggle('hidden', n === 1);
+    const I1 = +$('hi-i1').value, I2 = +$('hi-i2').value;
+    const lab = I => I > 0 ? ' ⊙' : I < 0 ? ' ⊗' : '';
+    $('hi-i1-v').textContent = `${fmtSigned(I1, 1)} A${lab(I1)}`; $('hi-i2-v').textContent = `${fmtSigned(I2, 1)} A${lab(I2)}`;
+    const F = fitCanvas('cv-hi'); if (!F) return;
+    const { ctx, w, h } = F, G = hiGeom(w, h), ws = G.ws.filter(q => q.I !== 0);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, w, h);
+    // escala
+    ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; const cm = 0.02 / G.mpp;
+    ctx.beginPath(); ctx.moveTo(14, h - 14); ctx.lineTo(14 + cm, h - 14); ctx.moveTo(14, h - 19); ctx.lineTo(14, h - 9); ctx.moveTo(14 + cm, h - 19); ctx.lineTo(14 + cm, h - 9); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.font = '600 11px Inter'; ctx.textAlign = 'center'; ctx.fillText('2 cm', 14 + cm / 2, h - 20); ctx.restore();
+    if (ws.length) renderField(ctx, w, h, ws, { lines: $('hi-l').checked, compass: $('hi-c').checked, filings: $('hi-f').checked, dA: 0.5 });
+    const k = MU0 / (2 * Math.PI * G.mpp);   // B (T) = k · (I/r_px)
+    // fuerza entre hilos
+    let FL = null;
+    if (G.n === 2) {
+        const [a, b] = G.ws, d = Math.hypot(b.x - a.x, b.y - a.y) * G.mpp;
+        FL = MU0 * Math.abs(a.I * b.I) / (2 * Math.PI * d);
+        if ($('hi-fz').checked && a.I && b.I && d > 0) {
+            const att = a.I * b.I > 0, ux = (b.x - a.x) / (d / G.mpp), uy = (b.y - a.y) / (d / G.mpp), L = Math.min(70, 18 + 9 * Math.log10(1 + FL * 1e5) * 3);
+            ctx.save(); ctx.strokeStyle = '#be123c'; ctx.fillStyle = '#be123c'; ctx.lineWidth = 3.5;
+            const s = att ? 1 : -1;
+            drawArrow(ctx, a.x + ux * 16 * s, a.y + uy * 16 * s, a.x + ux * (16 + L) * s, a.y + uy * (16 + L) * s, 11);
+            drawArrow(ctx, b.x - ux * 16 * s, b.y - uy * 16 * s, b.x - ux * (16 + L) * s, b.y - uy * (16 + L) * s, 11);
+            ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+            ctx.fillText(att ? 'se atraen' : 'se repelen', (a.x + b.x) / 2, (a.y + b.y) / 2 + 36); ctx.restore();
+        }
+    }
+    G.ws.forEach((q, i) => drawWireDot(ctx, q.x, q.y, q.I, G.n === 2 ? `${i + 1}` : ''));
+    // sonda
+    const px = HI.probe.u * w, py = HI.probe.v * h;
+    const parts = G.ws.map(q => fieldAt([q], px, py)), tot = fieldAt(G.ws, px, py);
+    const Bt = Math.hypot(...tot) * k;
+    const vmax = Math.max(...parts.map(v => Math.hypot(...v)), Math.hypot(...tot)), sc = () => vmax ? 85 / vmax : 0;
+    ctx.save();
+    if (G.n === 2) parts.forEach((v, i) => { if (!Math.hypot(...v)) return; const s = sc(v); ctx.strokeStyle = ctx.fillStyle = i ? '#0d9488' : '#7c3aed'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]); drawArrow(ctx, px, py, px + v[0] * s, py + v[1] * s, 8); });
+    ctx.setLineDash([]);
+    if (Bt > 1e-12) { const s = sc(tot); ctx.strokeStyle = ctx.fillStyle = '#ea580c'; ctx.lineWidth = 3.5; drawArrow(ctx, px, py, px + tot[0] * s, py + tot[1] * s, 12); }
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.fillStyle = 'rgba(234,88,12,.15)';
+    ctx.beginPath(); ctx.arc(px, py, 9, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px - 14, py); ctx.lineTo(px - 5, py); ctx.moveTo(px + 5, py); ctx.lineTo(px + 14, py); ctx.moveTo(px, py - 14); ctx.lineTo(px, py - 5); ctx.moveTo(px, py + 5); ctx.lineTo(px, py + 14); ctx.stroke();
+    drawPill(ctx, `B = ${fmtB(Bt)}`, px, py + 30, '#fff7ed', '#9a3412');
+    ctx.restore();
+    // datos
+    const r = G.ws.map(q => Math.hypot(px - q.x, py - q.y) * G.mpp);
+    const st = [['r₁ (sonda–hilo 1)', `${fmt(r[0] * 100, 2)} cm`], ['B₁ (hilo 1)', fmtB(Math.hypot(...parts[0]) * k)]];
+    if (G.n === 2) st.push(['B₂ (hilo 2, a ' + fmt(r[1] * 100, 1) + ' cm)', fmtB(Math.hypot(...parts[1]) * k)]);
+    st.push(['B total en la sonda', fmtB(Bt)]);
+    if (G.n === 2) st.push(['Distancia entre hilos', `${fmt(Math.hypot(G.ws[1].x - G.ws[0].x, G.ws[1].y - G.ws[0].y) * G.mpp * 100, 2)} cm`], ['F/L entre hilos', FL ? fmtSci(FL, 3) + ' N/m' : '0']);
+    $('hi-stats').innerHTML = st.map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('');
+    const m = $('hi-msg');
+    let t;
+    if (G.n === 1) t = `🧲 Las líneas de campo son circunferencias concéntricas al hilo y cada vez más separadas: B ∝ 1/r. ${I1 ? `Con la corriente ${I1 > 0 ? 'saliendo (⊙) giran en sentido antihorario' : 'entrando (⊗) giran en sentido horario'}.` : 'Sin corriente no hay campo.'}`;
+    else if (Bt < 0.03 * Math.max(...parts.map(v => Math.hypot(...v) * k)) && I1 && I2) t = `🎯 ¡Has encontrado un punto de campo casi nulo! Los campos de los dos hilos tienen el mismo módulo y sentidos opuestos.`;
+    else t = `➕ El campo en la sonda es la suma vectorial de B₁ (morado) y B₂ (verde). ${I1 * I2 > 0 ? 'Con corrientes del mismo sentido, entre los hilos los campos se oponen y en el punto medio se anulan si las intensidades son iguales.' : I1 * I2 < 0 ? 'Con corrientes opuestas, entre los hilos los campos se suman.' : ''}`;
+    m.className = 'mt-3 text-sm text-slate-800 rounded-xl p-3 border leading-relaxed bg-slate-50 border-slate-200'; m.innerHTML = t;
+}
+function hiPointer() {
+    const c = $('cv-hi'), pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r]; };
+    c.addEventListener('pointerdown', e => {
+        const [u, v, r] = pos(e), n = +segVal('hi-n');
+        const d = (a) => Math.hypot((a.u - u) * r.width, (a.v - v) * r.height);
+        const cand = [['p', HI.probe], ['w0', HI.w[0]], ...(n === 2 ? [['w1', HI.w[1]]] : [])].map(([k, a]) => [k, a, d(a)]).sort((a, b) => a[2] - b[2])[0];
+        if (cand[2] < 26) { HI.drag = cand[1]; c.setPointerCapture(e.pointerId); c.style.cursor = 'grabbing'; }
+        else { HI.probe.u = u; HI.probe.v = v; HI.drag = HI.probe; c.setPointerCapture(e.pointerId); hiDraw(); }
+    });
+    c.addEventListener('pointermove', e => { if (!HI.drag) return; const [u, v] = pos(e); HI.drag.u = Math.max(0.03, Math.min(0.97, u)); HI.drag.v = Math.max(0.04, Math.min(0.96, v)); hiDraw(); });
+    const up = () => { HI.drag = null; c.style.cursor = ''; };
+    c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+}
+
+/* ======================================================================
+   VISTA 4: ESPIRA Y SOLENOIDE
+   ====================================================================== */
+function esDraw() {
+    const type = segVal('es-t'), I = +$('es-i').value, dir = +segVal('es-d'), R = +$('es-r').value / 100, N = +$('es-n').value, L = +$('es-l').value / 100;
+    document.querySelectorAll('.es-sol').forEach(e => e.classList.toggle('hidden', type !== 'sol'));
+    $('es-i-v').textContent = `${fmt(I, 1)} A`; $('es-r-v').textContent = `${fmt(R * 100, 1)} cm`;
+    $('es-n-v').textContent = `${N}`; $('es-l-v').textContent = `${fmt(L * 100, 1)} cm`;
+    const B0 = type === 'espira' ? MU0 * I / (2 * R) : MU0 * N * I / L;
+    const Breal = type === 'espira' ? B0 : MU0 * N * I / (2 * L) * 2 * (L / 2) / Math.hypot(L / 2, R);
+    $('es-form').innerHTML = type === 'espira'
+        ? `<strong class="block mb-1">Campo en el centro de una espira</strong><span class="font-mono-num">B = μ₀I/(2R)</span><br>En el eje, a una distancia x del centro: <span class="font-mono-num">B = μ₀IR²/[2(R²+x²)^(3/2)]</span>. La cara por la que salen las líneas actúa como polo norte.`
+        : `<strong class="block mb-1">Campo en el interior de un solenoide</strong><span class="font-mono-num">B = μ₀·N·I/L = μ₀·n·I</span> (n = N/L espiras por metro). Es casi uniforme dentro y casi nulo fuera si L ≫ R: se comporta como un imán de barra.`;
+    const F = fitCanvas('cv-es'); if (!F) return;
+    const { ctx, w, h } = F;
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, w, h);
+    const span = type === 'espira' ? 0.30 : Math.max(0.5, L * 1.7), mpp = span / w, cx = w / 2, cy = h / 2;
+    let Rp = R / mpp; if (Rp > h * 0.4) Rp = h * 0.4;
+    const ws = [];
+    if (type === 'espira') { ws.push({ x: cx, y: cy - Rp, I: I * dir }, { x: cx, y: cy + Rp, I: -I * dir }); }
+    else {
+        const nd = Math.max(6, Math.min(18, Math.round(L / mpp / 26))), Lp = L / mpp;
+        for (let i = 0; i < nd; i++) { const x = cx - Lp / 2 + Lp * (i + 0.5) / nd; ws.push({ x, y: cy - Rp, I: I * dir }, { x, y: cy + Rp, I: -I * dir }); }
+        ctx.save(); ctx.fillStyle = 'rgba(148,163,184,.18)'; ctx.fillRect(cx - Lp / 2, cy - Rp - 8, Lp, 16); ctx.fillRect(cx - Lp / 2, cy + Rp - 8, Lp, 16); ctx.restore();
+    }
+    renderField(ctx, w, h, ws, { lines: $('es-lf').checked, compass: $('es-c').checked, filings: $('es-f').checked, dA: type === 'espira' ? 0.28 : 0.55, filScale: type === 'espira' ? 40 : 14 });
+    // eje
+    ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = 'rgba(15,23,42,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke(); ctx.restore();
+    if (type === 'espira') { ctx.save(); ctx.strokeStyle = 'rgba(154,52,18,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, cy, 10, Rp, 0, 0, 7); ctx.stroke(); ctx.restore(); }
+    ws.forEach(q => drawWireDot(ctx, q.x, q.y, q.I, ''));
+    // polos
+    const right = dir > 0, xe = type === 'espira' ? 70 : (L / mpp) / 2 + 40;
+    ctx.save(); ctx.font = 'bold 22px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    [[cx + xe, right ? 'N' : 'S'], [cx - xe, right ? 'S' : 'N']].forEach(([x, t]) => {
+        ctx.fillStyle = t === 'N' ? '#dc2626' : '#2563eb'; ctx.beginPath(); ctx.arc(x, cy - (type === 'espira' ? 0 : 0), 17, 0, 7); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillText(t, x, cy + 1); });
+    ctx.restore();
+    // pequeño dibujo en perspectiva
+    const ix = 70, iy = 62;
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.strokeStyle = '#cbd5e1'; roundRect(ctx, 8, 8, 124, 108, 12, true, true);
+    ctx.strokeStyle = '#c2410c'; ctx.lineWidth = 3;
+    const turns = type === 'espira' ? [0] : [-24, -12, 0, 12, 24];
+    turns.forEach(o => { ctx.beginPath(); ctx.ellipse(ix + o, iy, 11, 32, 0, 0, 7); ctx.stroke(); });
+    ctx.fillStyle = '#c2410c'; const ax = ix + turns[turns.length - 1] + 11 * Math.cos(-0.5), ay = iy;
+    // flecha de corriente en la parte delantera de la última espira (vista desde la derecha)
+    const up = dir > 0; ctx.beginPath(); ctx.moveTo(ix + turns[turns.length - 1] + 11, iy + (up ? -10 : 10)); ctx.lineTo(ix + turns[turns.length - 1] + 5, iy + (up ? 2 : -2)); ctx.lineTo(ix + turns[turns.length - 1] + 17, iy + (up ? 2 : -2)); ctx.fill();
+    ctx.strokeStyle = '#2563eb'; ctx.fillStyle = '#2563eb'; ctx.lineWidth = 2; drawArrow(ctx, right ? ix - 46 : ix + 46, iy, right ? ix + 50 : ix - 50, iy, 7);
+    ctx.fillStyle = '#334155'; ctx.font = '600 10px Inter'; ctx.textAlign = 'center'; ctx.fillText('I por delante ' + (up ? '↑' : '↓'), ix, 110);
+    ctx.restore();
+    // datos
+    const st = type === 'espira'
+        ? [['B en el centro', fmtB(B0)], ['μ₀I/(2R)', fmtSci(B0, 3) + ' T'], ['Radio', `${fmt(R * 100, 1)} cm`], ['Polo norte', right ? 'cara derecha' : 'cara izquierda']]
+        : [['B ideal μ₀NI/L', fmtB(B0)], ['B real en el centro', fmtB(Breal)], ['n = N/L', `${fmt(N / L, 0)} esp/m`], ['Polo norte', right ? 'extremo derecho' : 'extremo izquierdo']];
+    $('es-stats').innerHTML = st.map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('');
+    // gráfica en el eje
+    const Bx = x => type === 'espira' ? MU0 * I * R * R / (2 * Math.pow(R * R + x * x, 1.5))
+        : MU0 * N * I / (2 * L) * ((x + L / 2) / Math.hypot(x + L / 2, R) - (x - L / 2) / Math.hypot(x - L / 2, R));
+    const xm = type === 'espira' ? Math.max(4 * R, 0.1) : L, unit = B0 >= 1e-3 ? 1e3 : 1e6, un = unit === 1e3 ? 'mT' : 'µT';
+    $('es-gcap').textContent = type === 'espira' ? 'El campo es máximo en el centro de la espira y disminuye rápidamente al alejarse por el eje.' : 'Dentro del solenoide el campo es casi constante; en los extremos vale aproximadamente la mitad (líneas discontinuas: extremos del solenoide).';
+    const G = fitCanvas('cv-es-g'); if (!G) return;
+    const g = G.ctx; g.clearRect(0, 0, G.w, G.h);
+    const yMax = B0 * unit * 1.15;
+    const ax2 = drawAxes(g, G.w, G.h, { pad: { l: 58, r: 16, t: 12, b: 38 }, xMin: -xm * 100, xMax: xm * 100, yMin: 0, yMax, xTicks: niceTicks(-xm * 100, xm * 100, 8), yTicks: niceTicks(0, yMax, 5), xLabel: 'x sobre el eje (cm)', yLabel: `B (${un})`, xFmt: v => fmt(v, 0), yFmt: v => fmt(v, yMax < 10 ? 1 : 0) });
+    if (type === 'sol') { g.save(); g.setLineDash([5, 4]); g.strokeStyle = '#94a3b8'; [-L / 2, L / 2].forEach(x => { g.beginPath(); g.moveTo(ax2.X(x * 100), ax2.Y(0)); g.lineTo(ax2.X(x * 100), ax2.Y(yMax)); g.stroke(); });
+        g.strokeStyle = '#dc2626'; g.beginPath(); g.moveTo(ax2.X(-xm * 100), ax2.Y(B0 * unit)); g.lineTo(ax2.X(xm * 100), ax2.Y(B0 * unit)); g.stroke(); g.restore();
+        g.fillStyle = '#dc2626'; g.font = '600 11px Inter'; g.textAlign = 'right'; g.fillText('μ₀NI/L', ax2.X(xm * 100) - 4, ax2.Y(B0 * unit) - 6); }
+    g.strokeStyle = '#2563eb'; g.lineWidth = 2.5; g.beginPath();
+    for (let i = 0; i <= 300; i++) { const x = -xm + 2 * xm * i / 300, y = Bx(x) * unit; i ? g.lineTo(ax2.X(x * 100), ax2.Y(y)) : g.moveTo(ax2.X(x * 100), ax2.Y(y)); }
+    g.stroke();
+}
+
+/* ======================================================================
+   VISTA 5: PROBLEMAS
+   ====================================================================== */
+const PBT = { hilo: 'Un hilo', dos: 'Dos hilos', espira: 'Espira y solenoide', oersted: 'Brújula' };
+let pb = null;
+const R1 = (a, b, s = 1) => Math.round((a + Math.random() * (b - a)) / s) * s;
+const nf = (v, d = 1) => fmt(v, d);
+function pbNew(type) {
+    type = type || Object.keys(PBT)[Math.floor(Math.random() * 4)];
+    $('pb-types').innerHTML = Object.entries(PBT).map(([k, t]) => `<button class="pbtn ${k === type ? 'sel' : ''}" onclick="pbNew('${k}')">${t}</button>`).join('');
+    const p = { type, f: [] };
+    if (type === 'hilo') {
+        p.I = R1(2, 25, 0.5); p.d = R1(1, 20, 0.5); p.d2 = p.d * R1(2, 4, 1);
+        p.B = MU0 * p.I / (2 * Math.PI * p.d / 100);
+        p.text = `Un conductor rectilíneo muy largo transporta una corriente de ${nf(p.I)} A. a) Calcula el módulo del campo magnético a ${nf(p.d)} cm del hilo. b) ¿A qué distancia del hilo el campo es la ${p.d2 / p.d === 2 ? 'mitad' : p.d2 / p.d === 3 ? 'tercera parte' : 'cuarta parte'} del anterior?`;
+        p.f = [{ l: 'a) B', u: 'µT', a: p.B * 1e6 }, { l: 'b) distancia', u: 'cm', a: p.d2 }];
+        p.sol = `a) B = μ₀I/(2πd) = 4π·10⁻⁷ · ${nf(p.I)} / (2π · ${fmt(p.d / 100, 3)}) = ${fmtSci(p.B, 3)} T = ${fmt(p.B * 1e6, 2)} µT<br>b) B ∝ 1/d: para que B se divida entre ${p.d2 / p.d}, la distancia se multiplica por ${p.d2 / p.d} → d = ${nf(p.d2)} cm`;
+    } else if (type === 'dos') {
+        p.I1 = R1(2, 20, 1); p.I2 = R1(2, 20, 1); p.d = R1(4, 30, 1); p.same = Math.random() < 0.5;
+        p.Bm = MU0 / (2 * Math.PI * (p.d / 200)) * (p.same ? Math.abs(p.I1 - p.I2) : p.I1 + p.I2);
+        p.FL = MU0 * p.I1 * p.I2 / (2 * Math.PI * p.d / 100);
+        p.text = `Dos conductores rectilíneos, paralelos y muy largos, están separados ${nf(p.d, 0)} cm y transportan corrientes de ${nf(p.I1, 0)} A y ${nf(p.I2, 0)} A en ${p.same ? 'el mismo sentido' : 'sentidos contrarios'}. a) Calcula el campo magnético en el punto medio entre ambos. b) Calcula la fuerza por unidad de longitud entre ellos. c) ¿Se atraen o se repelen?`;
+        p.f = [{ l: 'a) B en el punto medio', u: 'µT', a: p.Bm * 1e6 }, { l: 'b) F/L', u: 'N/m', a: p.FL }, { l: 'c) Interacción', sel: ['se atraen', 'se repelen'], a: p.same ? 'se atraen' : 'se repelen' }];
+        const B1 = MU0 * p.I1 / (2 * Math.PI * p.d / 200), B2 = MU0 * p.I2 / (2 * Math.PI * p.d / 200);
+        p.sol = `a) En el punto medio (r = ${fmt(p.d / 200, 3)} m): B₁ = μ₀I₁/(2πr) = ${fmtSci(B1, 3)} T ; B₂ = ${fmtSci(B2, 3)} T<br>${p.same ? 'Con corrientes del mismo sentido, en el punto medio los campos tienen sentidos opuestos: B = |B₁ − B₂|' : 'Con corrientes de sentido contrario, en el punto medio los campos tienen el mismo sentido: B = B₁ + B₂'} = ${fmtSci(p.Bm, 3)} T = ${fmt(p.Bm * 1e6, 2)} µT<br>b) F/L = μ₀I₁I₂/(2πd) = 4π·10⁻⁷ · ${p.I1} · ${p.I2} / (2π · ${fmt(p.d / 100, 2)}) = ${fmtSci(p.FL, 3)} N/m<br>c) ${p.same ? 'Corrientes del mismo sentido se atraen.' : 'Corrientes de sentido contrario se repelen.'}`;
+    } else if (type === 'espira') {
+        p.I = R1(1, 10, 0.5); p.R = R1(2, 15, 0.5); p.N = R1(100, 1500, 50); p.L = R1(10, 50, 1); p.I2 = R1(0.5, 5, 0.1);
+        p.Be = MU0 * p.I / (2 * p.R / 100); p.Bs = MU0 * p.N * p.I2 / (p.L / 100);
+        p.text = `a) Calcula el campo magnético en el centro de una espira circular de ${nf(p.R)} cm de radio por la que circula una corriente de ${nf(p.I)} A. b) Un solenoide de ${nf(p.L, 0)} cm de longitud tiene ${p.N} espiras y lo recorre una corriente de ${nf(p.I2)} A. Calcula el campo en su interior.`;
+        p.f = [{ l: 'a) B en el centro de la espira', u: 'µT', a: p.Be * 1e6 }, { l: 'b) B en el solenoide', u: 'mT', a: p.Bs * 1e3 }];
+        p.sol = `a) B = μ₀I/(2R) = 4π·10⁻⁷ · ${nf(p.I)} / (2 · ${fmt(p.R / 100, 3)}) = ${fmtSci(p.Be, 3)} T = ${fmt(p.Be * 1e6, 2)} µT<br>b) B = μ₀NI/L = 4π·10⁻⁷ · ${p.N} · ${nf(p.I2)} / ${fmt(p.L / 100, 2)} = ${fmtSci(p.Bs, 3)} T = ${fmt(p.Bs * 1e3, 3)} mT`;
+    } else {
+        p.I = R1(1, 12, 0.5); p.h = R1(1, 5, 0.5); p.BT = R1(18, 32, 1); p.north = Math.random() < 0.5; p.above = Math.random() < 0.5;
+        p.Bw = MU0 * p.I / (2 * Math.PI * p.h / 100); p.th = Math.atan(p.Bw / (p.BT * 1e-6)) / DEG;
+        const west = (p.north === p.above);
+        p.text = `Una brújula está ${p.above ? 'debajo' : 'encima'} de un hilo horizontal orientado en la dirección norte–sur, a ${nf(p.h)} cm de él. La componente horizontal del campo terrestre vale ${p.BT} µT. Por el hilo circulan ${nf(p.I)} A ${p.north ? 'de sur a norte' : 'de norte a sur'}. a) ¿Cuánto vale el campo creado por el hilo en la brújula? b) ¿Qué ángulo se desvía la aguja? c) ¿Hacia dónde se desvía el polo norte?`;
+        p.f = [{ l: 'a) B del hilo', u: 'µT', a: p.Bw * 1e6 }, { l: 'b) ángulo', u: '°', a: p.th }, { l: 'c) El polo norte gira', sel: ['hacia el este', 'hacia el oeste'], a: west ? 'hacia el oeste' : 'hacia el este' }];
+        p.sol = `a) B = μ₀I/(2πd) = 4π·10⁻⁷ · ${nf(p.I)} / (2π · ${fmt(p.h / 100, 3)}) = ${fmtSci(p.Bw, 3)} T = ${fmt(p.Bw * 1e6, 2)} µT<br>b) B<sub>hilo</sub> ⊥ B<sub>T</sub> → tg θ = ${fmt(p.Bw * 1e6, 2)} / ${p.BT} = ${fmt(p.Bw / (p.BT * 1e-6), 3)} → θ = ${fmt(p.th, 1)}°<br>c) Regla de la mano derecha: pulgar ${p.north ? 'hacia el norte' : 'hacia el sur'}; ${p.above ? 'por debajo del hilo' : 'por encima del hilo'} los dedos apuntan ${west ? 'al oeste' : 'al este'}.`;
+    }
+    pb = p;
+    $('pb-text').innerHTML = p.text;
+    $('pb-fields').innerHTML = p.f.map((f, i) => f.sel
+        ? `<label class="text-sm font-bold text-slate-700">${f.l}<select id="pb-f${i}" class="sel-in mt-1"><option value="">?</option>${f.sel.map(o => `<option>${o}</option>`).join('')}</select></label>`
+        : `<label class="text-sm font-bold text-slate-700">${f.l} <span class="text-slate-500">(${f.u})</span><input type="text" id="pb-f${i}" class="num-in mt-1" inputmode="decimal"></label>`).join('');
+    $('pb-fbs').innerHTML = ''; $('pb-sol').classList.add('hidden');
+}
+function pbCheck() {
+    const out = pb.f.map((f, i) => {
+        const el = $('pb-f' + i), L = 'abcd'[i]; let kind = 'ok', msg;
+        if (f.sel) { if (!el.value) { kind = 'warn'; msg = `✏️ ${L}) Elige una opción.`; } else if (el.value === f.a) msg = `✅ ${L}) Correcto.`; else { kind = 'bad'; msg = `❌ ${L}) No: aplica la regla de la mano derecha.`; } }
+        else {
+            const v = parseUserNumber(el.value);
+            if (isNaN(v)) { kind = 'warn'; msg = `✏️ ${L}) Escribe un número.`; }
+            else if (near(v, f.a, 0.02)) msg = `✅ ${L}) Correcto: ${f.a < 0.01 ? fmtSci(f.a, 3) : fmt(f.a, 2)} ${f.u}.`;
+            else if (f.u === 'µT' && (near(v, f.a * 1e-6, 0.02))) { kind = 'warn'; msg = `🔍 ${L}) Está en teslas: exprésalo en µT (×10⁶).`; }
+            else if (f.u === 'mT' && near(v, f.a * 1e-3, 0.02)) { kind = 'warn'; msg = `🔍 ${L}) Está en teslas: exprésalo en mT (×10³).`; }
+            else if ((f.u === 'µT' || f.u === 'mT' || f.u === 'N/m') && (near(v, f.a * 100, 0.02) || near(v, f.a / 100, 0.02))) { kind = 'warn'; msg = `🔍 ${L}) Revisa las unidades: las distancias van en metros.`; }
+            else if (f.u === '°' && near(v, (Math.PI / 2 - f.a * DEG) / DEG, 0.02)) { kind = 'warn'; msg = `🔍 ${L}) Ese es el complementario: tg θ = B<sub>hilo</sub>/B<sub>T</sub>, con θ medido desde el norte.`; }
+            else { kind = 'bad'; msg = `❌ ${L}) No es correcto.`; }
+        }
+        return `<div class="text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border ${kind === 'ok' ? 'bg-emerald-100 border-emerald-400 text-emerald-950' : kind === 'warn' ? 'bg-amber-100 border-amber-400 text-amber-950' : 'bg-rose-100 border-rose-300 text-rose-950'}">${msg}</div>`;
+    });
+    $('pb-fbs').innerHTML = out.join('');
+}
+function pbSol() { $('pb-sol').innerHTML = pb.sol; $('pb-sol').classList.remove('hidden'); }
+
+/* ======================================================================
+   ARRANQUE
+   ====================================================================== */
+window.redrawAll = function () {
+    if (activeTab === 'oersted') oeUpdate();
+    if (activeTab === 'medida') { mdUpdate(); mdRender(); }
+    if (activeTab === 'hilos') hiDraw();
+    if (activeTab === 'espira') esDraw();
+};
+let lastTs = null;
+function loop(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0; lastTs = ts;
+    if (activeTab === 'oersted') drawOe(dt);
+    if (activeTab === 'medida') drawMdCompass(dt);
+    requestAnimationFrame(loop);
+}
+window.addEventListener('load', () => {
+    oeUpdate(); mdNewEarth(); hiPointer(); pbNew('hilo');
+    initCommon('oersted');
+    requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
