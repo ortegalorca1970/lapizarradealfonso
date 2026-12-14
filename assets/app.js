@@ -1352,6 +1352,10 @@ function home(){
       <h2>Mi libro: El laboratorio listo para usar</h2>
       <p>132 prácticas de Física y Química para Bachillerato, listas para llevar al laboratorio, con rúbricas, hojas de cálculo y demostraciones para el profesor. Las plantillas de cada práctica se descargan gratis en esta web.</p>
       <div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/B0HTJX8N4M?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="libro/">Qué incluye</a></div></div></div>
+    <div class="bkbox bkterm" data-w="portada-termo"><img class="bkimg" src="img/libro-termoquimica.webp" width="480" height="679" alt="Portada del libro Domina la termoquímica, de Alfonso Ortega Lorca"><div class="tx2"><span class="ey">📙 Para el alumnado · Novedad</span>
+      <h2>Mi libro: Domina la termoquímica</h2>
+      <p>532 problemas de termoquímica resueltos paso a paso para 2.º de Bachillerato y la PAU, ordenados de menor a mayor dificultad: ley de Hess, entalpías de formación, energías de enlace y espontaneidad con ΔG = ΔH − T·ΔS.</p>
+      <div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/B0HW3RR52W?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="libro-termoquimica/">Qué incluye</a></div></div></div>
   </div></section>
   <section class="band alt"><div class="wrap">
     <div class="sh"><h2>Qué encontrarás en cada tema</h2></div>
@@ -1409,6 +1413,7 @@ function course(c, ti){
       <div class="tabs" role="tablist">${TABS.map(([key,n])=>{const q = key==='videos'?(t.pl.length?vn(t.pl):0):M.filter(m=>m.tipo===key).length;
         return `<button class="tab ${tab===key?'on':''}" data-tab="${key}" role="tab" aria-selected="${tab===key}">${n}<span>${q}</span></button>`}).join('')}</div>
       ${inner}
+      ${t.s==='tema-3-termoquimica'||t.s==='tema-10-termoquimica'?`<div class="bkline" data-w="tema-termo-libro"><p>¿Quieres practicar más? En mi libro <b>Domina la termoquímica</b> tienes 532 problemas resueltos paso a paso, de menor a mayor dificultad.</p><div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/B0HW3RR52W?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="libro-termoquimica/">Qué incluye</a></div></div>`:''}
       ${afiBox(c,ti,tab)}
       ${tab!=='videos'&&list.length?`<div class="cafebox"><p>¿Te ha servido este material? Todo es gratis. Puedes apoyar la web suscribiéndote al canal o invitándome a un café.</p><div class="btns"><a class="ytb" href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener">▶ Suscríbete</a><a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">☕ Invítame a un café</a></div></div>`:''}
       <div class="pn">${ti>0?`<a class="btn ghost" href="${tu(c,ti-1)}">← Tema ${ti}</a>`:'<span></span>'}${ti<c.topics.length-1?`<a class="btn" href="${tu(c,ti+1)}">Tema ${ti+2} →</a>`:''}</div>`;
