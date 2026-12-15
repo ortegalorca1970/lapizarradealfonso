@@ -10,3 +10,6 @@
   `node tools/generar-paginas.mjs` y súbelas junto con el cambio.
 - Si cambias `assets/app.css` o `assets/app.js`, sube el número `?v=` en `index.html` y regenera.
 - `lab/` (prácticas del libro) y `practica/` (generador de ejercicios) son páginas independientes.
+- Libros: catálogo `BOOKS` en `assets/app.js` (el más nuevo, el primero). De él salen la franja «Mis libros» de la
+  portada, el aviso en los temas (`temas:`) y la página `libros/` (generada). Cada libro tiene además su página propia
+  (copia de `libro-termoquimica/`) y su portada en `img/` (480 px de ancho, .webp).

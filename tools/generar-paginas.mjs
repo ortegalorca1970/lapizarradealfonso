@@ -28,8 +28,8 @@ const MARK = '<!-- GENERADO por tools/generar-paginas.mjs a partir de index.html
 /* ---- datos del catálogo (la parte de app.js anterior a las utilidades) ---- */
 const a = APP.indexOf('const P = '), b = APP.indexOf('/* ===================== utilidades');
 if (a < 0 || b < 0) throw new Error('No encuentro el catálogo en assets/app.js');
-const D = vm.runInNewContext(APP.slice(a, b) + ';({L, COURSES, MATS, LOOK, TABS})');
-const { L, COURSES, MATS, LOOK, TABS } = D;
+const D = vm.runInNewContext(APP.slice(a, b) + ';({L, COURSES, MATS, LOOK, TABS, BOOKS})');
+const { L, COURSES, MATS, LOOK, TABS, BOOKS } = D;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cu = (c) => `/${c.id}/`;
@@ -70,7 +70,64 @@ const side = (c, cur) => `<nav class="side" aria-label="Temas"><p>Temas de ${esc
   `<a href="${tu(c, i)}"${i === cur ? ' aria-current="page"' : ''}><b>${i + 1}</b><span>${esc(t.t)}</span></a>`).join('')}</nav>`;
 
 /* ---- páginas de tema ---- */
-const urls = [{ loc: '/', pr: '1.0' }, { loc: '/libro/', pr: '0.9' }, { loc: '/libro-termoquimica/', pr: '0.9' }, { loc: '/practica/', pr: '0.8' }];
+/* ---- página «Mis libros» (/libros/), a partir de BOOKS; usa el aspecto de las páginas de libro ---- */
+{
+  const tpl = readFileSync(join(ROOT, 'libro-termoquimica/index.html'), 'utf8');
+  const gc = tpl.slice(tpl.indexOf('<script data-goatcounter'), tpl.indexOf('<script type="application/ld+json">'));
+  const foot = tpl.slice(tpl.indexOf('<footer>'));
+  const AMZ = (b) => `https://www.amazon.es/dp/${b.asin}?tag=alfonso0a9-21`;
+  const cards = BOOKS.map((b) => `<div class="bkcard" data-book="${esc(b.id)}"><a href="../${b.url}"><img src="../${b.img}" width="480" height="${b.h}" alt="Portada de ${esc(b.t)}" loading="lazy"></a><div>${b.nuevo ? '<span class="nv">Novedad</span>' : ''}<span class="para">Para el ${esc(b.para)}</span><h2><a href="../${b.url}">${esc(b.t)}</a></h2><p>${esc(b.d)}</p><div class="bkbtns" data-w="libros"><a class="amz" href="${AMZ(b)}" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="../${b.url}">Qué incluye</a></div></div></div>`).join('\n');
+  const html = `<!DOCTYPE html>
+${MARK}
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis libros de Física y Química | La Pizarra de Alfonso</title>
+<meta name="description" content="Libros de Alfonso Ortega Lorca: problemas resueltos paso a paso para 2.º de Bachillerato y la PAU, y prácticas de laboratorio de Física y Química para el profesorado.">
+<link rel="canonical" href="${SITE}/libros/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mis libros · La Pizarra de Alfonso">
+<meta property="og:url" content="${SITE}/libros/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lab/lab.css?v=5">
+<style>
+.bklist{display:grid;gap:22px}
+.bkcard{display:flex;gap:clamp(18px,3vw,34px);align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:clamp(18px,2.6vw,28px);box-shadow:0 5px 0 var(--ink)}
+.bkcard>a{flex:none}
+.bkcard img{width:clamp(110px,16vw,160px);height:auto;border:3px solid var(--ink);border-radius:4px 10px 10px 4px;box-shadow:5px 7px 0 var(--ink);background:#fff}
+.bkcard h2{font-size:clamp(21px,2.4vw,27px);line-height:1.15;margin:6px 0 8px}
+.bkcard p{margin:0 0 16px;font-weight:600;color:#3d3a52}
+.bkcard .para{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.bkcard .nv{display:inline-block;margin-right:8px;background:#f97316;color:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 9px;font-weight:800;font-size:12px}
+@media(max-width:560px){.bkcard{flex-direction:column}}
+</style>
+${gc}</head>
+<body style="--c:#5b3fd1;--t:#ece8ff">
+<header>
+  <div class="wrap bar">
+    <a href="../" class="brand"><span class="mark" aria-hidden="true"></span><span>La Pizarra de Alfonso<small>Física y Química · ESO y Bachillerato</small></span></a>
+    <a class="btn ghost hb" href="../practica/"><span class="lg">Practica con ejercicios</span><span class="sm">Practica</span></a>
+  </div>
+</header>
+<main>
+<section class="hero"><div class="wrap" style="position:relative;z-index:1;padding-block:clamp(28px,4vw,48px)">
+  <div class="crumb"><a href="../">Inicio</a> › Mis libros</div>
+  <h1><span>Mis libros</span></h1>
+  <p class="lede">Problemas resueltos paso a paso para 2.º de Bachillerato y la PAU, y prácticas de laboratorio para el profesorado. Todos en papel, en Amazon.</p>
+</div></section>
+<div class="wrap bklist" style="padding-block:34px 46px;max-width:1080px">
+${cards}
+</div>
+</main>
+${foot}`;
+  mkdirSync(join(ROOT, 'libros'), { recursive: true });
+  writeFileSync(join(ROOT, 'libros/index.html'), html);
+}
+
+const urls = [{ loc: '/', pr: '1.0' }, { loc: '/libros/', pr: '0.9' }, ...BOOKS.map((b) => ({ loc: '/' + b.url, pr: '0.9' })), { loc: '/practica/', pr: '0.8' }];
 let n = 0;
 for (const c of COURSES) {
   c.topics.forEach((t, i) => {
