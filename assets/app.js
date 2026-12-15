@@ -1217,6 +1217,26 @@ const MATS = {
 };
 
 /* Color de cada curso: c = color fuerte (detalles), t = fondo pastel (siempre con texto oscuro) */
+/* ===================== mis libros =====================
+   Para añadir un libro: una entrada aquí (la más nueva, la primera), su portada en img/ (480 px de ancho)
+   y su página propia (copia de libro-termoquimica/). Después: node tools/generar-paginas.mjs
+   temas: slugs de los temas donde aparece el aviso del libro. */
+const BOOKS = [
+ {id:'pau-quimica-cv-1', asin:'B0HW7V1SF5', url:'libro-pau-quimica-cv-1/', img:'img/libro-pau-quimica-cv-1.webp', h:679, nuevo:true,
+  t:'Domina la PAU de Química. Comunitat Valenciana · Volumen 1', corto:'Domina la PAU de Química · Vol. 1', para:'alumnado',
+  d:'Las 195 preguntas de la PAU de Química de la Comunitat Valenciana de 2010 a 2026, resueltas paso a paso: estequiometría, átomo, enlace, termoquímica, cinética y equilibrio.',
+  aviso:'las preguntas de la PAU de la Comunitat Valenciana de este tema, de 2010 a 2026, resueltas paso a paso',
+  temas:['tema-1-estructura-atomica-sistema-periodico','tema-2-enlace-quimico','tema-3-termoquimica','tema-4-cinetica-quimica','tema-5-equilibrio-quimico-solubilidad','tema-9-examenes-globales-finales']},
+ {id:'termo', asin:'B0HW3RR52W', url:'libro-termoquimica/', img:'img/libro-termoquimica.webp', h:679,
+  t:'Domina la termoquímica', corto:'Domina la termoquímica', para:'alumnado',
+  d:'532 problemas de termoquímica resueltos paso a paso para 2.º de Bachillerato y la PAU, de menor a mayor dificultad.',
+  aviso:'532 problemas de termoquímica resueltos paso a paso, de menor a mayor dificultad',
+  temas:['tema-3-termoquimica','tema-10-termoquimica']},
+ {id:'lab', asin:'B0HTJX8N4M', url:'libro/', img:'img/libro-portada.webp', h:681,
+  t:'El laboratorio listo para usar', corto:'El laboratorio listo para usar', para:'profesorado',
+  d:'132 prácticas de Física y Química para Bachillerato, con rúbricas, hojas de cálculo y demostraciones. Las plantillas se descargan gratis en esta web.',
+  temas:[]},
+];
 const LOOK = {
   '2-eso':{c:'#15803d',t:'#dcfce7',lv:'2º ESO',sub:'Física y Química'}, '3-eso':{c:'#0369a1',t:'#dbeafe',lv:'3º ESO',sub:'Física y Química'}, '4-eso':{c:'#6d28d9',t:'#ede9fe',lv:'4º ESO',sub:'Física y Química'},
   '1-bach':{c:'#c2410c',t:'#ffedd5',lv:'1º Bach',sub:'Física y Química'}, 'quimica-2-bach':{c:'#be185d',t:'#fce7f3',lv:'Química',sub:'2º Bachillerato'}, 'fisica-2-bach':{c:'#a16207',t:'#fef3c7',lv:'Física',sub:'2º Bachillerato'}
@@ -1262,7 +1282,7 @@ function menus(cur){
         <a class="all" href="${cu(c)}">${esc(c.full)}<span>Ver curso →</span></a>
         ${c.topics.map((t,i)=>`<a href="${tu(c,i)}"><b>${i+1}</b><span>${esc(t.t)}</span></a>`).join('')}
       </div></div></div>`).join('');
-  document.getElementById('mob').innerHTML = `<a class="mprac" href="practica/">✎ Practica con ejercicios →</a><a class="mprac" href="simulaciones/">⚗️ Laboratorio virtual →</a>` + COURSES.map(c => `
+  document.getElementById('mob').innerHTML = `<a class="mprac" href="practica/">✎ Practica con ejercicios →</a><a class="mprac" href="simulaciones/">⚗️ Laboratorio virtual →</a><a class="mprac" href="libros/">📚 Mis libros →</a>` + COURSES.map(c => `
     <details style="${sty(c.id)}"><summary><span class="dot"></span>${esc(c.name)}</summary>
       <a href="${cu(c)}">Ver todo el curso →</a>
       ${c.topics.map((t,i)=>`<a href="${tu(c,i)}">${i+1}. ${esc(t.t)}</a>`).join('')}</details>`).join('');
@@ -1348,14 +1368,8 @@ function home(){
       <a class="pbtn" href="practica/">Empezar a practicar →</a></div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap">
-    <div class="bkbox" data-w="portada"><img class="bkimg" src="img/libro-portada.webp" width="480" height="681" alt="Portada del libro El laboratorio listo para usar, de Alfonso Ortega Lorca"><div class="tx2"><span class="ey">📗 Para el profesorado</span>
-      <h2>Mi libro: El laboratorio listo para usar</h2>
-      <p>132 prácticas de Física y Química para Bachillerato, listas para llevar al laboratorio, con rúbricas, hojas de cálculo y demostraciones para el profesor. Las plantillas de cada práctica se descargan gratis en esta web.</p>
-      <div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/B0HTJX8N4M?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="libro/">Qué incluye</a></div></div></div>
-    <div class="bkbox bkterm" data-w="portada-termo"><img class="bkimg" src="img/libro-termoquimica.webp" width="480" height="679" alt="Portada del libro Domina la termoquímica, de Alfonso Ortega Lorca"><div class="tx2"><span class="ey">📙 Para el alumnado · Novedad</span>
-      <h2>Mi libro: Domina la termoquímica</h2>
-      <p>532 problemas de termoquímica resueltos paso a paso para 2.º de Bachillerato y la PAU, ordenados de menor a mayor dificultad: ley de Hess, entalpías de formación, energías de enlace y espontaneidad con ΔG = ΔH − T·ΔS.</p>
-      <div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/B0HW3RR52W?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="libro-termoquimica/">Qué incluye</a></div></div></div>
+    <div class="bks" data-w="portada-libros"><div class="bksh"><div><h2>Mis libros</h2><p>Problemas resueltos y prácticas de laboratorio, en papel.</p></div><a class="btn ghost" href="libros/">Ver todos →</a></div>
+      <div class="bkrow">${BOOKS.map(b=>`<a class="bkmini" href="${b.url}" data-book="${b.id}"><img src="${b.img}" width="480" height="${b.h}"  alt="Portada de ${esc(b.t)}">${b.nuevo?'<span class="nv">Novedad</span>':''}<b>${esc(b.corto)}</b><small>Para el ${b.para}</small></a>`).join('')}</div></div>
   </div></section>
   <section class="band alt"><div class="wrap">
     <div class="sh"><h2>Qué encontrarás en cada tema</h2></div>
@@ -1413,7 +1427,7 @@ function course(c, ti){
       <div class="tabs" role="tablist">${TABS.map(([key,n])=>{const q = key==='videos'?(t.pl.length?vn(t.pl):0):M.filter(m=>m.tipo===key).length;
         return `<button class="tab ${tab===key?'on':''}" data-tab="${key}" role="tab" aria-selected="${tab===key}">${n}<span>${q}</span></button>`}).join('')}</div>
       ${inner}
-      ${t.s==='tema-3-termoquimica'||t.s==='tema-10-termoquimica'?`<div class="bkline" data-w="tema-termo-libro"><p>¿Quieres practicar más? En mi libro <b>Domina la termoquímica</b> tienes 532 problemas resueltos paso a paso, de menor a mayor dificultad.</p><div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/B0HW3RR52W?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="libro-termoquimica/">Qué incluye</a></div></div>`:''}
+      ${BOOKS.filter(b=>b.temas.includes(t.s)).map(b=>`<div class="bkline" data-w="tema-libro" data-book="${b.id}"><p>¿Quieres practicar más? En mi libro <b>${esc(b.t)}</b> tienes ${esc(b.aviso)}.</p><div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/${b.asin}?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="${b.url}">Qué incluye</a></div></div>`).join('')}
       ${afiBox(c,ti,tab)}
       ${tab!=='videos'&&list.length?`<div class="cafebox"><p>¿Te ha servido este material? Todo es gratis. Puedes apoyar la web suscribiéndote al canal o invitándome a un café.</p><div class="btns"><a class="ytb" href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener">▶ Suscríbete</a><a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">☕ Invítame a un café</a></div></div>`:''}
       <div class="pn">${ti>0?`<a class="btn ghost" href="${tu(c,ti-1)}">← Tema ${ti}</a>`:'<span></span>'}${ti<c.topics.length-1?`<a class="btn" href="${tu(c,ti+1)}">Tema ${ti+2} →</a>`:''}</div>`;
