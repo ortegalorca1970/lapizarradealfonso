@@ -650,7 +650,7 @@ const MATS = {
     {code:"Q2B_T04_EX22",tipo:'examenes',title:"Examen de cinética química 2022: resuelto",url:"materiales/quimica-2bach/q2b_t04_ex22_examen-cinetica-2022_resuelto.pdf",pages:4,kb:143},
     {code:"Q2B_T04_EX24A",tipo:'examenes',title:"Examen de cinética y termoquímica 2024: resuelto",url:"materiales/quimica-2bach/q2b_t04_ex24a_examen-cinetica-y-termoquimica-2024_resuelto.pdf",pages:5,kb:151},
     {code:"Q2B_T04_EX24B",tipo:'examenes',title:"Examen de cinética química (curso 2024-25): resuelto",url:"materiales/quimica-2bach/q2b_t04_ex24b_examen-cinetica-2024-25_resuelto.pdf",pages:3,kb:138},
-    {code:"Q2B_T04_EX25",tipo:'examenes',title:"Examen de cinética química (curso 2025-26)",url:"materiales/quimica-2bach/q2b_t04_ex25_examen-cinetica-2025-26.pdf",pages:2,kb:87},
+    {code:"Q2B_T04_EX25",tipo:'examenes',title:"Examen de cinética química (curso 2025-26): resuelto",url:"materiales/quimica-2bach/q2b_t04_ex25_examen-cinetica-2025-26_resuelto.pdf",pages:4,kb:146},
     {code:"Q2B_T04_CTRL26",tipo:'examenes',title:"Control de cinética química (curso 2025-26)",url:"materiales/quimica-2bach/q2b_t04_ctrl26_control-cinetica-2025-26.pdf",pages:2,kb:211},
     {code:"Q2B_T04_CTRL26R",tipo:'examenes',title:"Control de cinética 2025-26: resuelto",url:"materiales/quimica-2bach/q2b_t04_ctrl26r_control-cinetica-resuelto.pdf",pages:16,kb:513},
     {code:"Q2B_T04_CTRL26S",tipo:'examenes',title:"Control de cinética 2025-26: soluciones detalladas",url:"materiales/quimica-2bach/q2b_t04_ctrl26s_control-cinetica-soluciones-detalladas.pdf",pages:14,kb:307}],
