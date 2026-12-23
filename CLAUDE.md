@@ -13,3 +13,6 @@
 - Libros: catálogo `BOOKS` en `assets/app.js` (el más nuevo, el primero). De él salen la franja «Mis libros» de la
   portada, el aviso en los temas (`temas:`) y la página `libros/` (generada). Cada libro tiene además su página propia
   (copia de `libro-termoquimica/`) y su portada en `img/` (480 px de ancho, .webp).
+- `tools/aviso-pdf.py` añade al final de los PDF un recuadro con enlace a la página del libro del tema (en la web, NUNCA a
+  Amazon con código de afiliado: Amazon lo prohíbe dentro de documentos). Los PDF con membrete de un instituto solo
+  enlazan al tema, sin publicidad. Ejecútalo tras subir PDF nuevos y después regenera las páginas.
