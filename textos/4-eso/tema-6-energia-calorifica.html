@@ -1,0 +1,91 @@
+<h2>Calor y temperatura: fórmulas, cambios de estado y problemas resueltos</h2>
+<p>En la calle decimos «hace calor», pero en física calor y temperatura no son lo mismo. La <b>temperatura</b> indica cómo de rápido se mueven, por término medio, las partículas de un cuerpo. El <b>calor</b> es la energía que pasa de un cuerpo a otro porque están a distinta temperatura.</p>
+
+<h3>Fórmulas de energía térmica</h3>
+<table class="tf">
+<tr><th>Para calcular</th><th>Fórmula</th></tr>
+<tr><td>Calor para cambiar la temperatura</td><td>Q = m·c<sub>e</sub>·(T<sub>f</sub> − T<sub>i</sub>)</td></tr>
+<tr><td>Calor para fundir</td><td>Q = m·L<sub>f</sub></td></tr>
+<tr><td>Calor para vaporizar</td><td>Q = m·L<sub>v</sub></td></tr>
+<tr><td>Equilibrio térmico</td><td>Q(cedido) + Q(ganado) = 0</td></tr>
+<tr><td>Dilatación de una barra</td><td>L = L<sub>0</sub>·(1 + α·ΔT)</td></tr>
+<tr><td>De Celsius a kelvin</td><td>T(K) = t(°C) + 273</td></tr>
+</table>
+<p>Una unidad muy usada: 1 cal = 4,18 J.</p>
+
+<h3>Datos del agua</h3>
+<table class="tf">
+<tr><th>Dato</th><th>Valor</th></tr>
+<tr><td>Calor específico del hielo</td><td>2100 J/(kg·°C)</td></tr>
+<tr><td>Calor específico del agua líquida</td><td>4180 J/(kg·°C)</td></tr>
+<tr><td>Calor latente de fusión</td><td>3,35·10<sup>5</sup> J/kg</td></tr>
+<tr><td>Calor latente de vaporización</td><td>2,25·10<sup>6</sup> J/kg</td></tr>
+</table>
+
+<h3>Los cambios de estado</h3>
+<p><b>Mientras una sustancia pura cambia de estado, la temperatura no varía.</b> La energía se usa en separar las partículas, no en moverlas más deprisa. Por eso, en la gráfica de calentamiento hay tramos horizontales: uno en la fusión y otro en la ebullición.</p>
+
+<h3>Cómo se transmite el calor</h3>
+<ul>
+<li><b>Conducción:</b> de partícula a partícula, sin que la materia se desplace. Una cuchara dentro de la sopa.</li>
+<li><b>Convección:</b> con movimiento de un líquido o un gas. El aire caliente que sube de un radiador.</li>
+<li><b>Radiación:</b> sin necesidad de materia. El calor del Sol.</li>
+</ul>
+
+<h3>Problema resuelto 1: el café con leche</h3>
+<div class="penun">
+<p><b>Mezclas 200 g de café a 80 °C con 50 g de leche a 5 °C.</b> ¿A qué temperatura queda? Supón que los dos tienen el mismo calor específico que el agua y que no se pierde calor.</p>
+</div>
+<p>El café cede calor y la leche lo gana, hasta tener la misma temperatura, T:</p>
+<p class="ec">0,200·4180·(T − 80) + 0,050·4180·(T − 5) = 0</p>
+<p>El calor específico es el mismo y se simplifica:</p>
+<p class="ec">0,200·T − 16 + 0,050·T − 0,25 = 0 &nbsp;→&nbsp; T = 16,25/0,250 = <b>65 °C</b></p>
+<p>Comprueba siempre que el resultado está entre las dos temperaturas iniciales.</p>
+
+<h3>Problema resuelto 2: del hielo al agua caliente</h3>
+<div class="penun">
+<p><b>Quieres calentar 100 g de hielo a −10 °C hasta tener agua a 60 °C.</b> a) ¿Cuánta energía hace falta? b) ¿Cuánto tardaría un microondas que aporta 800 W, si todo el calor va al agua?</p>
+</div>
+<p><b>a) Energía.</b> Hay tres tramos, y se calcula cada uno por separado:</p>
+<p class="ec">Calentar el hielo hasta 0 °C: Q<sub>1</sub> = 0,100·2100·10 = 2100 J</p>
+<p class="ec">Fundirlo: Q<sub>2</sub> = 0,100·3,35·10<sup>5</sup> = 33 500 J</p>
+<p class="ec">Calentar el agua hasta 60 °C: Q<sub>3</sub> = 0,100·4180·60 = 25 080 J</p>
+<p class="ec">Q = 2100 + 33 500 + 25 080 = <b>60 680 J = 60,7 kJ</b></p>
+<p>Más de la mitad se gasta en fundir el hielo.</p>
+<p><b>b) Tiempo.</b></p>
+<p class="ec">t = E/P = 60 680/800 = <b>76 s</b></p>
+
+<h3>Problema resuelto 3: ¿qué metal es?</h3>
+<div class="penun">
+<p><b>Se mete una pieza de metal de 300 g a 100 °C en 400 g de agua a 20,0 °C. La temperatura final es de 25,2 °C.</b> Calcula el calor específico del metal.</p>
+</div>
+<p class="ec">Calor que gana el agua: 0,400·4180·(25,2 − 20,0) = 8694 J</p>
+<p class="ec">Calor que cede el metal: 0,300·c<sub>e</sub>·(100 − 25,2) = 22,44·c<sub>e</sub></p>
+<p class="ec">22,44·c<sub>e</sub> = 8694 &nbsp;→&nbsp; <b>c<sub>e</sub> = 387 J/(kg·°C)</b></p>
+<p>Es muy parecido al del cobre, 385 J/(kg·°C).</p>
+
+<h3>Errores que más puntos cuestan</h3>
+<ul>
+<li>Usar una sola fórmula para todo el proceso cuando hay un cambio de estado en medio.</li>
+<li>Poner la masa en gramos con el calor específico en J/(kg·°C).</li>
+<li>Usar el calor específico del agua líquida para el hielo.</li>
+<li>Decir que un cuerpo «tiene calor». Tiene energía térmica; el calor es la que pasa de uno a otro.</li>
+</ul>
+
+<h3>Preguntas frecuentes</h3>
+<h4>¿Por qué el metal parece más frío que la madera si están en la misma habitación?</h4>
+<p>Están a la misma temperatura. El metal conduce mejor y te quita calor de la mano más deprisa.</p>
+<h4>¿Un abrigo da calor?</h4>
+<p>No. Evita que lo pierdas, porque el aire que retiene es mal conductor.</p>
+<h4>¿Por qué una quemadura con vapor es peor que con agua a 100 °C?</h4>
+<p>Porque el vapor, al condensarse en la piel, cede además todo el calor latente.</p>
+<h4>¿Por qué el clima es más suave junto al mar?</h4>
+<p>Porque el agua tiene un calor específico muy alto: tarda mucho en calentarse y en enfriarse.</p>
+
+<h3>Sigue practicando</h3>
+<ul>
+<li><a href="/materiales/4-eso/e4_t06_pro1_actividades-energia-calorifica.pdf" target="_blank" rel="noopener">Actividades de energía calorífica (PDF)</a></li>
+<li><a href="/materiales/4-eso/e4_t06_apu1_presentacion-transmision-de-energia-termica.pdf" target="_blank" rel="noopener">Presentación: transmisión de energía térmica (PDF)</a></li>
+<li><a href="/materiales/4-eso/e4_t06_ex19_examen-energia-termica-2019.pdf" target="_blank" rel="noopener">Examen de energía térmica (2019) (PDF)</a></li>
+<li>Repasa antes <a href="/4-eso/tema-5-trabajo-energia-mecanica/">trabajo y energía mecánica</a></li>
+</ul>

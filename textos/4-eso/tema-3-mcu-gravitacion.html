@@ -1,0 +1,91 @@
+<h2>Movimiento circular uniforme y gravitación: fórmulas y problemas resueltos</h2>
+<p>Una noria, la Luna o un satélite dan vueltas. En un <b>movimiento circular uniforme (MCU)</b> la rapidez es constante, pero la dirección cambia todo el tiempo. Por eso hay aceleración, y para que la haya, tiene que haber una fuerza hacia el centro. En los planetas y satélites, esa fuerza es la <b>gravedad</b>.</p>
+
+<h3>Fórmulas del MCU</h3>
+<table class="tf">
+<tr><th>Para calcular</th><th>Fórmula</th><th>Unidad</th></tr>
+<tr><td>Velocidad angular</td><td>ω = θ/t = 2π/T</td><td>rad/s</td></tr>
+<tr><td>Velocidad lineal</td><td>v = ω·R</td><td>m/s</td></tr>
+<tr><td>Periodo (tiempo de una vuelta)</td><td>T = 2π/ω</td><td>s</td></tr>
+<tr><td>Frecuencia (vueltas por segundo)</td><td>f = 1/T</td><td>Hz</td></tr>
+<tr><td>Aceleración centrípeta</td><td>a<sub>c</sub> = v<sup>2</sup>/R</td><td>m/s<sup>2</sup></td></tr>
+<tr><td>Fuerza centrípeta</td><td>F<sub>c</sub> = m·v<sup>2</sup>/R</td><td>N</td></tr>
+</table>
+<p><b>Una vuelta son 2π radianes.</b> Para pasar de rpm a rad/s: ω = rpm·2π/60.</p>
+
+<h3>Fórmulas de gravitación</h3>
+<table class="tf">
+<tr><th>Para calcular</th><th>Fórmula</th></tr>
+<tr><td>Ley de gravitación universal</td><td>F = G·M·m/d<sup>2</sup></td></tr>
+<tr><td>Gravedad en la superficie de un astro</td><td>g = G·M/R<sup>2</sup></td></tr>
+<tr><td>Velocidad de un satélite</td><td>v = √(G·M/r), con r desde el <b>centro</b> del astro</td></tr>
+</table>
+<p>Con G = 6,67·10<sup>−11</sup> N·m<sup>2</sup>/kg<sup>2</sup>.</p>
+
+<h3>Las leyes de Kepler</h3>
+<ul>
+<li><b>Primera:</b> los planetas giran alrededor del Sol en órbitas elípticas, con el Sol en uno de los focos.</li>
+<li><b>Segunda:</b> la línea que une el planeta con el Sol barre áreas iguales en tiempos iguales. Por eso van más rápido cuando están más cerca.</li>
+<li><b>Tercera:</b> T<sup>2</sup>/r<sup>3</sup> es igual para todos los planetas. Los más lejanos tardan más en dar la vuelta.</li>
+</ul>
+
+<h3>Problema resuelto 1: la noria</h3>
+<div class="penun">
+<p><b>Una noria gigante de 60 m de radio da una vuelta en 30 minutos.</b> Calcula: a) la velocidad angular; b) la velocidad de una cabina; c) su aceleración centrípeta; d) la frecuencia.</p>
+</div>
+<p><b>a) Velocidad angular.</b> El periodo es T = 30·60 = 1800 s:</p>
+<p class="ec">ω = 2π/1800 = <b>3,49·10<sup>−3</sup> rad/s</b></p>
+<p><b>b) Velocidad lineal.</b></p>
+<p class="ec">v = ω·R = 3,49·10<sup>−3</sup>·60 = <b>0,21 m/s</b></p>
+<p>Es menos de 1 km/h: por eso se puede subir sin que se pare.</p>
+<p><b>c) Aceleración centrípeta.</b></p>
+<p class="ec">a<sub>c</sub> = v<sup>2</sup>/R = 0,209<sup>2</sup>/60 = <b>7,3·10<sup>−4</sup> m/s<sup>2</sup></b></p>
+<p><b>d) Frecuencia.</b></p>
+<p class="ec">f = 1/1800 = <b>5,6·10<sup>−4</sup> Hz</b></p>
+
+<h3>Problema resuelto 2: cuánto pesas en la Luna</h3>
+<div class="penun">
+<p><b>Una astronauta tiene, con su equipo, una masa de 80 kg.</b> Calcula la gravedad en la superficie de la Luna y compara su peso allí con el que tendría en la Tierra.</p>
+<p><small>Datos: M(Luna) = 7,35·10<sup>22</sup> kg; R(Luna) = 1,74·10<sup>6</sup> m; g(Tierra) = 9,8 m/s<sup>2</sup>.</small></p>
+</div>
+<p class="ec">g = G·M/R<sup>2</sup> = 6,67·10<sup>−11</sup>·7,35·10<sup>22</sup>/(1,74·10<sup>6</sup>)<sup>2</sup> = <b>1,62 m/s<sup>2</sup></b></p>
+<p class="ec">En la Luna: P = 80·1,62 = <b>130 N</b> · En la Tierra: P = 80·9,8 = <b>784 N</b></p>
+<p>Pesa seis veces menos, aunque su masa es la misma.</p>
+
+<h3>Problema resuelto 3: la Estación Espacial</h3>
+<div class="penun">
+<p><b>La Estación Espacial Internacional gira a unos 410 km de altura.</b> Calcula su velocidad y el tiempo que tarda en dar una vuelta a la Tierra.</p>
+<p><small>Datos: M(Tierra) = 5,97·10<sup>24</sup> kg; R(Tierra) = 6,37·10<sup>6</sup> m.</small></p>
+</div>
+<p>El radio de la órbita se mide desde el centro de la Tierra:</p>
+<p class="ec">r = 6,37·10<sup>6</sup> + 0,41·10<sup>6</sup> = 6,78·10<sup>6</sup> m</p>
+<p class="ec">v = √(6,67·10<sup>−11</sup>·5,97·10<sup>24</sup>/6,78·10<sup>6</sup>) = <b>7,66·10<sup>3</sup> m/s</b></p>
+<p class="ec">T = 2π·r/v = 2π·6,78·10<sup>6</sup>/7664 = 5558 s ≈ <b>93 min</b></p>
+<p>Va a casi 28 000 km/h, y su tripulación ve amanecer unas 16 veces al día.</p>
+
+<h3>Errores que más puntos cuestan</h3>
+<ul>
+<li>Usar la altura del satélite en lugar de la distancia al centro.</li>
+<li>Olvidar elevar al cuadrado la distancia, o no pasar los kilómetros a metros.</li>
+<li>Decir que en el MCU no hay aceleración.</li>
+<li>Usar rpm directamente en v = ω·R.</li>
+<li>Confundir G, que es una constante universal, con g, que depende del astro.</li>
+</ul>
+
+<h3>Preguntas frecuentes</h3>
+<h4>¿Por qué la Luna no cae sobre la Tierra?</h4>
+<p>En realidad, está cayendo todo el tiempo. Como además avanza de lado, la caída curva su camino y da vueltas en lugar de acercarse.</p>
+<h4>¿Hay gravedad en la Estación Espacial?</h4>
+<p>Sí, casi un 90 % de la que hay en el suelo. Los astronautas flotan porque ellos y la nave caen a la vez.</p>
+<h4>¿La fuerza centrípeta es una fuerza nueva?</h4>
+<p>No. Es el papel que hace otra fuerza: la gravedad en un satélite, la tensión en una cuerda o el rozamiento en una curva.</p>
+<h4>Si dos puntos de un disco giran juntos, ¿llevan la misma velocidad?</h4>
+<p>La misma velocidad angular, sí. La lineal es mayor cuanto más lejos del centro.</p>
+
+<h3>Sigue practicando</h3>
+<ul>
+<li><a href="/materiales/4-eso/e4_t03_apu1_presentacion-movimiento-de-los-planetas.pdf" target="_blank" rel="noopener">Presentación: el movimiento de los planetas a través de la historia (PDF)</a></li>
+<li><a href="/materiales/4-eso/e4_t03_ex16_examen-mcu-y-gravitacion-2016.pdf" target="_blank" rel="noopener">Examen de MCU y gravitación (2016) (PDF)</a></li>
+<li><a href="/materiales/4-eso/e4_t03_ex09_examen-gravitacion-2009.pdf" target="_blank" rel="noopener">Examen de gravitación (2009) (PDF)</a></li>
+<li>Repasa antes <a href="/4-eso/tema-2-dinamica-leyes-newton/">las leyes de Newton</a></li>
+</ul>
