@@ -21,3 +21,5 @@
   En `assets/app.js` todas las pestañas con contenido se escriben en la página y las inactivas se ocultan con `hidden`
   (así Google ve los enlaces a los PDF); no vuelvas a dibujar solo la activa.
 - `tools/titulos-pdf.py` pone el título del catálogo a los PDF que no lo tienen.
+- Texto propio de un tema (explicación, fórmulas, problema resuelto, preguntas): `textos/<curso>/<slug>.html`. El generador lo mete
+  en la página y `assets/app.js` lo recoloca bajo las pestañas. Nunca con problemas de selectividad resueltos.

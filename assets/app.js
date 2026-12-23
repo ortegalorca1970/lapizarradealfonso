@@ -1239,6 +1239,8 @@ const tu = (c,i) => '/'+c.id+'/'+c.topics[i].s+'/';
 const app = document.getElementById('app');
 const SRCH = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1b2e" stroke-width="2.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
 let tab = 'videos';
+/* texto propio del tema (textos/…): viene escrito en la página y se recoloca al dibujar */
+const TEXTO = document.getElementById('explicacion');
 
 function card(key){
   const [id, first, n, title] = L[key];
@@ -1401,7 +1403,7 @@ function course(c, ti){
     return `<div role="tabpanel"${key===tab?'':' hidden'}><h2 class="vh">${esc(TABS.find(x=>x[0]===key)[1])}: ${esc(t.t)}</h2>${inner}</div>`; };
     body = `<div class="thead"><h1>${ti+1}. ${esc(t.t)}</h1>
         ${t.d?`<p class="tintro">${esc(t.d)}</p>`:''}
-        <div class="meta"><span class="code">${code(c,ti)}</span><span><b>${vn(t.pl)}</b> vídeos</span><span><b>${M.length}</b> PDF</span></div>
+        <div class="meta"><span class="code">${code(c,ti)}</span><span><b>${vn(t.pl)}</b> vídeos</span><span><b>${M.length}</b> PDF</span>${TEXTO?`<a class="irtxt" href="${tu(c,ti)}#explicacion">Explicación y problema resuelto ↓</a>`:''}</div>
         ${t.revisar?'<div class="warn">Asignación provisional de vídeos: pendiente de revisar.</div>':''}
         ${t.sim?`<div class="simbox"><span class="ic" aria-hidden="true">⚗️</span><div><b>Laboratorio virtual</b><p>Simulación interactiva con retos autocorregibles.</p></div><div class="btns">${t.sim.map(([f,l])=>`<a class="btn" href="simulaciones/${f}.html">${esc(l)} →</a>`).join('')}</div></div>`:''}</div>
       <div class="tabs" role="tablist">${TABS.map(([key,n])=>{const q = key==='videos'?(t.pl.length?vn(t.pl):0):M.filter(m=>m.tipo===key).length;
@@ -1410,6 +1412,7 @@ function course(c, ti){
       ${BOOKS.filter(b=>b.temas.includes(t.s)).map(b=>`<div class="bkline" data-w="tema-libro" data-book="${b.id}"><p>¿Quieres practicar más? En mi libro <b>${esc(b.t)}</b> tienes ${esc(b.aviso)}.</p><div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/${b.asin}?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="${b.url}">Qué incluye</a></div></div>`).join('')}
       ${afiBox(c,ti,tab)}
       ${tab!=='videos'&&list.length?`<div class="cafebox"><p>¿Te ha servido este material? Todo es gratis. Puedes apoyar la web suscribiéndote al canal o invitándome a un café.</p><div class="btns"><a class="ytb" href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener">▶ Suscríbete</a><a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">☕ Invítame a un café</a></div></div>`:''}
+      <div id="hueco-texto"></div>
       <div class="pn">${ti>0?`<a class="btn ghost" href="${tu(c,ti-1)}">← Tema ${ti}</a>`:'<span></span>'}${ti<c.topics.length-1?`<a class="btn" href="${tu(c,ti+1)}">Tema ${ti+2} →</a>`:''}</div>`;
   }
   app.innerHTML = `
@@ -1418,6 +1421,7 @@ function course(c, ti){
     ${sbox('cq')}
   </div></section>
   <div class="wrap layout" style="${sty(c.id)}"><nav class="side" aria-label="Temas">${side}</nav><div>${body}</div></div>`;
+  if(TEXTO) document.getElementById('hueco-texto')?.replaceWith(TEXTO);
   bindSearch('cq');
   const on = app.querySelector('.side a.on'); if(on && innerWidth<900) on.scrollIntoView({block:'nearest',inline:'center'});
 }

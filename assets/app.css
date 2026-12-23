@@ -305,3 +305,11 @@ footer .afi{flex-basis:100%;font-size:13px;font-weight:600;opacity:.8}
 
 [role=tabpanel][hidden]{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.txt{margin:34px 0 26px;padding:clamp(18px,3vw,32px);background:#fff;border:2.5px solid var(--ink);border-radius:20px;font-size:17px;line-height:1.6;scroll-margin-top:90px}
+.txt h2{font-size:clamp(23px,2.6vw,29px);line-height:1.2;margin:0 0 12px}.txt h3{font-size:21px;margin:28px 0 8px}.txt h4{font-size:17px;margin:16px 0 2px}
+.txt p{margin:8px 0}.txt ul{margin:8px 0;padding-left:22px}.txt li{margin:6px 0}.txt a{color:var(--c);font-weight:700;text-decoration:underline}
+.txt sub,.txt sup{font-size:.72em;line-height:0}
+.txt .tf{width:100%;border-collapse:collapse;margin:12px 0}.txt .tf th{background:var(--t);text-align:left}.txt .tf th,.txt .tf td{border:1.5px solid #d9d9e6;padding:9px 11px;vertical-align:top}
+.txt .penun{background:var(--t);border-radius:14px;padding:10px 16px;margin:12px 0}.txt .ec{padding:9px 14px;border-left:4px solid var(--c);background:#f7f7fb;overflow-x:auto}
+.irtxt{color:var(--c);font-weight:800;text-decoration:underline}

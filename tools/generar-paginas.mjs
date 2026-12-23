@@ -89,6 +89,9 @@ function tituloTema(c, t, M) {
   return q.length ? `${base}: ${junta(q)}${M.length ? ' (PDF)' : ''}` : base;
 }
 
+/* ---- texto propio del tema: textos/<curso>/<slug>.html (opcional) ---- */
+const texto = (c, t) => { const f = join(ROOT, 'textos', c.id, t.s + '.html'); return existsSync(f) ? `<article id="explicacion" class="txt">\n${readFileSync(f, 'utf8').trim()}\n</article>\n` : ''; };
+
 /* ---- páginas de tema ---- */
 /* ---- página «Mis libros» (/libros/), a partir de BOOKS; usa el aspecto de las páginas de libro ---- */
 {
@@ -169,7 +172,7 @@ for (const c of COURSES) {
 <div class="wrap layout">${side(c, i)}<div>
 <div class="thead"><h1>${i + 1}. ${esc(t.t)}</h1>${t.d ? `<p class="tintro">${esc(t.d)}</p>` : ''}</div>
 ${parts.join('\n') || '<p>Pronto habrá materiales en este tema.</p>'}
-<p>${i > 0 ? `<a href="${tu(c, i - 1)}">← Tema ${i}: ${esc(c.topics[i - 1].t)}</a>` : ''}${i < c.topics.length - 1 ? ` · <a href="${tu(c, i + 1)}">Tema ${i + 2}: ${esc(c.topics[i + 1].t)} →</a>` : ''}</p>
+${texto(c, t)}<p>${i > 0 ? `<a href="${tu(c, i - 1)}">← Tema ${i}: ${esc(c.topics[i - 1].t)}</a>` : ''}${i < c.topics.length - 1 ? ` · <a href="${tu(c, i + 1)}">Tema ${i + 2}: ${esc(c.topics[i + 1].t)} →</a>` : ''}</p>
 </div></div>`;
     const path = tu(c, i);
     mkdirSync(join(ROOT, path), { recursive: true });
