@@ -806,8 +806,7 @@ const MATS = {
     {code:"Q2B_T08_PRO2",tipo:'problemas',title:"Actividades PAU: formulación, nomenclatura y reacciones orgánicas",url:"materiales/quimica-2bach/q2b_t08_pro2_actividades-pau-organica.pdf",pages:3,kb:156},
     {code:"Q2B_T08_SOL3",tipo:'problemas',title:"Ejercicios de orgánica resueltos a mano",url:"materiales/quimica-2bach/q2b_t08_sol3_ejercicios-organica-resueltos-a-mano.pdf",pages:9,kb:2543},
     {code:"Q2B_T08_PAU1",tipo:'examenes',title:"PAU Comunitat Valenciana: orgánica, enunciados 2023–2025",url:"materiales/quimica-2bach/q2b_t08_pau1_pau-cv-organica-enunciados.pdf",pages:5,kb:936},
-    {code:"Q2B_T08_PAU2",tipo:'examenes',title:"PAU Comunitat Valenciana: ejercicios de química orgánica",url:"materiales/quimica-2bach/q2b_t08_pau2_pau-cv-organica-ejercicios.pdf",pages:9,kb:164},
-    {code:"Q2B_T08_SOL4",tipo:'problemas',title:"Ejercicios del libro de Oxford resueltos (química orgánica)",url:"materiales/quimica-2bach/q2b_t08_sol4_ejercicios-libro-oxford-resueltos.pdf",pages:15,kb:628}],
+    {code:"Q2B_T08_PAU2",tipo:'examenes',title:"PAU Comunitat Valenciana: ejercicios de química orgánica",url:"materiales/quimica-2bach/q2b_t08_pau2_pau-cv-organica-ejercicios.pdf",pages:9,kb:164}],
   '1-bach/11':[
     {code:"B1_T11_APU1",tipo:'apuntes',title:"Introducción a la química orgánica (63 diapositivas)",url:"materiales/1-bach/b1_t11_apu1_introduccion-quimica-organica.pdf",pages:63,kb:2173},
     {code:"B1_T11_APU2",tipo:'apuntes',title:"Reglas IUPAC de formulación y nomenclatura orgánica",url:"materiales/1-bach/b1_t11_apu2_reglas-iupac-formulacion-organica.pdf",pages:15,kb:227},

@@ -321,3 +321,4 @@ footer .afi{flex-basis:100%;font-size:13px;font-weight:600;opacity:.8}
 @media(max-width:560px){.bar{gap:10px}.bar .brand{font-size:18px;gap:9px}.bar .mobb .tx{display:none}.bar .mobb{padding:8px 14px}}
 @media(max-width:375px){.bar{gap:7px}.bar .brand{font-size:15px;gap:7px}.bar .mark{width:32px;height:32px}.bar .practb,.bar .mobb{padding:8px 11px!important}}
 .txt .penun .tf{background:#fff}
+@media(max-width:600px){.txt .tf{display:block;overflow-x:auto;font-size:15px}.txt .tf th,.txt .tf td{padding:7px 8px}}
