@@ -313,3 +313,10 @@ footer .afi{flex-basis:100%;font-size:13px;font-weight:600;opacity:.8}
 .txt .tf{width:100%;border-collapse:collapse;margin:12px 0}.txt .tf th{background:var(--t);text-align:left}.txt .tf th,.txt .tf td{border:1.5px solid #d9d9e6;padding:9px 11px;vertical-align:top}
 .txt .penun{background:var(--t);border-radius:14px;padding:10px 16px;margin:12px 0}.txt .ec{padding:9px 14px;border-left:4px solid var(--c);background:#f7f7fb;overflow-x:auto}
 .irtxt{color:var(--c);font-weight:800;text-decoration:underline}
+
+/* cabecera: los botones se reducen antes de tapar el nombre de la web */
+@media(max-width:1060px){.bar .ytb .tx,.bar .cafe .tx{display:none}.bar .ytb,.bar .cafe{padding:8px 13px;margin-right:0}}
+@media(max-width:760px){.bar .ytb,.bar .cafe{display:none}}
+@media(max-width:640px){.bar .practb .tx{display:none}.bar .practb{padding:8px 13px}}
+@media(max-width:560px){.bar{gap:10px}.bar .brand{font-size:18px;gap:9px}.bar .mobb .tx{display:none}.bar .mobb{padding:8px 14px}}
+@media(max-width:375px){.bar{gap:7px}.bar .brand{font-size:15px;gap:7px}.bar .mark{width:32px;height:32px}.bar .practb,.bar .mobb{padding:8px 11px!important}}
