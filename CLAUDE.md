@@ -16,3 +16,8 @@
 - `tools/aviso-pdf.py` añade al final de los PDF un recuadro con enlace a la página del libro del tema (en la web, NUNCA a
   Amazon con código de afiliado: Amazon lo prohíbe dentro de documentos). Los PDF con membrete de un instituto solo
   enlazan al tema, sin publicidad. Ejecútalo tras subir PDF nuevos y después regenera las páginas.
+- SEO: los títulos, descripciones, datos estructurados y la imagen para compartir (`img/compartir.png`) de cursos y temas los
+  escribe `tools/generar-paginas.mjs`. También rellena en `index.html` el bloque `<!--seo:…-->` y el `<main>`: no los edites a mano.
+  En `assets/app.js` todas las pestañas con contenido se escriben en la página y las inactivas se ocultan con `hidden`
+  (así Google ve los enlaces a los PDF); no vuelvas a dibujar solo la activa.
+- `tools/titulos-pdf.py` pone el título del catálogo a los PDF que no lo tienen.

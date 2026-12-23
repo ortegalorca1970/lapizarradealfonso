@@ -1390,12 +1390,15 @@ function course(c, ti){
     const M = mats(c,ti);
     if(tab==='videos' && !t.pl.length && M.length) tab = M[0].tipo;
     const list = M.filter(m=>m.tipo===tab);
-    let inner;
-    if(tab==='videos') inner = `<div class="grid ${t.pl.length===1?'solo':'big'}">${t.pl.map(card).join('')}</div>`;
+    /* Todas las pestañas con contenido están en la página (Google las lee); solo se muestra la activa. */
+    const panel = key => { const list = M.filter(m=>m.tipo===key); let inner;
+    if(key==='videos') inner = `<div class="grid ${t.pl.length===1?'solo':'big'}">${t.pl.map(card).join('')}</div>`;
     else if(list.length) inner = `<div class="docs">${list.map(m=>`<div class="doc ${m.tipo}"><span class="pdf">PDF</span>
         <div><div class="t">${esc(m.title)}</div><div class="s"><span class="code">${esc(m.code)}</span><span>${m.pages} ${plural(m.pages,'página','páginas')}</span><span>${size(m.kb)}</span></div></div>
         <a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">Abrir PDF</a></div>`).join('')}</div>`;
-    else inner = `<div class="empty"><b>Todavía no hay ${esc(TABS.find(x=>x[0]===tab)[1].toLowerCase())} en este tema.</b><br>¡Pronto habrá más!</div>`;
+    else inner = `<div class="empty"><b>Todavía no hay ${esc(TABS.find(x=>x[0]===key)[1].toLowerCase())} en este tema.</b><br>¡Pronto habrá más!</div>`;
+    if(key!==tab && !(key==='videos'?t.pl.length:list.length)) return '';
+    return `<div role="tabpanel"${key===tab?'':' hidden'}><h2 class="vh">${esc(TABS.find(x=>x[0]===key)[1])}: ${esc(t.t)}</h2>${inner}</div>`; };
     body = `<div class="thead"><h1>${ti+1}. ${esc(t.t)}</h1>
         ${t.d?`<p class="tintro">${esc(t.d)}</p>`:''}
         <div class="meta"><span class="code">${code(c,ti)}</span><span><b>${vn(t.pl)}</b> vídeos</span><span><b>${M.length}</b> PDF</span></div>
@@ -1403,7 +1406,7 @@ function course(c, ti){
         ${t.sim?`<div class="simbox"><span class="ic" aria-hidden="true">⚗️</span><div><b>Laboratorio virtual</b><p>Simulación interactiva con retos autocorregibles.</p></div><div class="btns">${t.sim.map(([f,l])=>`<a class="btn" href="simulaciones/${f}.html">${esc(l)} →</a>`).join('')}</div></div>`:''}</div>
       <div class="tabs" role="tablist">${TABS.map(([key,n])=>{const q = key==='videos'?(t.pl.length?vn(t.pl):0):M.filter(m=>m.tipo===key).length;
         return `<button class="tab ${tab===key?'on':''}" data-tab="${key}" role="tab" aria-selected="${tab===key}">${n}<span>${q}</span></button>`}).join('')}</div>
-      ${inner}
+      ${TABS.map(([k])=>panel(k)).join('')}
       ${BOOKS.filter(b=>b.temas.includes(t.s)).map(b=>`<div class="bkline" data-w="tema-libro" data-book="${b.id}"><p>¿Quieres practicar más? En mi libro <b>${esc(b.t)}</b> tienes ${esc(b.aviso)}.</p><div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/${b.asin}?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="${b.url}">Qué incluye</a></div></div>`).join('')}
       ${afiBox(c,ti,tab)}
       ${tab!=='videos'&&list.length?`<div class="cafebox"><p>¿Te ha servido este material? Todo es gratis. Puedes apoyar la web suscribiéndote al canal o invitándome a un café.</p><div class="btns"><a class="ytb" href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener">▶ Suscríbete</a><a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">☕ Invítame a un café</a></div></div>`:''}

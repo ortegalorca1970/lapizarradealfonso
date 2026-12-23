@@ -21,7 +21,9 @@ import vm from 'node:vm';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://' + readFileSync(join(ROOT, 'CNAME'), 'utf8').trim();
-const SHELL = readFileSync(join(ROOT, 'index.html'), 'utf8');
+const INDEX = readFileSync(join(ROOT, 'index.html'), 'utf8');
+/* El bloque <!--seo:…--> y el <main> de index.html los escribe este programa; no se copian a las demás páginas. */
+const SHELL = INDEX.replace(/<!--seo:inicio-->[\s\S]*?<!--seo:fin-->\n?/, '');
 const APP = readFileSync(join(ROOT, 'assets/app.js'), 'utf8');
 const MARK = '<!-- GENERADO por tools/generar-paginas.mjs a partir de index.html y assets/app.js: no editar a mano -->';
 
@@ -48,7 +50,11 @@ for (const c of COURSES) {
 }
 
 /* ---- plantilla de página ---- */
-function page({ path, title, description, main, robots }) {
+const OGIMG = `<meta property="og:image" content="${SITE}/img/compartir.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:locale" content="es_ES">\n<meta name="twitter:card" content="summary_large_image">`;
+const ldjson = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': o }).replace(/</g, '\\u003c')}</script>`;
+const AUTOR = { '@type': 'Person', '@id': SITE + '/#alfonso', name: 'Alfonso Ortega Lorca', jobTitle: 'Profesor de Física y Química', url: SITE + '/', sameAs: ['https://www.youtube.com/@FisicayQuimicaConAlfonso'] };
+const migas = (...xs) => ({ '@type': 'BreadcrumbList', itemListElement: xs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
+function page({ path, title, description, main, robots, ld }) {
   let h = SHELL;
   const rep = (re, val, what) => { if (!re.test(h)) throw new Error(`No encuentro ${what} en index.html`); h = h.replace(re, val); };
   rep(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`, '<title>');
@@ -56,7 +62,7 @@ function page({ path, title, description, main, robots }) {
   rep(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}${path}">` +
     `\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="La Pizarra de Alfonso">` +
     `\n<meta property="og:title" content="${esc(title)}">\n<meta property="og:description" content="${esc(description)}">` +
-    `\n<meta property="og:url" content="${SITE}${path}">` +
+    `\n<meta property="og:url" content="${SITE}${path}">\n${OGIMG}` + (ld ? '\n' + ldjson(ld) : '') +
     (robots ? `\n<meta name="robots" content="${robots}">` : ''), 'la dirección canónica');
   rep(/<main id="app">[\s\S]*?<\/main>/, `<main id="app">\n${main}\n</main>`, '<main id="app">');
   return h.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARK);
@@ -68,6 +74,20 @@ ${isTopic ? `<p class="ct">${esc(c.full)}</p>` : `<h1>${esc(c.full)}</h1>`}</div
 
 const side = (c, cur) => `<nav class="side" aria-label="Temas"><p>Temas de ${esc(c.name)}</p>${c.topics.map((t, i) =>
   `<a href="${tu(c, i)}"${i === cur ? ' aria-current="page"' : ''}><b>${i + 1}</b><span>${esc(t.t)}</span></a>`).join('')}</nav>`;
+
+/* ---- título para buscadores: tema + nivel + lo que hay de verdad en el tema ---- */
+const NIVEL = { '2-eso': '2.º ESO', '3-eso': '3.º ESO', '4-eso': '4.º ESO', '1-bach': '1.º Bachillerato', 'quimica-2-bach': '2.º Bachillerato', 'fisica-2-bach': '2.º Bachillerato' };
+const MATERIA = { 'quimica-2-bach': 'Química', 'fisica-2-bach': 'Física' };
+const resuelto = (m) => /_sol\d|resuelt|resoluci|\bsoluci|solucionari/i.test(m.title + ' ' + m.url) && !/sin (resolver|soluci)/i.test(m.title);
+function tituloTema(c, t, M) {
+  const pr = M.filter((m) => m.tipo === 'problemas'), nv = NIVEL[c.id];
+  if (/^ex[aá]men/i.test(t.t)) return `${t.t} de ${MATERIA[c.id] || 'Física y Química'} ${nv} (PDF)`;
+  const base = `${t.t} ${nv}`;
+  const q = [pr.length ? (pr.some(resuelto) ? 'problemas resueltos' : 'problemas') : '', M.some((m) => m.tipo === 'apuntes') ? 'apuntes' : '', M.some((m) => m.tipo === 'examenes') ? 'exámenes' : '', t.pl.length && !M.length ? 'vídeos' : ''].filter(Boolean);
+  const junta = (a) => a.length > 1 ? a.slice(0, -1).join(', ') + (/^i/i.test(a.at(-1)) ? ' e ' : ' y ') + a.at(-1) : a[0];
+  while (q.length > 1 && `${base}: ${junta(q)} (PDF)`.length > 72) q.pop();
+  return q.length ? `${base}: ${junta(q)}${M.length ? ' (PDF)' : ''}` : base;
+}
 
 /* ---- páginas de tema ---- */
 /* ---- página «Mis libros» (/libros/), a partir de BOOKS; usa el aspecto de las páginas de libro ---- */
@@ -89,6 +109,7 @@ ${MARK}
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mis libros · La Pizarra de Alfonso">
 <meta property="og:url" content="${SITE}/libros/">
+${OGIMG}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -140,7 +161,7 @@ for (const c of COURSES) {
       const list = M.filter((m) => m.tipo === key);
       if (list.length) parts.push(`<h2>${esc(name)}</h2><ul>${list.map((m) => `<li><a href="/${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a> · PDF, ${m.pages} ${m.pages === 1 ? 'página' : 'páginas'}</li>`).join('')}</ul>`);
     }
-    const what = [vids ? `${vids} vídeos` : (t.pl.length ? 'vídeos' : ''), M.some((m) => m.tipo === 'apuntes') ? 'apuntes' : '', M.some((m) => m.tipo === 'problemas') ? 'problemas resueltos' : '', M.some((m) => m.tipo === 'examenes') ? 'exámenes' : ''].filter(Boolean);
+    const what = [vids ? `${vids} vídeos` : (t.pl.length ? 'vídeos' : ''), M.some((m) => m.tipo === 'apuntes') ? 'apuntes' : '', M.some((m) => m.tipo === 'problemas') ? (M.some((m) => m.tipo === 'problemas' && resuelto(m)) ? 'problemas resueltos' : 'problemas') : '', M.some((m) => m.tipo === 'examenes') ? 'exámenes' : ''].filter(Boolean);
     const whatTxt = what.length > 1 ? what.slice(0, -1).join(', ') + ' y ' + what.at(-1) : (what[0] || 'materiales');
     let description = `${t.t} (${c.full}): ${whatTxt}, gratis. ${t.d || ''}`.trim();
     if (description.length > 160) description = description.slice(0, 157).replace(/\s+\S*$/, '') + '…';
@@ -152,7 +173,10 @@ ${parts.join('\n') || '<p>Pronto habrá materiales en este tema.</p>'}
 </div></div>`;
     const path = tu(c, i);
     mkdirSync(join(ROOT, path), { recursive: true });
-    writeFileSync(join(ROOT, path, 'index.html'), page({ path, title: `${t.t} · ${c.full} | La Pizarra de Alfonso`, description, main }));
+    writeFileSync(join(ROOT, path, 'index.html'), page({ path, title: tituloTema(c, t, M), description, main, ld: [
+      migas(['Inicio', '/'], [c.full, cu(c)], [t.t, path]),
+      { '@type': 'LearningResource', name: `${t.t} (${c.full})`, description, url: SITE + path, inLanguage: 'es', isAccessibleForFree: true, educationalLevel: c.full.replace(/^(Química|Física) /, ''), learningResourceType: what, about: t.t, author: AUTOR },
+    ] }));
     urls.push({ loc: path, pr: '0.7' }); n++;
   });
 
@@ -165,11 +189,26 @@ ${parts.join('\n') || '<p>Pronto habrá materiales en este tema.</p>'}
 </div></div>`;
   mkdirSync(join(ROOT, cu(c)), { recursive: true });
   writeFileSync(join(ROOT, cu(c), 'index.html'), page({
-    path: cu(c), main,
+    path: cu(c), main, ld: [migas(['Inicio', '/'], [c.full, cu(c)])],
     title: `${c.full}: vídeos, apuntes y problemas resueltos | La Pizarra de Alfonso`,
     description: `${c.full} explicada tema a tema: vídeos, apuntes, problemas resueltos y exámenes${total ? ` (${total} PDF)` : ''}. Gratis.`,
   }));
   urls.push({ loc: cu(c), pr: '0.9' });
+}
+
+/* ---- portada: contenido y enlaces escritos en HTML (assets/app.js dibuja encima) ---- */
+{
+  const title = INDEX.match(/<title>([\s\S]*?)<\/title>/)[1], desc = INDEX.match(/<meta name="description" content="([^"]*)">/)[1];
+  const seo = `<!--seo:inicio--><meta property="og:type" content="website">\n<meta property="og:site_name" content="La Pizarra de Alfonso">\n<meta property="og:title" content="${title}">\n<meta property="og:description" content="${desc}">\n<meta property="og:url" content="${SITE}/">\n${OGIMG}\n${ldjson([
+    { '@type': 'WebSite', '@id': SITE + '/#web', name: 'La Pizarra de Alfonso', alternateName: ['La Pizarra de Alfonso Ortega', 'lapizarradealfonso.com'], url: SITE + '/', inLanguage: 'es', publisher: { '@id': SITE + '/#alfonso' } }, AUTOR])}<!--seo:fin-->`;
+  const main = `<main id="app">
+<section class="hero"><div class="wrap"><h1>Física y Química <span>explicada fácil</span>, de 2º ESO a 2º Bachillerato</h1>
+<p class="lede">Vídeos, apuntes, problemas resueltos y exámenes, ordenados por curso y por tema.</p></div></section>
+<div class="wrap">
+${COURSES.map((c) => `<h2><a href="${cu(c)}">${esc(c.full)}</a></h2>\n<ul>${c.topics.map((t, i) => `<li><a href="${tu(c, i)}">${esc(t.t)}</a></li>`).join('')}</ul>`).join('\n')}
+</div>
+</main>`;
+  writeFileSync(join(ROOT, 'index.html'), INDEX.replace(/<!--seo:inicio-->[\s\S]*?<!--seo:fin-->/, () => seo).replace(/<main id="app">[\s\S]*?<\/main>/, () => main));
 }
 
 /* ---- 404: misma web (muestra la portada), sin indexar ---- */
@@ -177,6 +216,7 @@ writeFileSync(join(ROOT, '404.html'), page({ path: '/404.html', title: 'Página 
 
 /* ---- prácticas de /lab/ ---- */
 const labDir = join(ROOT, 'lab');
+if (existsSync(join(labDir, 'index.html'))) urls.push({ loc: '/lab/', pr: '0.8' });
 if (existsSync(labDir)) for (const d of readdirSync(labDir).sort()) if (existsSync(join(labDir, d, 'index.html'))) urls.push({ loc: `/lab/${d}/`, pr: '0.6' });
 
 /* ---- simulaciones de /simulaciones/ ---- */
