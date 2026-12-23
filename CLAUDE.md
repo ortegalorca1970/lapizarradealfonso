@@ -23,3 +23,5 @@
 - `tools/titulos-pdf.py` pone el título del catálogo a los PDF que no lo tienen.
 - Texto propio de un tema (explicación, fórmulas, problema resuelto, preguntas): `textos/<curso>/<slug>.html`. El generador lo mete
   en la página y `assets/app.js` lo recoloca bajo las pestañas. Nunca con problemas de selectividad resueltos.
+- Los textos de `textos/1-bach/` y `textos/4-eso/` siguen el mismo modelo que los de Química de 2.º: explicación, tabla de fórmulas,
+  problemas inventados resueltos, errores, preguntas y enlaces a PDF. g = 9,8 m/s²; ΔU = Q + W; R = 0,082 (gases) o 8,314 (energías).
