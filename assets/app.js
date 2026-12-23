@@ -513,7 +513,7 @@ const MATS = {
     {code:"B1_T02_EX20B",tipo:'examenes',title:"Examen de los temas 1 y 2, 2020 (examen 2)",url:"materiales/1-bach/b1_t02_ex20b_examen-temas-1-y-2-2020-b.pdf",pages:2,kb:73},
     {code:"B1_T02_EX22",tipo:'examenes',title:"Examen de los temas 1 y 2 (2022)",url:"materiales/1-bach/b1_t02_ex22_examen-temas-1-y-2-2022.pdf",pages:2,kb:70}],
   'quimica-2-bach/1':[
-    {code:"Q2B_T01_APU1",tipo:'apuntes',title:"Apuntes: estructura de la materia (desarrollo completo)",url:"materiales/quimica-2bach/q2b_t01_apu1_estructura-atomica-desarrollo.pdf",pages:36,kb:660},
+    {code:"Q2B_T01_APU1",tipo:'apuntes',title:"Apuntes: estructura de la materia (desarrollo completo)",url:"materiales/quimica-2bach/q2b_t01_apu1_estructura-atomica-desarrollo.pdf",pages:35,kb:702},
     {code:"Q2B_T01_APU2",tipo:'apuntes',title:"Apuntes: estructura electrónica de los átomos",url:"materiales/quimica-2bach/q2b_t01_apu2_estructura-electronica-de-los-atomos.pdf",pages:49,kb:933},
     {code:"Q2B_T01_APU3",tipo:'apuntes',title:"Resumen: estructura electrónica y sistema periódico",url:"materiales/quimica-2bach/q2b_t01_apu3_resumen-estructura-electronica-y-sistema-periodico.pdf",pages:29,kb:537},
     {code:"Q2B_T01_APU4",tipo:'apuntes',title:"Apuntes: el sistema periódico",url:"materiales/quimica-2bach/q2b_t01_apu4_sistema-periodico.pdf",pages:20,kb:513},
