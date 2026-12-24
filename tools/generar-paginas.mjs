@@ -53,7 +53,7 @@ for (const c of COURSES) {
 /* ---- plantilla de página ---- */
 const OGIMG = `<meta property="og:image" content="${SITE}/img/compartir.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:locale" content="es_ES">\n<meta name="twitter:card" content="summary_large_image">`;
 const ldjson = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': o }).replace(/</g, '\\u003c')}</script>`;
-const AUTOR = { '@type': 'Person', '@id': SITE + '/#alfonso', name: 'Alfonso Ortega Lorca', jobTitle: 'Profesor de Física y Química', url: SITE + '/', sameAs: ['https://www.youtube.com/@FisicayQuimicaConAlfonso'] };
+const AUTOR = { '@type': 'Person', '@id': SITE + '/#alfonso', name: 'Alfonso Ortega Lorca', jobTitle: 'Profesor de Física y Química', url: SITE + '/', sameAs: ['https://www.youtube.com/channel/UCa2BZMhRhM8FObBprOeLCcA'] };
 const migas = (...xs) => ({ '@type': 'BreadcrumbList', itemListElement: xs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
 function page({ path, title, description, main, robots, ld }) {
   let h = SHELL;
