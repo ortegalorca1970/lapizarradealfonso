@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { CURSO, NOMBRE, LAB, SIM, PRAC, AFINES } from './enlaces.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://' + readFileSync(join(ROOT, 'CNAME'), 'utf8').trim();
@@ -91,6 +92,44 @@ function tituloTema(c, t, M) {
 
 /* ---- texto propio del tema: textos/<curso>/<slug>.html (opcional) ---- */
 const texto = (c, t) => { const f = join(ROOT, 'textos', c.id, t.s + '.html'); return existsSync(f) ? `<article id="explicacion" class="txt">\n${readFileSync(f, 'utf8').trim()}\n</article>\n` : ''; };
+
+/* ---- enlaces internos: temas, prácticas, simulaciones y ejercicios (datos en tools/enlaces.mjs) ---- */
+const REF = Object.fromEntries(Object.entries(CURSO).map(([k, id]) => [id, k]));
+const tema = (ref) => { const [k, i] = ref.split('.'), c = COURSES.find((x) => x.id === CURSO[k]), t = c?.topics[i - 1]; if (!t) throw new Error('tools/enlaces.mjs: no existe el tema ' + ref); return { url: tu(c, i - 1), t: t.t, curso: NOMBRE[k] }; };
+const aTema = (ref) => { const x = tema(ref); return `<a href="${x.url}">${esc(x.t)} (${esc(x.curso)})</a>`; };
+const labT = {};
+for (const k of Object.keys(LAB)) { const f = join(ROOT, 'lab', k, 'index.html'); if (!existsSync(f)) throw new Error('tools/enlaces.mjs: no existe la práctica ' + k); labT[k] = readFileSync(f, 'utf8').match(/<title>[^·<]*· (.*?) · El laboratorio/)[1]; }
+const simT = {};
+for (const k of Object.keys(SIM)) simT[k] = esc(readFileSync(join(ROOT, 'simulaciones', k + '.html'), 'utf8').match(/<title>([^<]*)<\/title>/)[1]);
+const LI = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+function relacionado(c, i) {
+  const ref = `${REF[c.id]}.${i + 1}`, o = [];
+  const de = (M) => Object.keys(M).filter((k) => M[k].includes(ref));
+  const pr = de(PRAC), si = de(SIM), la = de(LAB), af = AFINES(ref);
+  if (pr.length) o.push(`<h3>Ejercicios con datos nuevos</h3>${LI(pr.map((k) => `<a href="/practica/#${k}">Practica: ${esc(PRAC_T[k])}</a>`))}`);
+  if (si.length) o.push(`<h3>Laboratorio virtual</h3>${LI(si.map((k) => `<a href="/simulaciones/${k}.html">${simT[k]}</a>`))}`);
+  if (la.length) o.push(`<h3>Prácticas de laboratorio</h3><p>Tablas y hojas de cálculo para descargar de las prácticas de mi libro <a href="/libro/">El laboratorio listo para usar</a>:</p>${LI(la.map((k) => `<a href="/lab/${k}/">${labT[k]}</a>`))}`);
+  if (af.length) o.push(`<h3>Temas relacionados</h3>${LI(af.map(aTema))}`);
+  return o.length ? `<section id="relacionado" class="txt rel"><h2>Sigue con este tema</h2>${o.join('')}</section>\n` : '';
+}
+/* escribe un bloque entre marcas en una página que no es generada (se puede repetir sin duplicarlo) */
+function bloque(f, html, ancla, despues) {
+  const p = join(ROOT, f), a = '<!--enlaces:inicio-->', z = '<!--enlaces:fin-->';
+  let h = readFileSync(p, 'utf8').replace(new RegExp(`${a}[\\s\\S]*?${z}\\n?`), '');
+  const n = h.indexOf(ancla); if (n < 0) throw new Error(`${f}: no encuentro ${ancla}`);
+  const q = despues ? n + ancla.length : n;
+  h = h.slice(0, q) + (despues ? '\n' : '') + a + html + z + (despues ? '' : '\n') + h.slice(q);
+  h = despues ? h.replace(z + '\n\n', z + '\n') : h;
+  writeFileSync(p, h);
+}
+const PRAC_T = {};
+{ const h = readFileSync(join(ROOT, 'practica/index.html'), 'utf8'); let cur = '', cl = '';
+  for (const l of h.slice(h.indexOf('const STAGES')).split('\n')) { let m; if ((m = l.match(/^\s*\{ id: '(\w+)', label: '([^']+)', topics:/))) { cur = m[1]; cl = m[2]; } else if ((m = l.match(/^\s*\{ id: '(\w+)', label: '([^']+)', gens:/))) PRAC_T[`${cur}-${m[1]}`] = `${m[2]} (${cl})`; if (/^\s*function /.test(l)) break; }
+  for (const k of new Set([...Object.keys(PRAC), ...Object.keys(PRAC_T)])) if (!PRAC[k] || !PRAC_T[k]) throw new Error('tools/enlaces.mjs: revisa el ejercicio ' + k); }
+for (const k of Object.keys(LAB)) bloque(`lab/${k}/index.html`, `<div class="tips"><p><b>La teoría de esta práctica:</b> ${LAB[k].map((r) => aTema(r).replace('<a ', '<a style="color:var(--c);font-weight:700;text-decoration:underline" ')).join(' · ')}</p></div>`, '<div class="bkline">');
+const EST = 'max-width:80rem;margin:24px auto;padding:16px 20px;border:2px solid #6366f1;border-radius:16px;font-size:16px;line-height:1.6';
+for (const k of Object.keys(SIM)) bloque(`simulaciones/${k}.html`, `<nav aria-label="Temas relacionados" style="width:calc(100% - 32px);box-sizing:border-box;${EST}"><b>Apuntes, problemas y vídeos de este tema:</b> ${SIM[k].map((r) => aTema(r).replace('<a ', '<a style="text-decoration:underline;font-weight:700" ')).join(' · ')}</nav>`, '</main>', true);
+bloque('practica/index.html', `<nav aria-label="Temas" style="margin-top:24px;padding:18px 20px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;font-size:15px;line-height:1.7"><p id="ver-tema" style="font-weight:700"></p><details><summary style="cursor:pointer;font-weight:700">Todos los temas con ejercicios</summary><ul>${[...new Set(Object.values(PRAC).flat())].map((r) => `<li>${aTema(r).replace('<a ', '<a style="text-decoration:underline" ')}</li>`).join('')}</ul></details><script type="application/json" id="temas-json">${JSON.stringify(Object.fromEntries(Object.entries(PRAC).map(([k, [r]]) => [k, [tema(r).url, `${tema(r).t} (${tema(r).curso})`]])))}</script></nav>`, '</main>', true);
 
 /* ---- páginas de tema ---- */
 /* ---- página «Mis libros» (/libros/), a partir de BOOKS; usa el aspecto de las páginas de libro ---- */
@@ -172,7 +211,7 @@ for (const c of COURSES) {
 <div class="wrap layout">${side(c, i)}<div>
 <div class="thead"><h1>${i + 1}. ${esc(t.t)}</h1>${t.d ? `<p class="tintro">${esc(t.d)}</p>` : ''}</div>
 ${parts.join('\n') || '<p>Pronto habrá materiales en este tema.</p>'}
-${texto(c, t)}<p>${i > 0 ? `<a href="${tu(c, i - 1)}">← Tema ${i}: ${esc(c.topics[i - 1].t)}</a>` : ''}${i < c.topics.length - 1 ? ` · <a href="${tu(c, i + 1)}">Tema ${i + 2}: ${esc(c.topics[i + 1].t)} →</a>` : ''}</p>
+${texto(c, t)}${relacionado(c, i)}<p>${i > 0 ? `<a href="${tu(c, i - 1)}">← Tema ${i}: ${esc(c.topics[i - 1].t)}</a>` : ''}${i < c.topics.length - 1 ? ` · <a href="${tu(c, i + 1)}">Tema ${i + 2}: ${esc(c.topics[i + 1].t)} →</a>` : ''}</p>
 </div></div>`;
     const path = tu(c, i);
     mkdirSync(join(ROOT, path), { recursive: true });

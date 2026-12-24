@@ -1239,7 +1239,7 @@ const app = document.getElementById('app');
 const SRCH = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d1b2e" stroke-width="2.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
 let tab = 'videos';
 /* texto propio del tema (textos/…): viene escrito en la página y se recoloca al dibujar */
-const TEXTO = document.getElementById('explicacion');
+const TEXTO = document.getElementById('explicacion'), REL = document.getElementById('relacionado');
 
 function card(key){
   const [id, first, n, title] = L[key];
@@ -1411,7 +1411,7 @@ function course(c, ti){
       ${BOOKS.filter(b=>b.temas.includes(t.s)).map(b=>`<div class="bkline" data-w="tema-libro" data-book="${b.id}"><p>¿Quieres practicar más? En mi libro <b>${esc(b.t)}</b> tienes ${esc(b.aviso)}.</p><div class="bkbtns"><a class="amz" href="https://www.amazon.es/dp/${b.asin}?tag=alfonso0a9-21" target="_blank" rel="sponsored noopener">Ver en Amazon</a><a class="btn ghost" href="${b.url}">Qué incluye</a></div></div>`).join('')}
       ${afiBox(c,ti,tab)}
       ${tab!=='videos'&&list.length?`<div class="cafebox"><p>¿Te ha servido este material? Todo es gratis. Puedes apoyar la web suscribiéndote al canal o invitándome a un café.</p><div class="btns"><a class="ytb" href="https://www.youtube.com/@FisicayQuimicaConAlfonso?sub_confirmation=1" target="_blank" rel="noopener">▶ Suscríbete</a><a class="cafe" href="https://buymeacoffee.com/ortegalorca" target="_blank" rel="noopener">☕ Invítame a un café</a></div></div>`:''}
-      <div id="hueco-texto"></div>
+      <div id="hueco-texto"></div><div id="hueco-rel"></div>
       <div class="pn">${ti>0?`<a class="btn ghost" href="${tu(c,ti-1)}">← Tema ${ti}</a>`:'<span></span>'}${ti<c.topics.length-1?`<a class="btn" href="${tu(c,ti+1)}">Tema ${ti+2} →</a>`:''}</div>`;
   }
   app.innerHTML = `
@@ -1421,6 +1421,7 @@ function course(c, ti){
   </div></section>
   <div class="wrap layout" style="${sty(c.id)}"><nav class="side" aria-label="Temas">${side}</nav><div>${body}</div></div>`;
   if(TEXTO) document.getElementById('hueco-texto')?.replaceWith(TEXTO);
+  if(REL) document.getElementById('hueco-rel')?.replaceWith(REL);
   bindSearch('cq');
   const on = app.querySelector('.side a.on'); if(on && innerWidth<900) on.scrollIntoView({block:'nearest',inline:'center'});
 }

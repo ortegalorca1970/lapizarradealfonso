@@ -25,3 +25,6 @@
   en la página y `assets/app.js` lo recoloca bajo las pestañas. Nunca con problemas de selectividad resueltos.
 - Los textos de `textos/1-bach/` y `textos/4-eso/` siguen el mismo modelo que los de Química de 2.º: explicación, tabla de fórmulas,
   problemas inventados resueltos, errores, preguntas y enlaces a PDF. g = 9,8 m/s²; ΔU = Q + W; R = 0,082 (gases) o 8,314 (energías).
+- Enlaces internos: `tools/enlaces.mjs` dice qué práctica (`lab/`), simulación, ejercicio (`practica/#curso-tema`) y tema se relacionan.
+  El generador escribe con ello el recuadro «Sigue con este tema» y los bloques `<!--enlaces:…-->` de `lab/`, `simulaciones/` y `practica/`:
+  no edites esos bloques a mano. Si añades una práctica, simulación o ejercicio, apúntalo ahí y regenera.
