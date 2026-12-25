@@ -734,6 +734,7 @@ const MATS = {
     {code:"Q2B_T06_PRO17",tipo:'problemas',title:"Problema global de ácido-base (valoración del ácido acético): enunciado",url:"materiales/quimica-2bach/q2b_t06_pro17_problema-global-enunciado.pdf",pages:2,kb:220},
     {code:"Q2B_T06_SOL17A",tipo:'problemas',title:"Problema global de ácido-base: resolución completa",url:"materiales/quimica-2bach/q2b_t06_sol17a_problema-global-resuelto.pdf",pages:15,kb:2140},
     {code:"Q2B_T06_SOL17B",tipo:'problemas',title:"Problema global de ácido-base: resolución manuscrita",url:"materiales/quimica-2bach/q2b_t06_sol17b_problema-global-resolucion-manuscrita.pdf",pages:10,kb:2017},
+    {code:"Q2B_T06_PRO18",tipo:'problemas',title:"15 problemas de ácido-base resueltos en vídeo: pH, hidrólisis, tampones y valoraciones (con enlaces)",url:"materiales/quimica-2bach/q2b_t06_pro18_problemas-acido-base-en-video.pdf",pages:4,kb:21},
     {code:"Q2B_T06_PAU1",tipo:'examenes',title:"PAU Comunitat Valenciana: problemas de ácido-base (hasta junio 2026)",url:"materiales/quimica-2bach/q2b_t06_pau1_pau-cv-acido-base.pdf",pages:12,kb:231},
     {code:"Q2B_T06_PAU2",tipo:'examenes',title:"PAU Valencia y Madrid: problemas de ácido-base",url:"materiales/quimica-2bach/q2b_t06_pau2_pau-valencia-y-madrid.pdf",pages:8,kb:160},
     {code:"Q2B_T06_PAU3",tipo:'examenes',title:"PAU Madrid: problemas de ácido-base",url:"materiales/quimica-2bach/q2b_t06_pau3_pau-madrid-acido-base.pdf",pages:3,kb:529},
