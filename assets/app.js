@@ -461,6 +461,7 @@ const MATS = {
     {code:"B1_T08_PRO16",tipo:'problemas',title:"Exercicis de dinàmica (en valencià)",url:"materiales/1-bach/b1_t08_pro16_exercicis-dinamica-valencia.pdf",pages:3,kb:72},
     {code:"B1_T08_PRO17",tipo:'problemas',title:"Exercicis de dinàmica, recull ampli (en valencià)",url:"materiales/1-bach/b1_t08_pro17_exercicis-dinamica-valencia-2.pdf",pages:9,kb:250},
     {code:"B1_T08_PRO18",tipo:'problemas',title:"Problemes de quantitat de moviment (en valencià)",url:"materiales/1-bach/b1_t08_pro18_problemes-quantitat-de-moviment.pdf",pages:2,kb:31},
+    {code:"B1_T08_PRO19",tipo:'problemas',title:"Problemas de dinámica y leyes de Newton resueltos en vídeo (con enlaces)",url:"materiales/1-bach/b1_t08_pro19_problemas-dinamica-leyes-newton-en-video.pdf",pages:10,kb:35},
     {code:"B1_T08_EX02",tipo:'examenes',title:"Examen de cinemática y dinámica del punto (COU, 2002)",url:"materiales/1-bach/b1_t08_ex02_examen-cinematica-y-dinamica-cou.pdf",pages:1,kb:44},
     {code:"B1_T08_EX04",tipo:'examenes',title:"Examen de dinámica (2004)",url:"materiales/1-bach/b1_t08_ex04_examen-dinamica-2004.pdf",pages:2,kb:82},
     {code:"B1_T08_EX11",tipo:'examenes',title:"Examen de dinámica (2011)",url:"materiales/1-bach/b1_t08_ex11_examen-dinamica-2011.pdf",pages:3,kb:126},
