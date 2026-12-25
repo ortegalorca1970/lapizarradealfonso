@@ -390,7 +390,7 @@ const MATS = {
     {code:"E4_T03_EX16",tipo:'examenes',title:"Examen de MCU y gravitación (2016)",url:"materiales/4-eso/e4_t03_ex16_examen-mcu-y-gravitacion-2016.pdf",pages:1,kb:50}],
   '4-eso/2':[
     {code:"E4_T02_APU1",tipo:'apuntes',title:"Práctica: cuerpos elásticos y ley de Hooke",url:"materiales/4-eso/e4_t02_apu1_practica-cuerpos-elasticos-ley-de-hooke.pdf",pages:2,kb:134},
-    {code:"E4_T02_PRO1",tipo:'problemas',title:"Problemas de dinámica (2020)",url:"materiales/4-eso/e4_t02_pro1_problemas-dinamica.pdf",pages:4,kb:110},
+    {code:"E4_T02_PRO2",tipo:'problemas',title:"Problemas de dinámica y leyes de Newton resueltos en vídeo (con enlaces)",url:"materiales/4-eso/e4_t02_pro2_problemas-dinamica-leyes-newton-en-video.pdf",pages:6,kb:25},
     {code:"E4_T02_EX06",tipo:'examenes',title:"Examen de dinámica (2006)",url:"materiales/4-eso/e4_t02_ex06_examen-dinamica-2006.pdf",pages:1,kb:52},
     {code:"E4_T02_EX07",tipo:'examenes',title:"Examen de dinámica (2007)",url:"materiales/4-eso/e4_t02_ex07_examen-dinamica-2007.pdf",pages:1,kb:52},
     {code:"E4_T02_REC07",tipo:'examenes',title:"Recuperación de MCU y dinámica (2007)",url:"materiales/4-eso/e4_t02_rec07_recuperacion-mcu-y-dinamica-2007.pdf",pages:1,kb:52},
@@ -444,7 +444,6 @@ const MATS = {
     {code:"B1_T08_APU2",tipo:'apuntes',title:"Apuntes: fuerza elástica y ley de Hooke",url:"materiales/1-bach/b1_t08_apu2_apuntes-fuerza-elastica-ley-de-hooke.pdf",pages:2,kb:90},
     {code:"B1_T08_APU3",tipo:'apuntes',title:"Apuntes: sistemas de referencia no inerciales",url:"materiales/1-bach/b1_t08_apu3_apuntes-sistemas-no-inerciales.pdf",pages:3,kb:48},
     {code:"B1_T08_PRO1",tipo:'problemas',title:"Problemas de dinámica",url:"materiales/1-bach/b1_t08_pro1_problemas-dinamica.pdf",pages:8,kb:276},
-    {code:"B1_T08_PRO2",tipo:'problemas',title:"Problemas de dinámica resueltos en el canal de YouTube",url:"materiales/1-bach/b1_t08_pro2_problemas-dinamica-resueltos-en-video.pdf",pages:6,kb:149},
     {code:"B1_T08_PRO3",tipo:'problemas',title:"Problemas de momento lineal",url:"materiales/1-bach/b1_t08_pro3_problemas-momento-lineal.pdf",pages:1,kb:57},
     {code:"B1_T08_PRO4",tipo:'problemas',title:"Problemas de momento lineal (2025)",url:"materiales/1-bach/b1_t08_pro4_problemas-momento-lineal-2025.pdf",pages:1,kb:53},
     {code:"B1_T08_PRO5",tipo:'problemas',title:"Problemas de dinámica (2011)",url:"materiales/1-bach/b1_t08_pro5_problemas-dinamica-2011.pdf",pages:4,kb:146},
