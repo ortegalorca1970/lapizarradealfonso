@@ -508,6 +508,7 @@ const MATS = {
     {code:"B1_T05_EX25",tipo:'examenes',title:"Examen de estequiometría 2025",url:"materiales/1-bach/b1_t05_ex25_examen-estequiometria-2025.pdf",pages:2,kb:89}],
   '1-bach/2':[
     {code:"B1_T02_PRO1",tipo:'problemas',title:"Ejercicios de fórmula empírica y molecular",url:"materiales/1-bach/b1_t02_pro1_ejercicios-formula-empirica-y-molecular.pdf",pages:1,kb:58},
+    {code:"B1_T02_PRO2",tipo:'problemas',title:"Problemas de fórmula empírica y molecular resueltos en vídeo (con enlaces)",url:"materiales/1-bach/b1_t02_pro2_problemas-formula-empirica-y-molecular-en-video.pdf",pages:5,kb:24},
     {code:"B1_T02_EX13",tipo:'examenes',title:"Examen de los temas 1 y 2 (2013)",url:"materiales/1-bach/b1_t02_ex13_examen-temas-1-y-2-2013.pdf",pages:1,kb:44},
     {code:"B1_T02_EX14",tipo:'examenes',title:"Examen de los temas 1 y 2 (2014)",url:"materiales/1-bach/b1_t02_ex14_examen-temas-1-y-2-2014.pdf",pages:2,kb:60},
     {code:"B1_T02_EX19",tipo:'examenes',title:"Examen de los temas 1 y 2 (2019)",url:"materiales/1-bach/b1_t02_ex19_examen-temas-1-y-2-2019.pdf",pages:2,kb:78},
