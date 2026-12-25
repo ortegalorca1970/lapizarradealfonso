@@ -586,6 +586,7 @@ const MATS = {
     {code:"Q2B_T02_PRO5",tipo:'problemas',title:"Fuerzas intermoleculares y temperaturas de ebullición",url:"materiales/quimica-2bach/q2b_t02_pro5_temperaturas-de-ebullicion.pdf",pages:2,kb:65},
     {code:"Q2B_T02_PRO6",tipo:'problemas',title:"Actividades de enlace químico: enunciados",url:"materiales/quimica-2bach/q2b_t02_pro6_actividades-enlace.pdf",pages:2,kb:57},
     {code:"Q2B_T02_SOL6",tipo:'problemas',title:"Actividades de enlace químico resueltas (desde la 28)",url:"materiales/quimica-2bach/q2b_t02_sol6_actividades-enlace-resueltas.pdf",pages:5,kb:118},
+    {code:"Q2B_T02_PRO7",tipo:'problemas',title:"Problemas de enlace químico resueltos en vídeo (con enlaces)",url:"materiales/quimica-2bach/q2b_t02_pro7_problemas-enlace-quimico-en-video.pdf",pages:4,kb:44},
     {code:"Q2B_T02_PAU1",tipo:'examenes',title:"PAU Comunitat Valenciana: preguntas de enlace (enunciados)",url:"materiales/quimica-2bach/q2b_t02_pau1_pau-comunitat-valenciana-enunciados.pdf",pages:6,kb:135},
     {code:"Q2B_T02_EX14",tipo:'examenes',title:"Examen de enlace químico 2014",url:"materiales/quimica-2bach/q2b_t02_ex14_examen-2014.pdf",pages:2,kb:68},
     {code:"Q2B_T02_EX18",tipo:'examenes',title:"Examen de enlace químico 2018",url:"materiales/quimica-2bach/q2b_t02_ex18_examen-2018.pdf",pages:3,kb:69},
