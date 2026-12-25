@@ -662,6 +662,7 @@ const MATS = {
     {code:"B1_T04_PRO1",tipo:'problemas',title:"Problemas de disoluciones (con soluciones)",url:"materiales/1-bach/b1_t04_pro1_problemas-disoluciones.pdf",pages:6,kb:133},
     {code:"B1_T04_PRO2",tipo:'problemas',title:"Actividades de solubilidad",url:"materiales/1-bach/b1_t04_pro2_actividades-solubilidad.pdf",pages:3,kb:114},
     {code:"B1_T04_PRO3",tipo:'problemas',title:"Cuestiones de solubilidad y curvas de solubilidad (2021)",url:"materiales/1-bach/b1_t04_pro3_cuestiones-solubilidad-2021.pdf",pages:1,kb:70},
+    {code:"B1_T04_PRO4",tipo:'problemas',title:"Problemas de disoluciones resueltos en vídeo (con enlaces)",url:"materiales/1-bach/b1_t04_pro4_problemas-disoluciones-en-video.pdf",pages:12,kb:54},
     {code:"B1_T04_EX22",tipo:'examenes',title:"Examen de disoluciones (curso 2022-23)",url:"materiales/1-bach/b1_t04_ex22_examen-disoluciones-2022.pdf",pages:1,kb:63},
     {code:"B1_T04_CTRL1",tipo:'examenes',title:"Control de disoluciones (2025)",url:"materiales/1-bach/b1_t04_ctrl1_control-disoluciones-2025.pdf",pages:1,kb:51},
     {code:"B1_T04_EX25",tipo:'examenes',title:"Examen de disoluciones (curso 2024-25)",url:"materiales/1-bach/b1_t04_ex25_examen-disoluciones-2025.pdf",pages:2,kb:116}],
