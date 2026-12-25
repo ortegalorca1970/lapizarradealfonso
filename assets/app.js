@@ -484,7 +484,7 @@ const MATS = {
     {code:"B1_T05_PRO3",tipo:'problemas',title:"Ejercicios de estequiometría con disoluciones",url:"materiales/1-bach/b1_t05_pro3_ejercicios-estequiometria.pdf",pages:2,kb:58},
     {code:"B1_T05_PRO4",tipo:'problemas',title:"Actividades de disoluciones, solubilidad y estequiometría",url:"materiales/1-bach/b1_t05_pro4_actividades-disoluciones-y-estequiometria.pdf",pages:5,kb:211},
     {code:"B1_T05_PRO5",tipo:'problemas',title:"Actividades de estequiometría (con soluciones)",url:"materiales/1-bach/b1_t05_pro5_actividades-estequiometria-con-soluciones.pdf",pages:2,kb:57},
-    {code:"B1_T05_PRO6",tipo:'problemas',title:"47 ejercicios de estequiometría resueltos en vídeo: ajuste, moles, limitante, pureza y rendimiento (con enlaces)",url:"materiales/1-bach/b1_t05_pro6_problemas-estequiometria-en-video.pdf",pages:14,kb:46},
+    {code:"B1_T05_PRO6",tipo:'problemas',title:"63 ejercicios de estequiometría resueltos en vídeo: ajuste, moles, limitante, pureza y rendimiento (con enlaces)",url:"materiales/1-bach/b1_t05_pro6_problemas-estequiometria-en-video.pdf",pages:18,kb:54},
     {code:"B1_T05_PAU1",tipo:'problemas',title:"Cálculos estequiométricos: ejercicios de la PAU",url:"materiales/1-bach/b1_t05_pau1_ejercicios-pau-estequiometria.pdf",pages:2,kb:151},
     {code:"B1_T05_DEM1",tipo:'apuntes',title:"Demostración: clorato de potasio y sacarosa",url:"materiales/1-bach/b1_t05_dem1_demostracion-clorato-de-potasio-y-sacarosa.pdf",pages:1,kb:46},
     {code:"B1_T05_DEM2",tipo:'apuntes',title:"Demostración: descomposición catalítica del agua oxigenada",url:"materiales/1-bach/b1_t05_dem2_demostracion-descomposicion-agua-oxigenada.pdf",pages:1,kb:44},
