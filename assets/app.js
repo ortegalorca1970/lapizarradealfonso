@@ -203,7 +203,7 @@ const MATS = {
     {code:"E3_T08_APU1",tipo:'apuntes',title:"Tema 6: el enlace químico (21 diapositivas)",url:"materiales/3-eso/e3_t08_apu1_tema-enlace-quimico.pdf",pages:21,kb:3443},
     {code:"E3_T08_APU2",tipo:'apuntes',title:"Presentación: el enlace químico (34 diapositivas)",url:"materiales/3-eso/e3_t08_apu2_presentacion-enlace-quimico.pdf",pages:34,kb:4080},
     {code:"E3_T08_PRO1",tipo:'problemas',title:"Cuestiones de enlace químico",url:"materiales/3-eso/e3_t08_pro1_preguntas-enlace-quimico.pdf",pages:2,kb:84},
-    {code:"E3_T08_PRO2",tipo:'problemas',title:"Ejercicios de masa molecular y composición centesimal",url:"materiales/3-eso/e3_t08_pro2_ejercicios-composicion-centesimal.pdf",pages:1,kb:64},
+    {code:"E3_T08_PRO3",tipo:'problemas',title:"Ejercicios de composición centesimal resueltos en vídeo (con enlaces)",url:"materiales/3-eso/e3_t08_pro3_ejercicios-composicion-centesimal-en-video.pdf",pages:2,kb:16},
     {code:"E3_T08_EX04",tipo:'examenes',title:"Examen de enlace químico (2004)",url:"materiales/3-eso/e3_t08_ex04_examen-enlace-2004.pdf",pages:1,kb:59},
     {code:"E3_T08_EX06",tipo:'examenes',title:"Examen de enlace químico (2006)",url:"materiales/3-eso/e3_t08_ex06_examen-enlace-2006.pdf",pages:1,kb:55},
     {code:"E3_T08_EX15",tipo:'examenes',title:"Examen de enlace químico (2015)",url:"materiales/3-eso/e3_t08_ex15_examen-enlace-2015.pdf",pages:1,kb:54},
