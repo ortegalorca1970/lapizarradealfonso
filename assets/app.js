@@ -941,6 +941,7 @@ const MATS = {
     {code:"F2B_T01_APU5",tipo:'apuntes',title:"Presentación visual: arquitectura celeste, órbitas y momento angular",url:"materiales/fisica-2bach/f2b_t01_apu5_presentacion-visual-arquitectura-celeste.pdf",pages:12,kb:1859},
     {code:"F2B_T01_APU6",tipo:'apuntes',title:"Infografías: leyes de Kepler y momento angular (3 láminas)",url:"materiales/fisica-2bach/f2b_t01_apu6_infografias-kepler-momento-angular.pdf",pages:3,kb:761},
     {code:"F2B_T01_APU7",tipo:'apuntes',title:"Lectura: estrellas, novas y supernovas",url:"materiales/fisica-2bach/f2b_t01_apu7_lectura-estrellas-novas-supernovas.pdf",pages:16,kb:156},
+    {code:"F2B_T01_PRO11",tipo:'problemas',title:"Problemas de campo gravitatorio resueltos en vídeo (con enlaces)",url:"materiales/fisica-2bach/f2b_t01_pro11_problemas-campo-gravitatorio-en-video.pdf",pages:12,kb:50},
     {code:"F2B_T01_PRO1",tipo:'problemas',title:"Problemas de gravitación (con enlaces a los vídeos de resolución)",url:"materiales/fisica-2bach/f2b_t01_pro1_problemas-gravitacion-videos.pdf",pages:6,kb:86},
     {code:"F2B_T01_PRO2",tipo:'problemas',title:"Gravitación universal: enunciados de los problemas resueltos en mi canal",url:"materiales/fisica-2bach/f2b_t01_pro2_enunciados-gravitacion-mi-canal.pdf",pages:8,kb:99},
     {code:"F2B_T01_PRO3",tipo:'problemas',title:"Problemas de gravitación: momento angular, fuerzas y órbitas",url:"materiales/fisica-2bach/f2b_t01_pro3_problemas-fuerzas-gravitacion.pdf",pages:2,kb:320},
