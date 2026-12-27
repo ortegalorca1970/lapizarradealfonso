@@ -364,6 +364,7 @@ const MATS = {
     {code:"E4_T04_APU2",tipo:'apuntes',title:"Práctica: comprobación del principio de Arquímedes",url:"materiales/4-eso/e4_t04_apu2_practica-principio-de-arquimedes.pdf",pages:2,kb:90},
     {code:"E4_T04_PRO1",tipo:'problemas',title:"Ejercicios de presión y fuerzas en fluidos (resueltos en el canal)",url:"materiales/4-eso/e4_t04_pro1_ejercicios-presion-resueltos-en-video.pdf",pages:3,kb:108},
     {code:"E4_T04_PRO2",tipo:'problemas',title:"Actividades de fuerzas y presiones en fluidos (2014)",url:"materiales/4-eso/e4_t04_pro2_actividades-presiones-2014.pdf",pages:2,kb:52},
+    {code:"E4_T04_PRO3",tipo:'problemas',title:"Problemas de presión y fuerzas en fluidos resueltos en vídeo (con enlaces)",url:"materiales/4-eso/e4_t04_pro3_problemas-presion-y-fluidos-en-video.pdf",pages:6,kb:25},
     {code:"E4_T04_EX06",tipo:'examenes',title:"Examen de hidrostática (2006)",url:"materiales/4-eso/e4_t04_ex06_examen-hidrostatica-2006.pdf",pages:1,kb:49},
     {code:"E4_T04_EX07A",tipo:'examenes',title:"Examen de hidrostática, 2007 (modelo A)",url:"materiales/4-eso/e4_t04_ex07a_examen-hidrostatica-2007-a.pdf",pages:1,kb:55},
     {code:"E4_T04_EX07B",tipo:'examenes',title:"Examen de hidrostática, 2007 (modelo B)",url:"materiales/4-eso/e4_t04_ex07b_examen-hidrostatica-2007-b.pdf",pages:1,kb:55},
