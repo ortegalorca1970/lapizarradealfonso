@@ -1153,6 +1153,7 @@ const MATS = {
     {code:"F2B_T07_LAB2",tipo:'apuntes',title:"Plantilla de informe: práctica del efecto fotoeléctrico",url:"materiales/fisica-2bach/f2b_t07_lab2_plantilla-informe-efecto-fotoelectrico.pdf",pages:3,kb:42},
     {code:"F2B_T07_PRO1",tipo:'problemas',title:"Problemas de física cuántica",url:"materiales/fisica-2bach/f2b_t07_pro1_problemas-fisica-cuantica.pdf",pages:6,kb:160},
     {code:"F2B_T07_SOL1",tipo:'problemas',title:"Física cuántica: 24 problemas resueltos",url:"materiales/fisica-2bach/f2b_t07_sol1_problemas-fisica-cuantica-resueltos.pdf",pages:14,kb:206},
+    {code:"F2B_T08_PRO4",tipo:'problemas',title:"Problemas de física nuclear y efecto fotoeléctrico resueltos en vídeo (con enlaces)",url:"materiales/fisica-2bach/f2b_t08_pro4_problemas-fisica-nuclear-efecto-fotoelectrico-en-video.pdf",pages:8,kb:45},
     {code:"F2B_T07_PAU2",tipo:'examenes',title:"PAU Comunitat Valenciana: física moderna (relatividad, cuántica y nuclear), enunciados hasta junio 2026",url:"materiales/fisica-2bach/f2b_t07_pau2_pau-cv-fisica-moderna-enunciados.pdf",pages:24,kb:538},
     {code:"F2B_T07_PAU3",tipo:'examenes',title:"PAU Comunitat Valenciana: física cuántica (recopilación clásica)",url:"materiales/fisica-2bach/f2b_t07_pau3_pau-cv-cuantica-clasica.pdf",pages:4,kb:160},
     {code:"F2B_T07_EX09",tipo:'examenes',title:"Examen de física moderna (2009)",url:"materiales/fisica-2bach/f2b_t07_ex09_examen-fisica-moderna-2009.pdf",pages:1,kb:44},
@@ -1174,6 +1175,7 @@ const MATS = {
     {code:"F2B_T08_PRO1",tipo:'problemas',title:"Problemas de física nuclear",url:"materiales/fisica-2bach/f2b_t08_pro1_problemas-fisica-nuclear.pdf",pages:6,kb:335},
     {code:"F2B_T08_PRO2",tipo:'problemas',title:"Problemas de física nuclear (Comunitat Valenciana)",url:"materiales/fisica-2bach/f2b_t08_pro2_problemas-fisica-nuclear-cv.pdf",pages:3,kb:109},
     {code:"F2B_T08_PRO3",tipo:'problemas',title:"Problemas de física moderna (PAU de otras comunidades)",url:"materiales/fisica-2bach/f2b_t08_pro3_problemas-fisica-moderna-pau-otras.pdf",pages:7,kb:223},
+    {code:"F2B_T08_PRO4",tipo:'problemas',title:"Problemas de física nuclear y efecto fotoeléctrico resueltos en vídeo (con enlaces)",url:"materiales/fisica-2bach/f2b_t08_pro4_problemas-fisica-nuclear-efecto-fotoelectrico-en-video.pdf",pages:8,kb:45},
     {code:"F2B_T08_PAU2",tipo:'examenes',title:"PAU Comunitat Valenciana: física nuclear (recopilación clásica)",url:"materiales/fisica-2bach/f2b_t08_pau2_pau-cv-nuclear-clasica.pdf",pages:2,kb:62},
     {code:"F2B_T07_PAU2",tipo:'examenes',title:"PAU Comunitat Valenciana: física moderna (relatividad, cuántica y nuclear), enunciados hasta junio 2026",url:"materiales/fisica-2bach/f2b_t07_pau2_pau-cv-fisica-moderna-enunciados.pdf",pages:24,kb:538}],
   'fisica-2-bach/9':[
