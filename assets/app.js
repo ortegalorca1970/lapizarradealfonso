@@ -362,7 +362,6 @@ const MATS = {
   '4-eso/4':[
     {code:"E4_T04_APU1",tipo:'apuntes',title:"Presentación: fuerzas en los fluidos. Presión",url:"materiales/4-eso/e4_t04_apu1_presentacion-fuerzas-en-fluidos.pdf",pages:6,kb:420},
     {code:"E4_T04_APU2",tipo:'apuntes',title:"Práctica: comprobación del principio de Arquímedes",url:"materiales/4-eso/e4_t04_apu2_practica-principio-de-arquimedes.pdf",pages:2,kb:90},
-    {code:"E4_T04_PRO1",tipo:'problemas',title:"Ejercicios de presión y fuerzas en fluidos (resueltos en el canal)",url:"materiales/4-eso/e4_t04_pro1_ejercicios-presion-resueltos-en-video.pdf",pages:3,kb:108},
     {code:"E4_T04_PRO2",tipo:'problemas',title:"Actividades de fuerzas y presiones en fluidos (2014)",url:"materiales/4-eso/e4_t04_pro2_actividades-presiones-2014.pdf",pages:2,kb:52},
     {code:"E4_T04_PRO3",tipo:'problemas',title:"Problemas de presión y fuerzas en fluidos resueltos en vídeo (con enlaces)",url:"materiales/4-eso/e4_t04_pro3_problemas-presion-y-fluidos-en-video.pdf",pages:6,kb:25},
     {code:"E4_T04_EX06",tipo:'examenes',title:"Examen de hidrostática (2006)",url:"materiales/4-eso/e4_t04_ex06_examen-hidrostatica-2006.pdf",pages:1,kb:49},
