@@ -931,6 +931,7 @@ const MATS = {
     {code:"B1_T03_APU3",tipo:'apuntes',title:"Apuntes: leyes volumétricas (Gay-Lussac y Avogadro)",url:"materiales/1-bach/b1_t03_apu3_apuntes-leyes-volumetricas.pdf",pages:1,kb:27},
     {code:"B1_T03_PRO2",tipo:'problemas',title:"Problemas: ley de Dalton de las presiones parciales",url:"materiales/1-bach/b1_t03_pro2_problemas-ley-de-dalton.pdf",pages:1,kb:59},
     {code:"B1_T03_PRO3",tipo:'problemas',title:"Problemas de las leyes de los gases resueltos en vídeo (con enlaces)",url:"materiales/1-bach/b1_t03_pro3_problemas-leyes-de-los-gases-en-video.pdf",pages:4,kb:21},
+    {code:"B1_T03_PRO4",tipo:'problemas',title:"Problemas de gases ideales y ley de Dalton resueltos en vídeo (con enlaces)",url:"materiales/1-bach/b1_t03_pro4_problemas-gases-ideales-y-ley-de-dalton-en-video.pdf",pages:4,kb:21},
     {code:"B1_T03_EX11A",tipo:'examenes',title:"Examen de leyes de los gases y disoluciones, 2011 (modelo A)",url:"materiales/1-bach/b1_t03_ex11a_examen-gases-y-disoluciones-2011-a.pdf",pages:1,kb:35},
     {code:"B1_T03_EX11B",tipo:'examenes',title:"Examen de gases y disoluciones, 2011 (modelo B)",url:"materiales/1-bach/b1_t03_ex11b_examen-gases-y-disoluciones-2011-b.pdf",pages:1,kb:49}],
   'fisica-2-bach/1':[
