@@ -1203,7 +1203,12 @@ const MATS = {
    y su página propia (copia de libro-termoquimica/). Después: node tools/generar-paginas.mjs
    temas: slugs de los temas donde aparece el aviso del libro. */
 const BOOKS = [
- {id:'pau-quimica-cv-1', asin:'B0HW7V1SF5', url:'libro-pau-quimica-cv-1/', img:'img/libro-pau-quimica-cv-1.webp', h:679, nuevo:true,
+ {id:'pau-quimica-cv-2', asin:'B0HX3JTSB5', url:'libro-pau-quimica-cv-2/', img:'img/libro-pau-quimica-cv-2.webp', h:679, nuevo:true,
+  t:'Domina la PAU de Química. Comunitat Valenciana · Volumen 2', corto:'Domina la PAU de Química · Vol. 2', para:'alumnado',
+  d:'Las 130 preguntas de la PAU de Química de la Comunitat Valenciana de 2010 a 2026, resueltas paso a paso: ácido-base, redox y electroquímica, química orgánica y formulación.',
+  aviso:'las preguntas de la PAU de la Comunitat Valenciana de este tema, de 2010 a 2026, resueltas paso a paso',
+  temas:['tema-6-acido-base','tema-7-redox','tema-8-quimica-organica','tema-9-examenes-globales-finales']},
+ {id:'pau-quimica-cv-1', asin:'B0HW7V1SF5', url:'libro-pau-quimica-cv-1/', img:'img/libro-pau-quimica-cv-1.webp', h:679,
   t:'Domina la PAU de Química. Comunitat Valenciana · Volumen 1', corto:'Domina la PAU de Química · Vol. 1', para:'alumnado',
   d:'Las 195 preguntas de la PAU de Química de la Comunitat Valenciana de 2010 a 2026, resueltas paso a paso: estequiometría, átomo, enlace, termoquímica, cinética y equilibrio.',
   aviso:'las preguntas de la PAU de la Comunitat Valenciana de este tema, de 2010 a 2026, resueltas paso a paso',
