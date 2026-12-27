@@ -272,6 +272,7 @@ const MATS = {
     {code:"E3_T03_PRO1",tipo:'problemas',title:"Actividades de las leyes de los gases (con vídeos)",url:"materiales/3-eso/e3_t03_pro1_actividades-leyes-de-los-gases.pdf",pages:2,kb:74},
     {code:"E3_T03_PRO2",tipo:'problemas',title:"Actividades de las leyes de los gases resueltas",url:"materiales/3-eso/e3_t03_pro2_actividades-leyes-de-los-gases-resueltas.pdf",pages:4,kb:189},
     {code:"E3_T03_PRO3",tipo:'problemas',title:"Problemas de leyes de los gases",url:"materiales/3-eso/e3_t03_pro3_problemas-leyes-de-los-gases.pdf",pages:3,kb:90},
+    {code:"E3_T03_PRO4",tipo:'problemas',title:"Problemas de las leyes de los gases resueltos en vídeo (con enlaces)",url:"materiales/3-eso/e3_t03_pro4_problemas-leyes-de-los-gases-en-video.pdf",pages:4,kb:21},
     {code:"E3_T03_EX04",tipo:'examenes',title:"Examen dels estats d’agregació (2004, en valencià)",url:"materiales/3-eso/e3_t03_ex04_examen-estats-agregacio-2004.pdf",pages:2,kb:87},
     {code:"E3_T03_EX09",tipo:'examenes',title:"Examen de teoria cinètica (2009, en valencià)",url:"materiales/3-eso/e3_t03_ex09_examen-teoria-cinetica-2009.pdf",pages:1,kb:41},
     {code:"E3_T03_EX19",tipo:'examenes',title:"Examen de la matèria i els seus estats 2019 (en valencià)",url:"materiales/3-eso/e3_t03_ex19_examen-la-materia-2019.pdf",pages:5,kb:171},
@@ -930,6 +931,7 @@ const MATS = {
     {code:"B1_T03_APU3",tipo:'apuntes',title:"Apuntes: leyes volumétricas (Gay-Lussac y Avogadro)",url:"materiales/1-bach/b1_t03_apu3_apuntes-leyes-volumetricas.pdf",pages:1,kb:27},
     {code:"B1_T03_PRO1",tipo:'problemas',title:"Problemas de leyes de los gases",url:"materiales/1-bach/b1_t03_pro1_problemas-leyes-de-los-gases.pdf",pages:3,kb:90},
     {code:"B1_T03_PRO2",tipo:'problemas',title:"Problemas: ley de Dalton de las presiones parciales",url:"materiales/1-bach/b1_t03_pro2_problemas-ley-de-dalton.pdf",pages:1,kb:59},
+    {code:"B1_T03_PRO3",tipo:'problemas',title:"Problemas de las leyes de los gases resueltos en vídeo (con enlaces)",url:"materiales/1-bach/b1_t03_pro3_problemas-leyes-de-los-gases-en-video.pdf",pages:4,kb:21},
     {code:"B1_T03_EX11A",tipo:'examenes',title:"Examen de leyes de los gases y disoluciones, 2011 (modelo A)",url:"materiales/1-bach/b1_t03_ex11a_examen-gases-y-disoluciones-2011-a.pdf",pages:1,kb:35},
     {code:"B1_T03_EX11B",tipo:'examenes',title:"Examen de gases y disoluciones, 2011 (modelo B)",url:"materiales/1-bach/b1_t03_ex11b_examen-gases-y-disoluciones-2011-b.pdf",pages:1,kb:49}],
   'fisica-2-bach/1':[
