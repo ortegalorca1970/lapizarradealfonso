@@ -1449,6 +1449,7 @@ function route(){
   const ti = c && sl ? c.topics.findIndex(x=>x.s===sl) : -1;
   menus(c?c.id:null);
   document.getElementById('mob').classList.remove('on');
+  if(app.querySelector('[data-fija]')) return; /* contacto y privacidad: ya vienen escritas */
   if(!c) home(); else course(c, ti>=0 ? ti : null);
 }
 /* Enlaces antiguos del tipo /#quimica-2-bach/3 → nueva dirección */

@@ -253,6 +253,18 @@ ${COURSES.map((c) => `<h2><a href="${cu(c)}">${esc(c.full)}</a></h2>\n<ul>${c.to
   writeFileSync(join(ROOT, 'index.html'), INDEX.replace(/<!--seo:inicio-->[\s\S]*?<!--seo:fin-->/, () => seo).replace(/<main id="app">[\s\S]*?<\/main>/, () => main));
 }
 
+/* ---- contacto y privacidad: cabecera y pie comunes, contenido en textos/ ---- */
+for (const [id, title, description] of [
+  ['contacto', 'Contacto | La Pizarra de Alfonso', 'Escribe a Alfonso Ortega, profesor de Física y Química: errores en los materiales, sugerencias y consultas del profesorado.'],
+  ['privacidad', 'Política de privacidad | La Pizarra de Alfonso', 'Qué datos recoge La Pizarra de Alfonso, para qué se usan y cómo pedir que se borren.'],
+]) {
+  const main = readFileSync(join(ROOT, `textos/${id}.html`), 'utf8');
+  if (main.includes('CLAVE_WEB3FORMS')) console.warn('⚠ Falta la clave de Web3Forms en textos/contacto.html: el formulario no enviará mensajes.');
+  mkdirSync(join(ROOT, id), { recursive: true });
+  writeFileSync(join(ROOT, id, 'index.html'), page({ path: `/${id}/`, title, description, main }));
+  urls.push({ loc: `/${id}/`, pr: '0.3' });
+}
+
 /* ---- 404: misma web (muestra la portada), sin indexar ---- */
 writeFileSync(join(ROOT, '404.html'), page({ path: '/404.html', title: 'Página no encontrada | La Pizarra de Alfonso', description: 'Esta página no existe. Vuelve a la portada de La Pizarra de Alfonso.', main: '', robots: 'noindex' }));
 

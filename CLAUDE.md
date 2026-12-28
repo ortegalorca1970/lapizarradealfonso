@@ -9,6 +9,9 @@
   `sitemap.xml` y `robots.txt` son GENERADAS: tras cambiar `index.html` o el catálogo de `assets/app.js`, ejecuta
   `node tools/generar-paginas.mjs` y súbelas junto con el cambio.
 - Si cambias `assets/app.css` o `assets/app.js`, sube el número `?v=` en `index.html` y regenera.
+- Contacto: `textos/contacto.html` (formulario, envía con Web3Forms) y `textos/privacidad.html` son el contenido de `/contacto/` y
+  `/privacidad/` (generadas). `assets/contacto.js` pone el botón flotante de correo y envía el formulario; las páginas nuevas que no
+  salgan de `index.html` deben cargarlo antes de `</body>`. Las simulaciones no lo llevan, para no tapar sus controles.
 - `lab/` (prácticas del libro) y `practica/` (generador de ejercicios) son páginas independientes.
 - Libros: catálogo `BOOKS` en `assets/app.js` (el más nuevo, el primero). De él salen la franja «Mis libros» de la
   portada, el aviso en los temas (`temas:`) y la página `libros/` (generada). Cada libro tiene además su página propia
