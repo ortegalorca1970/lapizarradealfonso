@@ -1206,7 +1206,11 @@ const MATS = {
    y su página propia (copia de libro-termoquimica/). Después: node tools/generar-paginas.mjs
    temas: slugs de los temas donde aparece el aviso del libro. */
 const BOOKS = [
- {id:'pau-quimica-cyl', asin:'B0HY3QJ5VL', url:'libro-pau-quimica-cyl/', img:'img/libro-pau-quimica-cyl.webp', h:679, nuevo:true,
+ {id:'pau-quimica-clm', asin:'B0HY5RKPB7', url:'libro-pau-quimica-clm/', img:'img/libro-pau-quimica-clm.webp', h:679, nuevo:true,
+  t:'Domina la PAU de Química. Castilla-La Mancha', corto:'Domina la PAU de Química · Castilla-La Mancha', para:'alumnado',
+  d:'Las 330 preguntas de la PAU de Química de Castilla-La Mancha de 2010 a 2026, de todos los temas, resueltas paso a paso en un solo libro.',
+  temas:[]},
+ {id:'pau-quimica-cyl', asin:'B0HY3QJ5VL', url:'libro-pau-quimica-cyl/', img:'img/libro-pau-quimica-cyl.webp', h:679,
   t:'Domina la PAU de Química. Castilla y León', corto:'Domina la PAU de Química · Castilla y León', para:'alumnado',
   d:'Las 352 preguntas de la PAU de Química de Castilla y León de 2010 a 2026, de todos los temas, resueltas paso a paso en un solo libro.',
   temas:[]},
