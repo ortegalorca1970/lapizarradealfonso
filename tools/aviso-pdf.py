@@ -9,8 +9,8 @@ import re, os, sys, io
 import pymupdf as F
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 W = 'https://lapizarradealfonso.com/'
-PAU = ('libro-pau-quimica-cv-1/', '¿Quieres practicar más?', 'Domina la PAU de Química. Comunitat Valenciana · Vol. 1', 'Las preguntas de la PAU de 2010 a 2026, resueltas paso a paso.', 'img/libro-pau-quimica-cv-1.webp')
-TER = ('libro-termoquimica/', '¿Quieres practicar más?', 'Domina la termoquímica', '532 problemas resueltos paso a paso, de menor a mayor dificultad.', 'img/libro-termoquimica.webp')
+PAU = ('libro-pau-quimica-cv-1/', '¿Quieres practicar más?', 'Domina la PAU de Química. Comunitat Valenciana · Vol. 1', 'Las preguntas de la PAU de 2010 a 2026, resueltas paso a paso.', 'img/libro-pau-quimica-cv-1-azul.webp')
+TER = ('libro-termoquimica/', '¿Quieres practicar más?', 'Domina la termoquímica', '532 problemas resueltos paso a paso, de menor a mayor dificultad.', 'img/libro-termoquimica-azul.webp')
 TEMAS = {'quimica-2-bach/1': PAU, 'quimica-2-bach/2': PAU, 'quimica-2-bach/3': TER, 'quimica-2-bach/4': PAU, 'quimica-2-bach/5': PAU, 'quimica-2-bach/9': PAU, '1-bach/10': TER}
 MAX = 2_500_000  # los escaneados muy pesados no se tocan, para no hinchar el repositorio
 AZ, OS, CL = (0, .42, .72), (.1, .13, .25), (.95, .97, 1)
