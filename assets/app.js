@@ -1229,7 +1229,7 @@ const BOOKS = [
   d:'532 problemas de termoquímica resueltos paso a paso para 2.º de Bachillerato y la PAU, de menor a mayor dificultad.',
   aviso:'532 problemas de termoquímica resueltos paso a paso, de menor a mayor dificultad',
   temas:['tema-3-termoquimica','tema-10-termoquimica']},
- {id:'lab', asin:'B0HTJX8N4M', url:'libro/', img:'img/libro-portada.webp', h:681,
+ {id:'lab', asin:'B0HTJX8N4M', url:'libro/', img:'img/libro-portada.webp', h:679,
   t:'El laboratorio listo para usar', corto:'El laboratorio listo para usar', para:'profesorado',
   d:'132 prácticas de Física y Química para Bachillerato, con rúbricas, hojas de cálculo y demostraciones. Las plantillas se descargan gratis en esta web.',
   temas:[]},
